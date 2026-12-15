@@ -38,6 +38,10 @@ function validate(data: ProfileFile): void {
     if (p.metrics?.length && !p.metrics_caveat) {
       errors.push(`projects.${p.id}: metrics need a metrics_caveat`);
     }
+    p.screenshots.forEach((shot, i) => {
+      if (!shot.src.startsWith("/")) errors.push(`projects.${p.id}.screenshots[${i}]: src must start with "/" (a file in public/)`);
+      if (!shot.alt.trim()) errors.push(`projects.${p.id}.screenshots[${i}]: alt text is required`);
+    });
   });
 
   data.experience.forEach((e) => checkCards(`experience.${e.org}`, e.cards));

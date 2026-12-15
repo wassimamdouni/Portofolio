@@ -40,7 +40,7 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
             </li>
           ))}
         </ul>
-        {project.detail && <ProjectDetail project={project} work={work} />}
+        <ProjectDetail project={project} work={work} />
       </div>
     </article>
   );

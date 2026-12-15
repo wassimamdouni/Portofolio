@@ -62,6 +62,11 @@ export interface Work {
   close_button: string;
   highlights_heading: string;
   metrics_heading: string;
+  overview_heading: string;
+  timeline_heading: string;
+  screenshots_heading: string;
+  /** Text in an empty screenshot frame. */
+  screenshot_placeholder: string;
 }
 
 export interface Card {
@@ -82,11 +87,15 @@ export interface Metric {
   value: string;
 }
 
+/** A project screenshot stored in public/, e.g. "/projects/body-gym/home.png". */
+export interface Screenshot {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   title: string;
-  /** Show a "See details" button that opens the full project (highlights, metrics). */
-  detail?: boolean;
   /** Lenses this project belongs to. */
   cards: CardId[];
   date: string;
@@ -99,6 +108,8 @@ export interface Project {
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];
+  /** Empty until real screenshots exist; the scroll then shows placeholder frames. */
+  screenshots: Screenshot[];
 }
 
 export interface Experience {

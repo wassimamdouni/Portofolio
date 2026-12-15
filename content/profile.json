@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them.",
+  "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them. TODO: project screenshots are not added yet. Put the files in public/projects/<project id>/ and list them in that project's \"screenshots\" ({ \"src\", \"alt\" }).",
   "person": {
     "name": "Wassim Amdouni",
     "location": "Tunis, Tunisia",
@@ -39,10 +39,14 @@
     "other_heading": "Other cards",
     "stack_label": "Stack",
     "status_label": "Status",
-    "details_button": "See details",
+    "details_button": "Open the scroll",
     "close_button": "Close",
     "highlights_heading": "What I did",
-    "metrics_heading": "Results"
+    "metrics_heading": "Results",
+    "screenshots_heading": "Screenshots",
+    "screenshot_placeholder": "Screenshot coming soon",
+    "overview_heading": "Overview",
+    "timeline_heading": "Timeline"
   },
   "cards": [
     {
@@ -172,7 +176,6 @@
     {
       "id": "chest-xray",
       "title": "Chest X-Ray Classification & Lung Segmentation",
-      "detail": true,
       "cards": [
         "data-ai",
         "mobile",
@@ -221,7 +224,8 @@
         "Django REST",
         "Flutter",
         "Railway"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "body-gym",
@@ -245,7 +249,8 @@
         "Firebase",
         "Cubit",
         "Figma"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "neapolis-car",
@@ -269,7 +274,8 @@
         "PostgreSQL",
         "Railway",
         "Firebase"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "sbc-conferences",
@@ -296,7 +302,8 @@
         "Heroku",
         "Figma",
         "Postman"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "smart-room",
@@ -320,7 +327,8 @@
         "Django",
         "PostgreSQL",
         "Heroku"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "flow-controller",
@@ -342,7 +350,8 @@
         "HC-SR04",
         "Android",
         "HTTP API"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "resto-reservation",
@@ -365,7 +374,8 @@
         "SQLite",
         "ESP32",
         "CH-926"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "control-the-class",
@@ -386,7 +396,8 @@
         "ESP32",
         "RC522",
         "Android"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "ocr-identity",
@@ -409,7 +420,8 @@
         "Django",
         "OCR API",
         "Postman"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "crop-classification",
@@ -451,7 +463,8 @@
         "Pandas",
         "NumPy",
         "Matplotlib"
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "arabic-hate-speech",
@@ -483,7 +496,8 @@
         "Scikit-learn",
         "TensorFlow",
         "Keras"
-      ]
+      ],
+      "screenshots": []
     }
   ],
   "experience": [

@@ -38,6 +38,8 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 - Background: faint sweeping arcs (CSS gradients, no image file).
 - Header: light/dark switch (pill track, sliding knob, sun/moon).
 
+**Project scroll (detail view):** chosen by Wassim on 2026-12-15, an exception to the card-table look. Clicking a project card opens it as a holographic papyrus scroll: a dark glass screen with a cyan glow and a faint grid, between two gold and glass handles with an ankh. It stays dark in both themes. Tokens: `--holo-*`. Panels show only JSON fields (overview, screenshots, what I did, results + caveat, timeline + status, stack): never invented objectives or progress %. Empty `screenshots` show placeholder frames.
+
 **Spacing:** 4px base (Tailwind default scale). Components use small steps; sections are generous (64-128px apart). Body text max about 68 characters per line.
 
 **Motion:** short transitions (200-250ms) on lift and glow only. Hover lift only on devices that hover. With `prefers-reduced-motion`, same layout, no animation.
@@ -69,7 +71,7 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - Skills section also shows `soft_skills`.
 
 ## Status (2026-12-15)
-- **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; detail dialog for projects with `"detail": true`, currently chest-xray, with metrics and caveat in one box). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
+- **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; every card opens its project scroll; metrics and caveat share one panel). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
 - **Not built yet:** Experience, Skills, Education & certifications, Contact.
 - **Next:** Experience. Wait for Wassim to ask before building it.
 - Git repository on branch `main` (no remote yet).
