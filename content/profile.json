@@ -1,0 +1,586 @@
+{
+  "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them.",
+  "person": {
+    "name": "Wassim Amdouni",
+    "location": "Tunis, Tunisia",
+    "email": "wassim.amdouni28@gmail.com",
+    "phone": "+216 28 776 290",
+    "linkedin": "https://linkedin.com/in/wassim-amdouni",
+    "languages": [
+      {
+        "name": "Arabic",
+        "level": "C2"
+      },
+      {
+        "name": "English",
+        "level": "B1"
+      },
+      {
+        "name": "French",
+        "level": "A2"
+      }
+    ]
+  },
+  "ui": {
+    "theme_toggle": "Dark mode"
+  },
+  "hero": {
+    "intro": "I work where software, AI and data meet, turning technical ideas into apps, models and devices that really work.",
+    "cta_contact": "Contact",
+    "cta_work": "View work",
+    "cards_label": "Pick a card",
+    "cards_hint": "Each card shows my work through a different lens.",
+    "active_label": "Now showing"
+  },
+  "cards": [
+    {
+      "id": "data-ai",
+      "short": "Data & AI",
+      "label": "Data & AI Engineer",
+      "tagline": "Deep learning, computer vision, NLP, and models that ship inside real apps."
+    },
+    {
+      "id": "mobile",
+      "short": "Mobile",
+      "label": "Mobile Developer",
+      "tagline": "Flutter and Android apps with Firebase or Django backends, delivered to real clients."
+    },
+    {
+      "id": "joker",
+      "short": "Joker",
+      "label": "The Joker",
+      "note": "Wild card. Hands-on.",
+      "tagline": "Every career is a card in my hand: data, AI, mobile, IoT, web, and real hands-on work."
+    },
+    {
+      "id": "iot",
+      "short": "IoT",
+      "label": "IoT & Embedded Developer",
+      "tagline": "ESP32, sensors and RFID wired to mobile apps and REST APIs."
+    },
+    {
+      "id": "web",
+      "short": "Web",
+      "label": "Web & Backend Developer",
+      "tagline": "Django and REST APIs, deployed on Heroku and Railway."
+    }
+  ],
+  "skills": {
+    "Programming": [
+      "Python",
+      "R",
+      "SQL",
+      "Dart",
+      "Kotlin",
+      "Java",
+      "C"
+    ],
+    "Data Science & AI": [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "OpenCV",
+      "Matplotlib",
+      "Power BI",
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "Computer Vision"
+    ],
+    "Data Engineering & Big Data": [
+      "Apache Spark",
+      "NoSQL",
+      "Parallel & Distributed Computing"
+    ],
+    "Mobile": [
+      "Flutter",
+      "Android Studio",
+      "Firebase",
+      "Supabase",
+      "flutter_bloc / Cubit"
+    ],
+    "Web & Backend": [
+      "Django",
+      "Django REST",
+      "REST APIs"
+    ],
+    "Databases": [
+      "MySQL",
+      "PostgreSQL",
+      "SQL Server",
+      "SQLite"
+    ],
+    "Embedded & IoT": [
+      "Arduino",
+      "ESP32",
+      "Raspberry Pi",
+      "VHDL"
+    ],
+    "Cloud & DevOps": [
+      "Docker",
+      "Kubernetes",
+      "Containerization",
+      "Deployment",
+      "Railway",
+      "Heroku"
+    ],
+    "Tools & Methods": [
+      "Git",
+      "GitHub",
+      "Agile / Scrum",
+      "UML",
+      "Postman",
+      "Jupyter Notebook",
+      "Microsoft Office"
+    ],
+    "Systems": [
+      "Linux",
+      "Windows",
+      "Yocto"
+    ],
+    "Design": [
+      "Figma",
+      "Canva",
+      "Blender"
+    ]
+  },
+  "soft_skills": [
+    "Problem solving",
+    "Teamwork",
+    "Adaptability",
+    "Time management",
+    "Creativity",
+    "Self-learning",
+    "Customer communication"
+  ],
+  "projects": [
+    {
+      "id": "chest-xray",
+      "title": "Chest X-Ray Classification & Lung Segmentation",
+      "cards": [
+        "data-ai",
+        "mobile",
+        "web"
+      ],
+      "date": "Feb - Jun 2024",
+      "context": "Master's graduation project, LIMTIC, Virtual University of Tunis. Thesis submitted and defended.",
+      "summary": "End-to-end medical computer vision: a four-class chest X-ray classifier and a U-Net lung segmenter, served by a Django REST API on Railway and used by a Flutter app.",
+      "highlights": [
+        "Custom CNN plus six transfer-learning models compared (EfficientNetB0, VGG16, VGG19, InceptionV3, DenseNet121, ResNet-50)",
+        "Standard and advanced U-Net (EfficientNet-B4 encoder, LeakyReLU, residual blocks)",
+        "Class imbalance handled with class weights and targeted augmentation; overfitting controlled with dropout, early stopping and learning-rate reduction",
+        "Flutter app shows the predicted class, the confidence score and the lung mask",
+        "Dataset: COVID-QU-Ex, 21,165 images; classes COVID-19, Normal, Lung Opacity, Viral Pneumonia",
+        "Built and documented with the CRISP-DM method"
+      ],
+      "metrics": [
+        {
+          "label": "EfficientNetB0 accuracy",
+          "value": "92.57%"
+        },
+        {
+          "label": "EfficientNetB0 F1",
+          "value": "0.9259"
+        },
+        {
+          "label": "Advanced U-Net Dice",
+          "value": "0.8827"
+        },
+        {
+          "label": "Advanced U-Net IoU",
+          "value": "0.79"
+        },
+        {
+          "label": "Advanced U-Net pixel accuracy",
+          "value": "94.37%"
+        }
+      ],
+      "metrics_caveat": "Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "PyTorch",
+        "OpenCV",
+        "Django REST",
+        "Flutter",
+        "Railway"
+      ]
+    },
+    {
+      "id": "body-gym",
+      "title": "BODY GYM BOUMHEL - Gym Management App",
+      "cards": [
+        "mobile"
+      ],
+      "date": "Feb - Jun 2025",
+      "context": "Freelance, solo",
+      "summary": "Cross-platform gym app with visitor and member access levels: news, offers, events, gallery, class schedules and booking, subscriptions, training programs, body measurements, push notifications.",
+      "highlights": [
+        "Built independently, from Figma design to manual testing on real devices",
+        "Flutter client talking directly to Firebase (Auth, Firestore, Storage, Cloud Messaging)",
+        "State management with Cubit / flutter_bloc, code split into feature modules",
+        "Visitors see news, offers, events and the gallery; members can also book classes and follow training programs and body measurements",
+        "Working prototype accepted by the owner, staff and clients"
+      ],
+      "status": "Prototype. Not published on Google Play or the App Store.",
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "Cubit",
+        "Figma"
+      ]
+    },
+    {
+      "id": "neapolis-car",
+      "title": "Neapolis Car - Reservation Apps",
+      "cards": [
+        "mobile",
+        "web"
+      ],
+      "date": "Jul - Sep 2023",
+      "context": "Two-person team",
+      "summary": "Customer and administrator mobile apps for a car rental and transfer service. I built the administrator app on my own: accept or refuse reservation requests, and add, update and delete vehicles.",
+      "highlights": [
+        "Customer app (transfers and excursions) published on Google Play; Konnect payment integration by my teammate",
+        "Admin app used privately by the owner and staff",
+        "Flutter, Django, PostgreSQL on Railway, Firebase Cloud Messaging and Storage, Google Maps",
+        "Both apps accepted by the owner and staff"
+      ],
+      "stack": [
+        "Flutter",
+        "Django",
+        "PostgreSQL",
+        "Railway",
+        "Firebase"
+      ]
+    },
+    {
+      "id": "sbc-conferences",
+      "title": "Conference Management Apps",
+      "cards": [
+        "mobile",
+        "web"
+      ],
+      "date": "Feb - Jun 2022",
+      "context": "Internship at Slama Best Choice (SBC Agency). Two-person team, Agile Scrum.",
+      "summary": "Two Flutter apps for international conferences: one for participants and one for organizers, both connected to a Django REST API on Heroku.",
+      "highlights": [
+        "Participants browse conferences, apply in one of five roles (attendee, author, speaker, instructor, exhibitor) and follow their status",
+        "Organizers manage conferences, sponsors, committees and galleries, review applications, and handle users and complaints",
+        "Designed in Figma, modeled with UML in StarUML, API tested with Postman",
+        "Work planned in sprints with a product owner and a scrum master"
+      ],
+      "status": "Completed and demonstrated to the company and the conference organizers.",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Django",
+        "PostgreSQL",
+        "Heroku",
+        "Figma",
+        "Postman"
+      ]
+    },
+    {
+      "id": "smart-room",
+      "title": "Smart Room",
+      "cards": [
+        "iot",
+        "mobile",
+        "web"
+      ],
+      "date": "Freelance (dates to confirm)",
+      "context": "Freelance, solo",
+      "summary": "IoT room automation: a Flutter app sends commands through a Django REST API to ESP32 hardware that controls lights and electrical appliances.",
+      "highlights": [
+        "Designed and built on my own, from hardware to app",
+        "Django REST API with PostgreSQL, deployed on Heroku",
+        "Working prototype tested with physical hardware"
+      ],
+      "stack": [
+        "ESP32",
+        "Flutter",
+        "Django",
+        "PostgreSQL",
+        "Heroku"
+      ]
+    },
+    {
+      "id": "flow-controller",
+      "title": "Flow Controller",
+      "cards": [
+        "iot"
+      ],
+      "date": "4-5 Dec 2021",
+      "context": "ODC Clubs Hackathon, Sfax. Team project.",
+      "summary": "Water-level monitoring and emergency alert prototype using an ESP32, an HC-SR04 ultrasonic sensor and a float switch, with an Android app.",
+      "highlights": [
+        "Ultrasonic distance reading estimates the water level; the float switch adds a second check for critical levels",
+        "Alert logic on the ESP32, monitoring screen in the Android app",
+        "Hardware and app connected over Wi-Fi and HTTP"
+      ],
+      "status": "Prototype tested with simulated water levels. Not deployed as a real emergency system.",
+      "stack": [
+        "ESP32",
+        "HC-SR04",
+        "Android",
+        "HTTP API"
+      ]
+    },
+    {
+      "id": "resto-reservation",
+      "title": "Resto Reservation",
+      "cards": [
+        "web",
+        "iot"
+      ],
+      "date": "Dec 2021",
+      "context": "Academic, solo",
+      "summary": "Django restaurant reservation and ticketing site with an admin dashboard, plus an ESP32 and a CH-926 coin acceptor for payment input.",
+      "highlights": [
+        "Customer sign-up and login, reservations, ticket generation and reservation status",
+        "Admin dashboard to manage reservations; data stored in SQLite",
+        "ESP32 reads coin signals from the CH-926 and feeds the ticketing flow",
+        "Working prototype tested with physical hardware"
+      ],
+      "stack": [
+        "Django",
+        "SQLite",
+        "ESP32",
+        "CH-926"
+      ]
+    },
+    {
+      "id": "control-the-class",
+      "title": "Control the Class",
+      "cards": [
+        "iot",
+        "mobile"
+      ],
+      "date": "Jan 2021",
+      "context": "Academic, solo",
+      "summary": "Classroom access control: an ESP32 with an RC522 RFID reader checks student cards, with an Android app for classroom management.",
+      "highlights": [
+        "RC522 reader on the ESP32 reads student RFID cards",
+        "Access logic tells authorized cards from unauthorized ones"
+      ],
+      "status": "Proof of concept.",
+      "stack": [
+        "ESP32",
+        "RC522",
+        "Android"
+      ]
+    },
+    {
+      "id": "ocr-identity",
+      "title": "ID Card Check with OCR",
+      "cards": [
+        "mobile",
+        "web"
+      ],
+      "date": "Aug - Sep 2021",
+      "context": "Internship at Siege STB. Worked on selected parts under supervision.",
+      "summary": "Android (Java) login that checks a national ID card: an OCR API reads the card image, and a Django backend compares the result with stored user records.",
+      "highlights": [
+        "Organized the OCR text (JSON) so the backend could use it for verification",
+        "Tested the OCR API with Postman and the app on a real phone"
+      ],
+      "status": "Demonstrated to the supervisor. No public release.",
+      "stack": [
+        "Java",
+        "Android",
+        "Django",
+        "OCR API",
+        "Postman"
+      ]
+    },
+    {
+      "id": "crop-classification",
+      "title": "Agricultural Crop Image Classification",
+      "cards": [
+        "data-ai"
+      ],
+      "date": "Dec 2023",
+      "context": "Academic, team",
+      "summary": "Five-class crop image classifier (jute, maize, wheat, sugarcane, rice) using Kaggle datasets plus web-scraped data; deep and classic models tuned and compared.",
+      "highlights": [
+        "Deep models: VGG, InceptionV3, ResNet50 and a custom CNN (TensorFlow)",
+        "Classic models: SVM, Random Forest, XGBoost, Decision Tree (Scikit-learn)",
+        "Compared with accuracy, precision, recall and F1-score"
+      ],
+      "metrics": [
+        {
+          "label": "VGG accuracy",
+          "value": "96%"
+        },
+        {
+          "label": "InceptionV3 accuracy",
+          "value": "96%"
+        },
+        {
+          "label": "ResNet50 accuracy",
+          "value": "91%"
+        },
+        {
+          "label": "SVM accuracy",
+          "value": "90.52%"
+        }
+      ],
+      "metrics_caveat": "Reported project results on a 211-sample evaluation set, not independently verified. The exact split protocol is still to be confirmed.",
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Matplotlib"
+      ]
+    },
+    {
+      "id": "arabic-hate-speech",
+      "title": "Arabic Hate-Speech Detection",
+      "cards": [
+        "data-ai"
+      ],
+      "date": "Dec 2023",
+      "context": "Academic, team",
+      "summary": "Binary NLP classification of Arabic social media text. Six classic classifiers and a SimpleRNN compared.",
+      "highlights": [
+        "Classifiers: Linear SVC, Logistic Regression, Naive Bayes, MLP, Random Forest, XGBoost",
+        "SimpleRNN in Keras: 10,000-word tokenizer, 100-token sequences, 50-dimension embeddings",
+        "Evaluated with accuracy, weighted F1-score and confusion matrices"
+      ],
+      "metrics": [
+        {
+          "label": "Linear SVC accuracy",
+          "value": "85%"
+        },
+        {
+          "label": "Linear SVC weighted F1",
+          "value": "0.84"
+        }
+      ],
+      "metrics_caveat": "Reported project results on 5,573 evaluation samples, not independently verified. The other classifiers scored 80-83%; SimpleRNN final metrics are not available.",
+      "stack": [
+        "Python",
+        "Scikit-learn",
+        "TensorFlow",
+        "Keras"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Customer Service & Print Production Assistant",
+      "org": "Helmi Info Pub",
+      "dates": "Nov 2025 - Jun 2026",
+      "cards": [
+        "joker"
+      ],
+      "summary": "Took customer orders and confirmed the details, printed on a Konica Minolta AccurioPress 3080 and an Epson L8050 (CDs and DVDs), checked quality, and did lamination, binding and cutting. Handled urgent orders."
+    },
+    {
+      "role": "Mobile Application Developer (Freelance)",
+      "org": "BODY GYM BOUMHEL",
+      "dates": "Feb 2025 - Jun 2025",
+      "cards": [
+        "mobile"
+      ],
+      "summary": "Built the Flutter + Firebase gym app on my own, from Figma design to testing. See project."
+    },
+    {
+      "role": "Data Scientist & AI Application Developer",
+      "org": "LIMTIC, Virtual University of Tunis (Master's graduation project)",
+      "dates": "Feb 2024 - Jun 2024",
+      "cards": [
+        "data-ai"
+      ],
+      "summary": "Chest X-ray classification and lung segmentation models, served by a Django REST API and used in a Flutter app. See project."
+    },
+    {
+      "role": "Mobile Developer",
+      "org": "Neapolis Car",
+      "dates": "Jul 2023 - Sep 2023",
+      "cards": [
+        "mobile"
+      ],
+      "summary": "Built the administrator app for car reservations on my own, in a two-person team. See project."
+    },
+    {
+      "role": "Higher Technician in Calibration",
+      "org": "METROCAL",
+      "dates": "Apr 2023 - May 2023",
+      "cards": [
+        "joker"
+      ],
+      "summary": "Full-time. Helped technicians calibrate and check industrial instruments (temperature, pressure, electrical, dimensional, weighing, flow) against reference equipment, and recorded the results."
+    },
+    {
+      "role": "Mobile Developer Intern",
+      "org": "Slama Best Choice (SBC Agency)",
+      "dates": "Feb 2022 - Jun 2022",
+      "cards": [
+        "mobile",
+        "web"
+      ],
+      "summary": "Two Flutter apps and a Django REST API for international conference management, in a two-person Agile Scrum team. See project."
+    },
+    {
+      "role": "Android Developer Intern",
+      "org": "Siege STB",
+      "dates": "Aug 2021 - Sep 2021",
+      "cards": [
+        "mobile",
+        "web"
+      ],
+      "summary": "Worked under supervision on an Android (Java) app with a Django backend that checks ID cards with an OCR API. See project."
+    },
+    {
+      "role": "Technical Support Technician Intern",
+      "org": "Tunisia Telecom",
+      "dates": "Jan 2020 - Feb 2020",
+      "cards": [
+        "joker"
+      ],
+      "summary": "Helped technicians inspect and maintain routers, switches and fiber-optic equipment, and look into connectivity problems."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Professional Master's in Business Analytics & Data Science",
+      "school": "Virtual University of Tunis",
+      "dates": "Sep 2022 - Jun 2024",
+      "grade": "15/20 (Assez bien)"
+    },
+    {
+      "degree": "Applied Bachelor in IT (Licence appliquee en Technologies de l'Informatique), Embedded & Mobile Systems",
+      "school": "ISET Kairouan",
+      "dates": "Sep 2019 - Jun 2022",
+      "grade": "14.94/20 (Bien)"
+    }
+  ],
+  "certifications": [
+    "Internet of Things 2.0 - Cisco Networking Academy (Sep - Dec 2021)",
+    "3D Printing Training - El Fab Space Lac (Feb - Mar 2021)",
+    "Soft Skills Training - ANETI (Oct - Nov 2022)"
+  ],
+  "clubs": [
+    "Microsoft Tech Club, ISET Kairouan (2019-2021)",
+    "IEEE Student Branch, ISET Kairouan (2021-2022)"
+  ],
+  "unconfirmed": [
+    "Old portfolio and part of the PDF say 'Computer Science' bachelor; official title is Applied IT. Use the official title.",
+    "Neapolis Car: Google Play link, exact split of backend/GPS/notifications work",
+    "Body Gym: whether subscription/payment-confirmation flow was fully implemented",
+    "SBC conference apps: whether PayPal / credit-card payments were live or demo; exact split of work with the teammate",
+    "Smart Room: project dates",
+    "Chest X-ray, crop and hate-speech metrics: evaluation protocols not verified (shown only with caveats)",
+    "Exact home address (Montfleury): not shown on the site on purpose; site uses 'Tunis, Tunisia'",
+    "Any user counts, revenue, or satisfaction figures: none provided, do not invent",
+    "GitHub profile URL and live demo links: not in the Word file or the PDF, ask Wassim"
+  ]
+}

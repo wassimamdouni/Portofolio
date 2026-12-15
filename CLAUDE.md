@@ -1,0 +1,75 @@
+# Wassim Amdouni - Portfolio
+
+Personal portfolio for Wassim Amdouni (Tunis). Replaces https://wassim-amdouni-portofolio.vercel.app/.
+
+## Concept: "The Joker"
+Wassim moves between careers (data/AI, mobile, IoT, web, plus hands-on jobs outside tech). The site turns that into its strength:
+- The hero shows a hand of **cards**: Data & AI, Mobile, **The Joker**, IoT, Web. The Joker (the wild card: adaptable, hands-on) is always the **center** card; the loader fails the build otherwise. The `joker` tag also marks the hands-on jobs outside tech.
+- Light/dark switch in the header; follows the system until the visitor picks one.
+- Clicking a card re-sorts the whole page (projects, experience, skills) around that lens. Default lens: **The Joker** (selected when the site opens).
+- **Joker lens = show everything:** all projects and all jobs (the hands-on jobs tagged `joker` included). Other lenses filter by their tag.
+- Tone: confident, warm, a little playful. Never gimmicky enough to hide the work.
+
+## Design direction: "The Joker's Table"
+Reference image: `docs/design/joker-table-reference.png` (approved by Wassim 2026-12-15). Follow its **style**, not its content: its headline and subtitle are placeholder marketing copy and do not go on the site. Card order differs too: on the site the Joker is in the center.
+Tokens live in `app/globals.css`; use them, do not add one-off colors.
+
+**Mood:** printed playing cards on a card table. Warm, crafted, a bit playful; the work stays the focus.
+
+**Palette** (theme colors switch with `light-dark()`):
+- Light: background cream `#F7F1E6`, surface `#FFFDF8`, text ink navy `#1B2433`, muted `#545C6B`, accent card red `#B3261E`, gold `#C08A2A`.
+- Dark: background deep navy `#0F1524`, surface `#182036`, text `#EDEEF3`, muted `#A3AABB`, accent `#E5675E`, gold `#D9A845`.
+- Card faces stay cream (`#FBF7EE`, ink `#1B2433`) in **both** themes. Active card red `#C62F22`.
+- Lens colors (decoration only: bands, icons, suits; never body text): Data & AI teal `#0E7C7B`, Mobile purple `#6B2FB3`, IoT orange `#C2410C`, Web blue `#1D5FC4`.
+- Gold is for ornaments and the Joker card frame only (divider lines, stars), never text. Joker card gold `#B07A1E`.
+
+**Fonts** (via `next/font`): Space Grotesk for headings and card names (bold, uppercase on cards); IBM Plex Sans for body; IBM Plex Mono for small labels, the eyebrow pill and card corner indices.
+
+**Card hand:**
+- A fan of cards on every screen size, phone included (smaller cards, never a vertical list or sideways scroll). Outer cards tilt and sit lower. Card width is computed from the card count so the whole hand fits a 320px phone.
+- Card face: colored header band in the lens color, short name in bold uppercase, big bold icon in the lens color, corner index bottom-left (first letter + rank among lens cards: D1, M2, I3, W4), suit bottom-right (diamond, heart, club, spade). Thin inner border like a printed card.
+- Joker card: gold frame and gold-tinted face, star above "JOKER", jester cap icon, a thin gold rule, the note "Wild card. Hands-on." (from the JSON), a small gold star bottom-right. No band, index or suit.
+- Active card: straight, raised, red border, red band, red icon and index, soft red glow (stronger in dark mode). The active Joker keeps its gold colors and gets the red ring and glow.
+- Card sizes inside a card use `cqi` units so one design scales from phone to desktop.
+
+**Page details:**
+- Eyebrow above the hand: mono text in a red pill with a thin line on each side. Filled red in light mode, red outline in dark mode.
+- Below the hand: gold line, gold star, gold line. Then the active card's tagline.
+- Background: faint sweeping arcs (CSS gradients, no image file).
+- Header: light/dark switch (pill track, sliding knob, sun/moon).
+
+**Spacing:** 4px base (Tailwind default scale). Components use small steps; sections are generous (64-128px apart). Body text max about 68 characters per line.
+
+**Motion:** short transitions (200-250ms) on lift and glow only. Hover lift only on devices that hover. With `prefers-reduced-motion`, same layout, no animation.
+
+## Stack
+- Next.js (App Router) + TypeScript + Tailwind CSS. Deploy on Vercel.
+- All content lives in `content/profile.json`. Components read from it. Never hard-code copy in components.
+- No backend. Contact = mailto + LinkedIn.
+
+## Rules
+1. **Accuracy first.** Use only facts in `content/profile.json`. Anything under `unconfirmed` must not appear on the site. Do not invent metrics, users, links or dates. If something is missing, leave a visible `TODO:` in the JSON and ask.
+2. Keep the model metrics caveat next to the X-ray numbers.
+3. Be honest about status: Body Gym is a prototype, not published. Neapolis admin app is private; only the customer app is on Google Play.
+4. Accessible: semantic HTML, keyboard-navigable cards, `prefers-reduced-motion` respected, contrast AA, visible focus.
+5. Fast: no heavy libraries for simple effects. Images through `next/image`. Lighthouse 90+.
+6. English copy (B1-friendly: short sentences, plain words). Prepare for an optional French toggle later; keep strings in the JSON.
+7. Small commits, one concern each. Run `npm run lint` and `npm run build` before saying a task is done.
+
+## Commands
+- `npm run dev` - local server
+- `npm run build` - production build
+- `npm run lint`
+
+- `npm run dev` from a phone on the home Wi-Fi works thanks to `allowedDevOrigins` in `next.config.ts`; restart the dev server after config changes.
+
+## Sections (in order)
+Hero (card hand) - Selected work - Experience - Skills - Education & certifications - Contact.
+- Education shows the final grades (`grade` in the JSON); Wassim approved this.
+- Skills section also shows `soft_skills`.
+
+## Status (2026-12-15)
+- **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
+- **Not built yet:** Selected work, Experience, Skills, Education & certifications, Contact. The "View work" button points to `#work`, which does not exist yet.
+- **Next:** Selected work. Wait for Wassim to ask before building it.
+- Git repository on branch `main` (no remote yet).

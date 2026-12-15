@@ -1,0 +1,75 @@
+// Typed loader for content/profile.json.
+// The JSON is imported at build time, checked once, and exposed without the
+// `_note` and `unconfirmed` fields so they can never reach the UI.
+// Server-only: never import this from a "use client" file, or the whole JSON
+// (including `unconfirmed`) ends up in the browser bundle.
+
+import "server-only";
+import raw from "@/content/profile.json";
+import { DEFAULT_CARD, isCardId, type CardId, type Profile, type ProfileFile } from "./types";
+
+/** Fails the build early if the JSON breaks the rules the UI relies on. */
+function validate(data: ProfileFile): void {
+  const errors: string[] = [];
+
+  data.cards.forEach((card) => {
+    if (!isCardId(card.id)) errors.push(`cards: unknown card id "${card.id}"`);
+  });
+  if (!data.cards.some((card) => card.id === DEFAULT_CARD)) {
+    errors.push(`cards: the default lens "${DEFAULT_CARD}" needs a card`);
+  }
+  // Design rule: the Joker is the center card of the hand.
+  const jokerIndex = data.cards.findIndex((card) => card.id === "joker");
+  if (jokerIndex !== -1 && jokerIndex !== Math.floor(data.cards.length / 2)) {
+    errors.push(`cards: "joker" must be the middle card (index ${Math.floor(data.cards.length / 2)})`);
+  }
+
+  const checkCards = (where: string, cards: unknown[]) => {
+    cards.forEach((id) => {
+      if (!isCardId(id)) errors.push(`${where}: unknown card id "${String(id)}"`);
+    });
+  };
+
+  const projectIds = new Set<string>();
+  data.projects.forEach((p) => {
+    if (projectIds.has(p.id)) errors.push(`projects: duplicate id "${p.id}"`);
+    projectIds.add(p.id);
+    checkCards(`projects.${p.id}`, p.cards);
+    if (p.metrics?.length && !p.metrics_caveat) {
+      errors.push(`projects.${p.id}: metrics need a metrics_caveat`);
+    }
+  });
+
+  data.experience.forEach((e) => checkCards(`experience.${e.org}`, e.cards));
+
+  if (errors.length) {
+    throw new Error(`content/profile.json is invalid:\n- ${errors.join("\n- ")}`);
+  }
+}
+
+function load(): Profile {
+  const data = raw as ProfileFile;
+  validate(data);
+  // Drop internal fields: unconfirmed facts must not appear on the site.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { _note, unconfirmed, ...profile } = data;
+  return profile;
+}
+
+const profile: Profile = load();
+
+export function getProfile(): Profile {
+  return profile;
+}
+
+export function getCard(id: CardId) {
+  return profile.cards.find((c) => c.id === id);
+}
+
+export function getProjectsByCard(id: CardId) {
+  return profile.projects.filter((p) => p.cards.includes(id));
+}
+
+export function getExperienceByCard(id: CardId) {
+  return profile.experience.filter((e) => e.cards.includes(id));
+}

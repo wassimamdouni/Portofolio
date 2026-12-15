@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ----------
+   light-dark(light, dark) picks a value from color-scheme:
+   - no data-theme on <html>: follows the system setting
+   - data-theme="light" / "dark": the visitor's choice (see ThemeToggle) */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f7f1e6, #0f1524);
+  --surface: light-dark(#fffdf8, #182036);
+  --ink: light-dark(#1b2433, #edeef3);
+  --muted: light-dark(#545c6b, #a3aabb);
+  --accent: light-dark(#b3261e, #e5675e);
+  --on-accent: light-dark(#fffdf8, #0f1524);
+  --gold: light-dark(#c08a2a, #d9a845);
+  --line: light-dark(rgb(27 36 51 / 0.14), rgb(237 238 243 / 0.14));
+  /* Faint sweeping arcs in the page background. */
+  --arc: light-dark(rgb(176 140 92 / 0.16), rgb(140 160 210 / 0.09));
+
+  /* Card faces stay cream in both themes (printed cards on the table),
+     so their colors do not switch with the theme. */
+  --card-face: #fbf7ee;
+  --card-ink: #1b2433;
+  --card-edge: rgb(27 36 51 / 0.12);
+  --card-active: #c62f22;
+  --card-gold: #b07a1e;
+
+  /* Lens colors: decoration only (bands, icons, suits), never body text. */
+  --lens-data-ai: #0e7c7b;
+  --lens-mobile: #6b2fb3;
+  --lens-iot: #c2410c;
+  --lens-web: #1d5fc4;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+/* ---------- Base ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* One focus style everywhere. Ink, not accent, so it never looks like
+   the "active card" outline. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* "The Joker's Table" background: soft arcs, like the felt of a card table.
+   Pure CSS gradients, no image. */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at -8% 18%, transparent 0 34rem, var(--arc) 34rem 34.15rem, transparent 34.15rem 41rem, var(--arc) 41rem 41.15rem, transparent 41.15rem),
+    radial-gradient(circle at 108% 92%, transparent 0 26rem, var(--arc) 26rem 26.15rem, transparent 26.15rem 33rem, var(--arc) 33rem 33.15rem, transparent 33.15rem),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--surface) 70%, transparent), transparent 60%);
+  background-repeat: no-repeat;
+}
+
+/* ---------- Eyebrow pill (above the card hand) ----------
+   Red pill with a line on each side. Filled in light mode, outlined in dark. */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  max-width: 15rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.eyebrow-pill {
+  padding: 0.375rem 1.25rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: light-dark(#b3261e, transparent);
+  color: light-dark(#fffdf8, #edeef3);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ---------- Ornament (below the card hand) ----------
+   Gold line, star, gold line. */
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: min(11rem, 30vw);
+  height: 1.5px;
+  background: color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.ornament-star {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--gold);
+}
+
+/* ---------- Theme switch ----------
+   A pill track with a sliding knob: left + sun = light, right + moon = dark.
+   Knob position and icon come from CSS (data-theme or the system setting),
+   so they are right on the first paint. */
+
+.theme-switch {
+  position: relative;
+  flex: none;
+  width: 3.5rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+.theme-switch:hover { border-color: var(--ink); }
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform 200ms ease;
+}
+.theme-switch-thumb svg { width: 0.875rem; height: 0.875rem; }
+
+.theme-icon-moon { display: none; }
+
+:root[data-theme="dark"] .theme-switch-thumb { transform: translateX(1.5rem); }
+:root[data-theme="dark"] .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-moon { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch-thumb { transform: translateX(1.5rem); }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-moon { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch,
+  .theme-switch-thumb { transition: none; }
+}
+
+/* ---------- Card hand ----------
+   A fanned hand of cream playing cards on every screen size.
+   --offset is the distance from the middle card, --drop is offset squared
+   (outer cards sit lower). Inside a card, sizes use cqi (percent of the card
+   width), so one design scales from phone to desktop. */
+
+.card-hand {
+  display: flex;
+  justify-content: center;
+  padding-block: 2.75rem 2rem;
+}
+
+.playing-card {
+  --lens: var(--card-ink);
+  /* All cards must fit the screen, even a 320px phone:
+     width = (screen - page padding) / number of cards + overlap.
+     --n (card count) is set on .card-hand by CardHand. */
+  --overlap: 2rem;
+  --w-max: 6.75rem;
+  --w: min(var(--w-max), calc((100vw - 3rem) / var(--n, 5) + var(--overlap)));
+  --tilt: 4deg;
+  container-type: inline-size;
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--w);
+  aspect-ratio: 5 / 7;
+  margin-inline: calc(var(--overlap) / -2);
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  border-radius: 0.75rem;
+  background: var(--card-face);
+  color: var(--card-ink);
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 14px 28px -12px rgb(0 0 0 / 0.35);
+  transform-origin: 50% 120%;
+  transform: translateY(calc(var(--drop) * 0.35rem)) rotate(calc(var(--offset) * var(--tilt)));
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.playing-card[data-lens="data-ai"] { --lens: var(--lens-data-ai); }
+.playing-card[data-lens="mobile"] { --lens: var(--lens-mobile); }
+.playing-card[data-lens="iot"] { --lens: var(--lens-iot); }
+.playing-card[data-lens="web"] { --lens: var(--lens-web); }
+
+/* Thin inner border, like a printed card. */
+.playing-card::before {
+  content: "";
+  position: absolute;
+  inset: 4cqi;
+  border: 1px solid var(--card-edge);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+/* Colored header band. */
+.card-band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10cqi;
+  background: var(--lens);
+}
+
+.card-name {
+  position: absolute;
+  top: 17cqi;
+  inset-inline: 6cqi;
+  font-family: var(--font-display);
+  font-size: 11.5cqi;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card-icon {
+  position: absolute;
+  top: 37cqi;
+  left: 50%;
+  width: 48cqi;
+  height: 48cqi;
+  translate: -50% 0;
+  color: var(--lens);
+}
+
+.card-index {
+  position: absolute;
+  left: 9cqi;
+  bottom: 8cqi;
+  font-family: var(--font-mono);
+  font-size: 11cqi;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.card-suit {
+  position: absolute;
+  right: 9cqi;
+  bottom: 7cqi;
+  width: 13cqi;
+  height: 13cqi;
+  color: var(--lens);
+}
+
+/* Active card: straight, raised, red band, red icon and a red glow. */
+.playing-card[aria-pressed="true"] {
+  --lens: var(--card-active);
+  z-index: 10;
+  border-color: var(--card-active);
+  box-shadow:
+    0 0 0 2px var(--card-active),
+    0 0 28px 2px light-dark(rgb(198 47 34 / 0.35), rgb(229 80 64 / 0.6)),
+    0 18px 36px -16px rgb(0 0 0 / 0.45);
+  transform: translateY(-1.25rem) rotate(0deg);
+}
+.playing-card[aria-pressed="true"] .card-index { color: var(--card-active); }
+
+.playing-card:focus-visible {
+  z-index: 11;
+}
+
+/* Hover lift only on devices that really hover (not after a tap on a phone). */
+@media (hover: hover) {
+  .playing-card:not([aria-pressed="true"]):hover {
+    z-index: 5;
+    transform: translateY(calc(var(--drop) * 0.35rem - 0.75rem)) rotate(calc(var(--offset) * var(--tilt)));
+  }
+}
+
+@media (min-width: 30rem) {
+  .playing-card {
+    --w-max: 8rem;
+    --tilt: 5deg;
+  }
+}
+
+@media (min-width: 48rem) {
+  .card-hand { padding-block: 3.5rem 2.5rem; }
+  .playing-card {
+    --w-max: 10rem;
+    --overlap: 1.5rem;
+    border-radius: 0.875rem;
+  }
+  .playing-card[aria-pressed="true"] { transform: translateY(-1.75rem) rotate(0deg); }
+}
+
+@media (min-width: 64rem) {
+  .playing-card {
+    --w-max: 11.5rem;
+    --tilt: 6deg;
+  }
+}
+
+/* ---------- The Joker (center card) ----------
+   Gold frame, warm gold-tinted face, star, jester cap, a short note and a
+   small star in the corner. No band, index or suit. When active it keeps its gold
+   colors and gets the same red ring and glow as the other cards. */
+
+.playing-card[data-lens="joker"] {
+  --lens: var(--card-gold);
+  background: linear-gradient(180deg, #fdf6e3, #f8ead0);
+  border: 2px solid var(--card-gold);
+}
+.playing-card[data-lens="joker"]::before {
+  border-color: color-mix(in srgb, var(--card-gold) 55%, transparent);
+}
+.playing-card[data-lens="joker"][aria-pressed="true"] {
+  --lens: var(--card-gold);
+}
+
+.joker-star {
+  position: absolute;
+  top: 9cqi;
+  left: 50%;
+  width: 12cqi;
+  height: 12cqi;
+  translate: -50% 0;
+  color: var(--card-gold);
+}
+
+.playing-card[data-lens="joker"] .card-name { top: 22cqi; font-size: 13cqi; }
+.playing-card[data-lens="joker"] .card-icon {
+  top: 37cqi;
+  width: 42cqi;
+  height: 42cqi;
+}
+
+.joker-note {
+  position: absolute;
+  top: 84cqi;
+  inset-inline: 10cqi;
+  padding-top: 4cqi;
+  border-top: 1px solid color-mix(in srgb, var(--card-gold) 60%, transparent);
+  font-size: 8.5cqi;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.joker-corner-star {
+  position: absolute;
+  right: 8cqi;
+  bottom: 7cqi;
+  width: 10cqi;
+  height: 10cqi;
+  color: var(--card-gold);
+}
+
+/* Reduced motion: same layout, no animation. */
+@media (prefers-reduced-motion: reduce) {
+  .playing-card {
+    transition: none !important;
+  }
+}

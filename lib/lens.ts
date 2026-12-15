@@ -1,0 +1,33 @@
+// The active lens lives in the URL (?lens=data-ai), which makes it shareable
+// and lets every section read the same value with useLens().
+// Client-only: call from "use client" components inside a <Suspense> boundary.
+
+import { useSearchParams } from "next/navigation";
+import { useCallback } from "react";
+import { DEFAULT_CARD, type CardId } from "./types";
+
+export const LENS_PARAM = "lens";
+
+/** A lens is valid only if it has a card in the hero. */
+export function parseLens(value: string | null, lensIds: readonly CardId[]): CardId {
+  return lensIds.find((id) => id === value) ?? DEFAULT_CARD;
+}
+
+export function useLens(lensIds: readonly CardId[]): [CardId, (id: CardId) => void] {
+  const searchParams = useSearchParams();
+  const lens = parseLens(searchParams.get(LENS_PARAM), lensIds);
+
+  const setLens = useCallback(
+    (id: CardId) => {
+      const next = new URLSearchParams(searchParams.toString());
+      next.set(LENS_PARAM, id);
+      // replaceState: no server round trip, no scroll jump, and the Back
+      // button is not filled with lens changes. Next.js syncs it into
+      // useSearchParams, so every reader re-renders.
+      window.history.replaceState(null, "", `?${next.toString()}${window.location.hash}`);
+    },
+    [searchParams],
+  );
+
+  return [lens, setLens];
+}

@@ -1,0 +1,121 @@
+// Types for content/profile.json, the single source of truth for site content.
+
+/**
+ * Lens ids used to tag projects and experience, and the hero cards.
+ * "joker" (the wild card) also tags the hands-on jobs outside tech.
+ */
+export const CARD_IDS = ["data-ai", "mobile", "iot", "web", "joker"] as const;
+export type CardId = (typeof CARD_IDS)[number];
+
+/** Safe to use in client code: this file never imports the JSON. */
+export function isCardId(value: unknown): value is CardId {
+  return typeof value === "string" && (CARD_IDS as readonly string[]).includes(value);
+}
+
+/** Lens selected when the site opens: the Joker, the full picture. */
+export const DEFAULT_CARD: CardId = "joker";
+
+export interface Language {
+  name: string;
+  /** CEFR level, e.g. "B1". */
+  level: string;
+}
+
+export interface Person {
+  name: string;
+  location: string;
+  email: string;
+  phone: string;
+  linkedin: string;
+  languages: Language[];
+}
+
+/** Site-wide UI copy. */
+export interface Ui {
+  /** Label of the light/dark switch. */
+  theme_toggle: string;
+}
+
+/** UI copy for the hero section. */
+export interface Hero {
+  intro: string;
+  cta_contact: string;
+  cta_work: string;
+  /** Visible label for the card hand. */
+  cards_label: string;
+  cards_hint: string;
+  /** Prefix read before the active card's tagline, e.g. "Now showing". */
+  active_label: string;
+}
+
+export interface Card {
+  id: CardId;
+  /** Short name for the card's corner index, e.g. "IoT". */
+  short: string;
+  label: string;
+  /** Optional line printed on the card face, e.g. the Joker's "Wild card. Hands-on." */
+  note?: string;
+  tagline: string;
+}
+
+/** Skill group name -> list of skills, e.g. "Mobile": ["Flutter", ...]. */
+export type Skills = Record<string, string[]>;
+
+export interface Metric {
+  label: string;
+  value: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  /** Lenses this project belongs to. */
+  cards: CardId[];
+  date: string;
+  context?: string;
+  summary: string;
+  highlights?: string[];
+  metrics?: Metric[];
+  /** Required whenever `metrics` is present; must be shown next to them. */
+  metrics_caveat?: string;
+  /** Honest release status, e.g. "Prototype. Not published...". */
+  status?: string;
+  stack: string[];
+}
+
+export interface Experience {
+  role: string;
+  org: string;
+  dates: string;
+  cards: CardId[];
+  summary: string;
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  dates: string;
+  /** Final grade as written on the diploma, e.g. "15/20 (Assez bien)". */
+  grade?: string;
+}
+
+/** The shape of content/profile.json as stored on disk. */
+export interface ProfileFile {
+  _note: string;
+  person: Person;
+  ui: Ui;
+  hero: Hero;
+  cards: Card[];
+  skills: Skills;
+  soft_skills: string[];
+  projects: Project[];
+  experience: Experience[];
+  education: Education[];
+  certifications: string[];
+  clubs: string[];
+  /** Facts waiting for confirmation. Must never be rendered on the site. */
+  unconfirmed: string[];
+}
+
+/** What components get: the file minus internal notes and unconfirmed items. */
+export type Profile = Omit<ProfileFile, "_note" | "unconfirmed">;
