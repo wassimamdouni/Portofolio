@@ -70,8 +70,9 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - Education shows the final grades (`grade` in the JSON); Wassim approved this.
 - Skills section also shows `soft_skills`.
 
-## Status (2026-12-15)
+## Status (2026-12-16)
 - **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; every card opens its project scroll; metrics and caveat share one panel). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
 - **Not built yet:** Experience, Skills, Education & certifications, Contact.
+- **Open TODO:** project screenshots. Every project has `"screenshots": []`, so the scroll shows placeholder frames. Wassim will supply the images (files go in `public/projects/<id>/`).
 - **Next:** Experience. Wait for Wassim to ask before building it.
 - Git repository on branch `main` (no remote yet).
