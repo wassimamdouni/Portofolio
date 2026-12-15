@@ -2,7 +2,7 @@ import { useId } from "react";
 
 // A futuristic scroll handle, drawn in SVG (style of the reference image):
 // domed gold top with stacked rings, dark glass body wrapped by gold spiral
-// bands and cyan light strips, a shield emblem with a glowing ankh, and a
+// bands and cyan light strips, a shield emblem with the glowing Joker jester cap, and a
 // pointed gold tip. Top, emblem and tip keep their shape; the two body
 // glass segments at the ends stretch to fill the scroll height (preserveAspectRatio="none").
 // Decorative only. Each handle gets its own gradient ids (useId): SVG
@@ -143,7 +143,7 @@ function Wrap({ id, flip = false }: { id: string; flip?: boolean }) {
   );
 }
 
-/** Shield emblem with a glowing gold ankh, and two side clamps. */
+/** Shield emblem with the glowing gold jester cap (the Joker), and two side clamps. */
 function Emblem({ id }: { id: string }) {
   return (
     <svg viewBox="0 0 64 104" className="holo-handle-emblem">
@@ -157,10 +157,18 @@ function Emblem({ id }: { id: string }) {
       {/* Shield */}
       <path d="M32 4 L53 16 V88 L32 100 L11 88 V16 Z" fill="#081224" stroke={`url(#${id}-gold)`} strokeWidth="3.5" />
       <path d="M32 10 L48 19.5 V84.5 L32 94 L16 84.5 V19.5 Z" fill="none" stroke="#4fe3ff" strokeWidth="0.8" opacity="0.6" />
-      {/* Ankh */}
-      <g filter={`url(#${id}-glow)`} stroke="#f2c45a" strokeWidth="4" strokeLinecap="round" fill="none">
-        <ellipse cx="32" cy="34" rx="6.5" ry="9.5" />
-        <path d="M32 44 V80 M21 47 H43" />
+      {/* The Joker's mark, as on the Joker card: star, jester cap with three bells, gold rule. */}
+      <g filter={`url(#${id}-glow)`} fill="#f2c45a" stroke="#f2c45a" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M32 20 l1.8 3.7 4 .5-2.9 2.8.7 4L32 29.1 28.4 31l.7-4-2.9-2.8 4-.5z" stroke="none" />
+        {/* Same paths as the Joker card icon (CardIcon), scaled to fit the shield. */}
+        <g transform="translate(18 38) scale(1.1667)" strokeWidth="1.7">
+          <path d="M5 17 3.5 8.5 8.5 12 12 5l3.5 7 5-3.5L19 17z" fillOpacity={0.9} />
+          <rect x="4.5" y="17" width="15" height="3" rx="1" stroke="none" />
+          <circle cx="3.5" cy="7.5" r="1.6" />
+          <circle cx="12" cy="3.8" r="1.6" />
+          <circle cx="20.5" cy="7.5" r="1.6" />
+        </g>
+        <path d="M22 76 H42" fill="none" strokeWidth="1.5" />
       </g>
     </svg>
   );
