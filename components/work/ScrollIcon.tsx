@@ -27,12 +27,3 @@ export function ScrollIcon({ name, className }: { name: ScrollIconName; classNam
     </svg>
   );
 }
-
-/** The ankh on each scroll handle. */
-export function AnkhIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true" className={className}>
-      <path d="M12 16C6 11 7 3 12 3s6 8 0 13zM12 16v21M3 19h18" />
-    </svg>
-  );
-}

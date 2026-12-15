@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useRef, type MouseEvent, type ReactNode } from "react";
 import type { Project, Work } from "@/lib/types";
 import { StarIcon } from "../hero/CardIcon";
-import { AnkhIcon, ScrollIcon, type ScrollIconName } from "./ScrollIcon";
+import { ScrollHandle } from "./ScrollHandle";
+import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
 
 /** Placeholder frames shown while a project has no screenshots yet. */
 const PLACEHOLDER_FRAMES = 2;
@@ -159,22 +160,5 @@ function Panel({
       </h3>
       <div className="mt-3">{children}</div>
     </section>
-  );
-}
-
-/** A futuristic scroll handle: gold caps, dark glass body, cyan rings, ankh. */
-function ScrollHandle() {
-  return (
-    <div className="holo-handle" aria-hidden="true">
-      <span className="holo-handle-cap" />
-      <span className="holo-handle-body">
-        <span className="holo-handle-ring" />
-        <span className="holo-handle-emblem">
-          <AnkhIcon className="holo-handle-ankh" />
-        </span>
-        <span className="holo-handle-ring" />
-      </span>
-      <span className="holo-handle-cap holo-handle-cap-bottom" />
-    </div>
   );
 }
