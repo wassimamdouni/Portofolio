@@ -32,6 +32,18 @@
     "cards_hint": "Each card shows my work through a different lens.",
     "active_label": "Now showing"
   },
+  "work": {
+    "title": "Selected work",
+    "intro": "Projects that match the card you picked come first. The rest stay below.",
+    "match_heading": "In your hand",
+    "other_heading": "Other cards",
+    "stack_label": "Stack",
+    "status_label": "Status",
+    "details_button": "See details",
+    "close_button": "Close",
+    "highlights_heading": "What I did",
+    "metrics_heading": "Results"
+  },
   "cards": [
     {
       "id": "data-ai",
@@ -160,6 +172,7 @@
     {
       "id": "chest-xray",
       "title": "Chest X-Ray Classification & Lung Segmentation",
+      "detail": true,
       "cards": [
         "data-ai",
         "mobile",

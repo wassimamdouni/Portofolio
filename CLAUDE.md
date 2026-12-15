@@ -69,7 +69,7 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - Skills section also shows `soft_skills`.
 
 ## Status (2026-12-15)
-- **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
-- **Not built yet:** Selected work, Experience, Skills, Education & certifications, Contact. The "View work" button points to `#work`, which does not exist yet.
-- **Next:** Selected work. Wait for Wassim to ask before building it.
+- **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; detail dialog for projects with `"detail": true`, currently chest-xray, with metrics and caveat in one box). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
+- **Not built yet:** Experience, Skills, Education & certifications, Contact.
+- **Next:** Experience. Wait for Wassim to ask before building it.
 - Git repository on branch `main` (no remote yet).

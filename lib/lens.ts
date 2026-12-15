@@ -13,6 +13,18 @@ export function parseLens(value: string | null, lensIds: readonly CardId[]): Car
   return lensIds.find((id) => id === value) ?? DEFAULT_CARD;
 }
 
+/**
+ * Splits items into those that match the lens and the rest, keeping JSON order.
+ * The Joker lens shows the full picture: everything matches.
+ */
+export function splitByLens<T extends { cards: CardId[] }>(items: T[], lens: CardId) {
+  if (lens === "joker") return { matching: items, others: [] as T[] };
+  return {
+    matching: items.filter((item) => item.cards.includes(lens)),
+    others: items.filter((item) => !item.cards.includes(lens)),
+  };
+}
+
 export function useLens(lensIds: readonly CardId[]): [CardId, (id: CardId) => void] {
   const searchParams = useSearchParams();
   const lens = parseLens(searchParams.get(LENS_PARAM), lensIds);

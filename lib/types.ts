@@ -48,6 +48,22 @@ export interface Hero {
   active_label: string;
 }
 
+/** UI copy for the "Selected work" section. */
+export interface Work {
+  title: string;
+  intro: string;
+  /** Heading above the projects that match the active lens. */
+  match_heading: string;
+  /** Heading above the other projects (shown dimmed). */
+  other_heading: string;
+  stack_label: string;
+  status_label: string;
+  details_button: string;
+  close_button: string;
+  highlights_heading: string;
+  metrics_heading: string;
+}
+
 export interface Card {
   id: CardId;
   /** Short name for the card's corner index, e.g. "IoT". */
@@ -69,6 +85,8 @@ export interface Metric {
 export interface Project {
   id: string;
   title: string;
+  /** Show a "See details" button that opens the full project (highlights, metrics). */
+  detail?: boolean;
   /** Lenses this project belongs to. */
   cards: CardId[];
   date: string;
@@ -105,6 +123,7 @@ export interface ProfileFile {
   person: Person;
   ui: Ui;
   hero: Hero;
+  work: Work;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
