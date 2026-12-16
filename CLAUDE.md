@@ -70,7 +70,7 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 Hero (card hand) - Selected work - How I work - Experience - Skills - Education & certifications - Contact.
 - How I work (`#how-i-work`): three sentences in `how_i_work.points`, written by Claude from JSON facts (2026-12-16); Wassim may reword them.
 - Education shows the final grades (`grade` in the JSON); Wassim approved this.
-- Skills section also shows `soft_skills`.
+- Skills section also shows `soft_skills` (redesigned 2026-12-16 at Wassim's request, `components/skills/SoftSkills.tsx`): kicker "Soft skills", heading `soft_title` ("The Human Side of My Work"), subtitle `soft_intro`. A constellation on screens 64rem and up: printed tiles in the Joker's gold (Lucide icon from `SOFT_ICONS` in `lib/skill-icons.ts`, the build fails if one is missing) on an oval around a gold star, joined by thin gold lines; hovering a tile lights its line. Smaller screens: centered rows (2 columns on phones), no lines. All tiles the same size: the JSON has no ranking (Wassim chose this).
 - Footer after Contact (in `app/layout.tsx`).
 
 ## Status (2026-12-16, all sections built)
