@@ -1,13 +1,45 @@
 import { getProfile } from "@/lib/profile";
-import type { Locale } from "@/lib/types";
+import type { CardBack, CardId, Locale, Profile } from "@/lib/types";
 import { LensCardHand } from "./LensCardHand";
 
 const buttonBase =
   "inline-flex h-12 items-center justify-center rounded-full px-6 font-medium transition-colors motion-reduce:transition-none";
 
+/**
+ * Facts for the back of each card, all counted from the JSON. Same rule as
+ * the sections below: the Joker lens holds everything. Skills of a group the
+ * card owns come first, then single skills tagged with the card.
+ */
+function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profile) {
+  const groups = Object.entries(skills);
+  // Same as splitByLens in lib/lens.ts (a client module, so not imported here).
+  const count = (items: { cards: CardId[] }[], id: CardId) =>
+    id === "joker" ? items.length : items.filter((item) => item.cards.includes(id)).length;
+  return Object.fromEntries(
+    cards.map(({ id }) => {
+      const owned = groups.filter(([g]) => skill_lenses.groups[g]?.includes(id)).flatMap(([, list]) => list);
+      const tagged = groups
+        .filter(([g]) => !skill_lenses.groups[g]?.includes(id))
+        .flatMap(([, list]) => list.filter((s) => skill_lenses.skills[s]?.includes(id)));
+      const back: CardBack = {
+        projects: count(projects, id),
+        jobs: count(experience, id),
+        skills: id === "joker" ? groups.flatMap(([, list]) => list) : [...owned, ...tagged],
+      };
+      return [id, back];
+    }),
+  ) as Record<CardId, CardBack>;
+}
+
 export function Hero({ locale }: { locale: Locale }) {
-  const { person, hero, cards } = getProfile(locale);
-  const handProps = { cards, labelledBy: "card-hand-label", activeLabel: hero.active_label };
+  const profile = getProfile(locale);
+  const { person, hero, cards } = profile;
+  const handProps = {
+    cards,
+    backs: cardBacks(profile),
+    copy: hero,
+    labelledBy: "card-hand-label",
+  };
 
   return (
     <section aria-labelledby="hero-title" className="mx-auto w-full max-w-6xl px-6 pt-10 pb-20 md:pt-16">
