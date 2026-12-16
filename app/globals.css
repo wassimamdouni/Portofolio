@@ -899,67 +899,213 @@ body {
 .card-tag[data-card="web"] { --tag: var(--lens-web); }
 .card-tag[data-card="joker"] { --tag: var(--gold); }
 
-/* ---------- Experience timeline ----------
-   A gold rail with a diamond (like a card suit) for each job. Phone: dates
-   sit above each entry. From md: dates in their own column left of the rail.
-   Matching jobs: surface card with a band in the lens color.
-   Other jobs: dimmed with the muted token (not opacity), so text keeps AA. */
+/* ---------- Experience ----------
+   Summary line (whole career), then a timeline: a gold center line with the
+   jobs on both sides, newest first. Phones: one column, line on the left.
+   Each job is a small printed card. Tech jobs: band, node and suit in the
+   color of their first card (--job). Hands-on jobs (Joker only): gold, a
+   star and a warm face. The start year sits on the line when it changes.
+   Jobs that do not match the lens: dimmed with the muted token (not
+   opacity), so text keeps AA. */
+
+.career-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.career-stat {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+/* A small gold diamond between the numbers. */
+.career-stat + .career-stat::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.125rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  translate: 0 -50%;
+  rotate: 45deg;
+  background: var(--gold);
+}
+.career-stat-num {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
 
 .timeline {
-  --pad: 2rem;
-  --rail: 0.5rem;
-  --dot: 0.875rem;
-  --dot-top: 0.125rem;
+  --gap: 4.5rem;
+  --node: 1.875rem;
+  --node-top: 1.25rem;
+  --line-x: 0.9375rem;
   position: relative;
-  padding-left: var(--pad);
+  padding-left: 2.75rem;
 }
 .timeline::before {
   content: "";
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
-  left: calc(var(--rail) - 0.75px);
+  left: calc(var(--line-x) - 0.75px);
   width: 1.5px;
-  background: color-mix(in srgb, var(--gold) 55%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold) 65%, transparent),
+    color-mix(in srgb, var(--gold) 35%, transparent) 85%,
+    transparent
+  );
 }
 
-.timeline-item { position: relative; }
-.timeline-item + .timeline-item { margin-top: 1.5rem; }
-.timeline-item::before {
-  content: "";
+.timeline-item {
+  --job: var(--gold);
+  position: relative;
+}
+.timeline-item + .timeline-item { margin-top: 1.25rem; }
+
+/* Node on the line: the job's suit (tech) or a star (hands-on). */
+.timeline-node {
   position: absolute;
-  top: var(--dot-top);
-  left: calc(var(--rail) - var(--pad) - var(--dot) / 2);
-  width: var(--dot);
-  height: var(--dot);
-  rotate: 45deg;
-  border: 2px solid var(--bg);
-  border-radius: 0.125rem;
-  background: var(--lens);
+  z-index: 1;
+  top: var(--node-top);
+  left: calc(var(--line-x) - 2.75rem - var(--node) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1.5px solid var(--job);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--bg);
+  color: var(--job);
+  transition: box-shadow 220ms ease;
 }
-.timeline-item[data-dimmed]::before {
-  border-color: var(--line);
+.timeline-node svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Start year, on the line just above the node. */
+.timeline-year {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--node-top) - 1.75rem);
+  left: calc(var(--line-x) - 2.75rem);
+  translate: -50% 0;
+  padding: 0 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 999px;
   background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.25rem;
 }
+.timeline-item:has(.timeline-year) { padding-top: 1.25rem; }
+.timeline-item:has(.timeline-year) .timeline-node { top: calc(var(--node-top) + 1.25rem); }
+.timeline-item:has(.timeline-year) .timeline-year { top: 0; }
 
 .timeline-entry {
   position: relative;
-  margin-top: 0.5rem;
   overflow: hidden;
-  padding: 1.5rem 1.25rem 1.25rem;
+  padding: 1.375rem 1.25rem 1.125rem;
   border: 1px solid var(--line);
   border-radius: 0.875rem;
-  background: var(--surface);
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in oklab, var(--job) 7%, transparent), transparent 65%),
+    var(--surface);
+  /* Thin inner border, like a printed card. */
   box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px color-mix(in oklab, var(--job) 16%, transparent),
     0 1px 2px rgb(0 0 0 / 0.05),
     0 12px 24px -16px rgb(0 0 0 / 0.3);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
+/* Band on top, fading out like ink on the card edge. */
 .timeline-entry::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
+  height: 0.25rem;
+  background: linear-gradient(90deg, var(--job), color-mix(in oklab, var(--job) 20%, transparent));
+}
+/* Hands-on jobs: a warm, gold-tinted face. */
+.timeline-item[data-kind="hands-on"] .timeline-entry {
+  background:
+    radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--gold) 13%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.timeline-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.timeline-length {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  line-height: 1.375rem;
+  text-transform: none;
+}
+.timeline-length::before {
+  content: "";
+  width: 0.375rem;
   height: 0.375rem;
-  background: var(--lens);
+  border-radius: 50%;
+  background: var(--job);
+}
+
+@media (hover: hover) {
+  .timeline-item:not([data-dimmed]):hover .timeline-entry {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 4px var(--surface),
+      inset 0 0 0 5px color-mix(in oklab, var(--job) 28%, transparent),
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 18px 32px -18px rgb(0 0 0 / 0.35),
+      0 0 0 1px color-mix(in oklab, var(--job) 25%, transparent);
+  }
+  .timeline-item:not([data-dimmed]):hover .timeline-node {
+    box-shadow:
+      0 0 0 4px var(--bg),
+      0 0 14px 1px color-mix(in oklab, var(--job) 45%, transparent);
+  }
+}
+
+/* Dimmed jobs (other cards). */
+.timeline-item[data-dimmed] .timeline-node {
+  border-color: var(--line);
+  color: var(--muted);
 }
 .timeline-item[data-dimmed] .timeline-entry {
   background: transparent;
@@ -967,6 +1113,8 @@ body {
   color: var(--muted);
 }
 .timeline-item[data-dimmed] .timeline-entry::before { background: var(--line); }
+.timeline-item[data-dimmed] .timeline-length { color: var(--muted); }
+.timeline-item[data-dimmed] .timeline-length::before { background: var(--line); }
 
 /* Company logo: a small cream tile, like a card corner. Until the real logo
    exists, a dashed tile with the company initials. */
@@ -974,8 +1122,8 @@ body {
   display: grid;
   flex: none;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   overflow: hidden;
   padding: 0.25rem;
   border: 1px solid var(--line);
@@ -987,14 +1135,11 @@ body {
   background: var(--bg);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.04em;
 }
 .timeline-item[data-dimmed] .company-logo-empty { background: transparent; }
-@media (min-width: 48rem) {
-  .company-logo { width: 3.5rem; height: 3.5rem; }
-}
 
 .timeline-link {
   font-size: 0.9375rem;
@@ -1005,22 +1150,50 @@ body {
 }
 .timeline-link:hover { text-decoration-thickness: 2px; }
 
+/* From md: the center line. Each job spans two grid rows and starts one row
+   below the one before (gridRow, set by Timeline), so the left and right
+   columns interleave and the list is about half as tall. */
 @media (min-width: 48rem) {
   .timeline {
-    --pad: 13rem;
-    --rail: 11rem;
-    --dot-top: 1.625rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gap);
+    padding-left: 0;
   }
-  .timeline-dates {
+  .timeline::before { left: calc(50% - 0.75px); }
+
+  .timeline-item + .timeline-item { margin-top: 0; }
+  .timeline-item { padding-bottom: 1.5rem; }
+  .timeline-item[data-side="left"] { grid-column: 1; }
+  .timeline-item[data-side="right"] { grid-column: 2; }
+
+  .timeline-item[data-side="left"] .timeline-node { left: auto; right: calc(var(--gap) / -2 - var(--node) / 2); }
+  .timeline-item[data-side="right"] .timeline-node { left: calc(var(--gap) / -2 - var(--node) / 2); }
+  .timeline-item[data-side="left"] .timeline-year { left: calc(100% + var(--gap) / 2); }
+  .timeline-item[data-side="right"] .timeline-year { left: calc(var(--gap) / -2); }
+
+  /* A short line from the card to its node. */
+  .timeline-item::after {
+    content: "";
     position: absolute;
-    top: 1.5rem;
-    left: calc(-1 * var(--pad));
-    width: 9.5rem;
-    text-align: right;
+    top: calc(var(--node-top) + var(--node) / 2);
+    width: calc(var(--gap) / 2 - var(--node) / 2);
+    height: 1.5px;
+    background: color-mix(in oklab, var(--job) 55%, transparent);
   }
-  .timeline-entry {
-    margin-top: 0;
-    padding: 1.5rem 1.75rem;
+  .timeline-item:has(.timeline-year)::after { top: calc(var(--node-top) + 1.25rem + var(--node) / 2); }
+  .timeline-item[data-side="left"]::after { left: 100%; }
+  .timeline-item[data-side="right"]::after { right: 100%; }
+  .timeline-item[data-dimmed]::after { background: var(--line); }
+
+  .timeline-entry { padding: 1.5rem 1.5rem 1.25rem; }
+  .company-logo { width: 3rem; height: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-entry,
+  .timeline-node {
+    transition: none;
   }
 }
 
