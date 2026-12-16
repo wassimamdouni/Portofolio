@@ -761,6 +761,9 @@ body {
   border: 0;
   background: transparent;
   color: var(--holo-ink);
+  /* Handle width, also used by the opening sequence (right handle travel). */
+  --holo-handle-w: 1.75rem;
+  container-type: inline-size;
 }
 /* display only when open: a closed <dialog> must stay hidden. */
 .holo-scroll[open] {
@@ -783,7 +786,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   display: flex;
   flex: none;
   flex-direction: column;
-  width: 1.75rem;
+  width: var(--holo-handle-w);
   filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5)) drop-shadow(0 0 10px rgb(79 227 255 / 0.25));
 }
 .holo-handle svg { display: block; width: 100%; overflow: visible; }
@@ -1019,7 +1022,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 }
 
 @media (min-width: 48rem) {
-  .holo-handle { width: 3.5rem; }
+  .holo-scroll { --holo-handle-w: 3.5rem; }
   .holo-screen {
     margin-block: 2rem;
     padding: 1.75rem 2rem 2rem;
@@ -1030,19 +1033,99 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 }
 
 @media (min-width: 64rem) {
-  .holo-handle { width: 4.5rem; }
+  .holo-scroll { --holo-handle-w: 4.5rem; }
 }
 
-/* The scroll unrolls from its center when it opens: short, glow and width only. */
+/* Opening sequence (1 s): the right handle starts next to the left one and
+   rolls out to the right, turning as it goes (a light band sweeps round the
+   cylinder twice, with a small 3D tilt). The glass page is revealed exactly
+   behind it (same timing and curve), so the handle seems to pull the
+   hologram open. A cyan light trail with a few sparks follows the handle;
+   the page glow settles with one soft pulse. Content never scales or
+   distorts. With prefers-reduced-motion the scroll just appears, open. */
 @media (prefers-reduced-motion: no-preference) {
-  .holo-scroll[open] .holo-screen { animation: holo-unroll 250ms ease-out; }
-}
-@keyframes holo-unroll {
-  from {
-    opacity: 0;
-    transform: scaleX(0.9);
-    box-shadow: 0 0 0 color-mix(in srgb, var(--holo-glow) 0%, transparent);
+  .holo-scroll[open] {
+    --holo-open: 1000ms;
+    --holo-ease: cubic-bezier(0.65, 0, 0.25, 1);
+    perspective: 1200px;
   }
+  .holo-scroll[open] .holo-screen {
+    /* backwards, not both: once open, the clip goes away so the full glow shows. */
+    animation:
+      holo-reveal var(--holo-open) var(--holo-ease) backwards,
+      holo-settle 700ms ease-out var(--holo-open) both;
+  }
+  /* Slide and turn are separate animations: the slide uses the page's exact
+     timing and curve, so the page edge stays under the handle all the way. */
+  .holo-scroll[open] .holo-handle:last-child {
+    animation:
+      holo-roll var(--holo-open) var(--holo-ease) both,
+      holo-turn var(--holo-open) ease-in-out both;
+  }
+  /* Light band sweeping round the cylinder. The mask keeps it on the
+     handle's glass and gold, away from the box corners and the tip. */
+  .holo-scroll[open] .holo-handle:last-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 40%, rgb(255 255 255 / 0.45) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
+    mask-image:
+      linear-gradient(90deg, transparent 12%, #000 25% 75%, transparent 88%),
+      linear-gradient(transparent 2%, #000 6% 90%, transparent 95%);
+    mask-composite: intersect;
+    animation: holo-spin calc(var(--holo-open) / 2) linear 2 both;
+  }
+  /* Light trail and sparks behind the moving handle. */
+  .holo-scroll[open] .holo-handle:last-child::before {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    right: 50%;
+    width: min(14rem, 40cqi);
+    pointer-events: none;
+    background:
+      radial-gradient(circle, rgb(220 250 255 / 0.9) 0 1.5px, transparent 2px) 0 0 / 2.75rem 3.5rem,
+      radial-gradient(circle, rgb(79 227 255 / 0.8) 0 1px, transparent 1.5px) 1.3rem 1.7rem / 3.25rem 4.25rem,
+      linear-gradient(90deg, transparent, rgb(79 227 255 / 0.3) 70%, rgb(150 240 255 / 0.7));
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+    animation: holo-trail var(--holo-open) var(--holo-ease) both;
+  }
+}
+/* The clip's right edge ends one handle width past the page, so at every
+   moment it sits under the moving handle: never ahead of it, never behind. */
+@keyframes holo-reveal {
+  from { clip-path: inset(-3rem 100% -3rem -3rem); }
+  to { clip-path: inset(-3rem calc(-1 * var(--holo-handle-w)) -3rem -3rem); }
+}
+@keyframes holo-settle {
+  40% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--holo-glow) 30%, transparent),
+      0 0 36px color-mix(in srgb, var(--holo-glow) 70%, transparent),
+      0 0 110px color-mix(in srgb, var(--holo-deep) 55%, transparent),
+      inset 0 0 60px color-mix(in srgb, var(--holo-glow) 25%, transparent);
+  }
+}
+@keyframes holo-roll {
+  from { translate: calc(2 * var(--holo-handle-w) - 100cqi) 0; }
+  to { translate: none; }
+}
+@keyframes holo-turn {
+  from { rotate: y -28deg; }
+  60% { rotate: y 16deg; }
+  to { rotate: none; }
+}
+@keyframes holo-spin {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes holo-trail {
+  from { opacity: 0; background-position: 0 0, 1.3rem 1.7rem, 0 0; }
+  15% { opacity: 1; }
+  75% { opacity: 0.8; }
+  to { opacity: 0; background-position: -3rem 1rem, -2rem 0.5rem, 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
