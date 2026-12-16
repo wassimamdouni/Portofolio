@@ -1,9 +1,13 @@
 // The active lens lives in the URL (?lens=data-ai), which makes it shareable
 // and lets every section read the same value with useLens().
-// Client-only: call from "use client" components inside a <Suspense> boundary.
+// Client-only: call from "use client" components.
+//
+// Not useSearchParams: on this static page it forces a <Suspense> fallback,
+// so the browser rebuilt every lens section on load (slow on phones). Here
+// the server renders the default lens, React only hydrates it, and a ?lens=
+// in a shared link is applied right after.
 
-import { useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { DEFAULT_CARD, type CardId, type SkillLenses } from "./types";
 
 export const LENS_PARAM = "lens";
@@ -38,21 +42,33 @@ export function skillMatchesLens(
   );
 }
 
-export function useLens(lensIds: readonly CardId[]): [CardId, (id: CardId) => void] {
-  const searchParams = useSearchParams();
-  const lens = parseLens(searchParams.get(LENS_PARAM), lensIds);
+const listeners = new Set<() => void>();
 
-  const setLens = useCallback(
-    (id: CardId) => {
-      const next = new URLSearchParams(searchParams.toString());
-      next.set(LENS_PARAM, id);
-      // replaceState: no server round trip, no scroll jump, and the Back
-      // button is not filled with lens changes. Next.js syncs it into
-      // useSearchParams, so every reader re-renders.
-      window.history.replaceState(null, "", `?${next.toString()}${window.location.hash}`);
-    },
-    [searchParams],
-  );
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+
+const getLensParam = () => new URLSearchParams(window.location.search).get(LENS_PARAM);
+// The prerendered HTML has no URL: it shows the default lens.
+const getServerLensParam = () => null;
+
+export function useLens(lensIds: readonly CardId[]): [CardId, (id: CardId) => void] {
+  const value = useSyncExternalStore(subscribe, getLensParam, getServerLensParam);
+  const lens = parseLens(value, lensIds);
+
+  const setLens = useCallback((id: CardId) => {
+    const next = new URLSearchParams(window.location.search);
+    next.set(LENS_PARAM, id);
+    // replaceState: no server round trip, no scroll jump, and the Back
+    // button is not filled with lens changes. Then tell every reader.
+    window.history.replaceState(null, "", `?${next.toString()}${window.location.hash}`);
+    listeners.forEach((listener) => listener());
+  }, []);
 
   return [lens, setLens];
 }

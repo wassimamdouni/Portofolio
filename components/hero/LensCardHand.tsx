@@ -6,7 +6,7 @@ import { CardHand } from "./CardHand";
 
 type Props = Omit<ComponentProps<typeof CardHand>, "active" | "onSelect">;
 
-/** The card hand wired to the ?lens= URL param. Render inside <Suspense>. */
+/** The card hand wired to the ?lens= URL param. */
 export function LensCardHand(props: Props) {
   const [lens, setLens] = useLens(props.cards.map((card) => card.id));
   return <CardHand {...props} active={lens} onSelect={setLens} />;

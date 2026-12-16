@@ -1,8 +1,5 @@
-import { Suspense } from "react";
 import { getProfile } from "@/lib/profile";
-import { DEFAULT_CARD } from "@/lib/types";
 import { LensSkillGroups } from "./LensSkillGroups";
-import { SkillGroups } from "./SkillGroups";
 
 /** "Skills": grouped by area; skills that match the active lens are marked. */
 export function Skills() {
@@ -24,11 +21,7 @@ export function Skills() {
         {skills_section.intro}
       </p>
 
-      {/* useSearchParams needs a Suspense boundary. The fallback is the same
-          groups on the default lens, so the static HTML already shows every skill. */}
-      <Suspense fallback={<SkillGroups {...groupProps} lens={DEFAULT_CARD} />}>
-        <LensSkillGroups {...groupProps} />
-      </Suspense>
+      <LensSkillGroups {...groupProps} />
 
       {/* Soft skills belong to every card, so they are never filtered. */}
       <div className="mt-12 md:mt-16">

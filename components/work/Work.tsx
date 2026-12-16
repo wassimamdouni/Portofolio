@@ -1,8 +1,5 @@
-import { Suspense } from "react";
 import { getProfile } from "@/lib/profile";
-import { DEFAULT_CARD } from "@/lib/types";
 import { LensProjectList } from "./LensProjectList";
-import { ProjectList } from "./ProjectList";
 
 /** "Selected work": every project, re-sorted around the active lens. */
 export function Work() {
@@ -24,11 +21,7 @@ export function Work() {
         {work.intro}
       </p>
 
-      {/* useSearchParams needs a Suspense boundary. The fallback is the same
-          list on the default lens, so the static HTML already shows every project. */}
-      <Suspense fallback={<ProjectList {...listProps} lens={DEFAULT_CARD} />}>
-        <LensProjectList {...listProps} />
-      </Suspense>
+      <LensProjectList {...listProps} />
     </section>
   );
 }

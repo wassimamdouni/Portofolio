@@ -1170,3 +1170,13 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   .contact-link { transition: none; }
   .contact-link:hover { translate: none; }
 }
+
+/* ---------- Load speed ----------
+   Sections below the hero are laid out only when they come near the screen.
+   The first layout of the whole page was the longest task on phones.
+   "auto" remembers each section's real height once it has been shown. */
+
+main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
+}

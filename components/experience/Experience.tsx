@@ -1,8 +1,5 @@
-import { Suspense } from "react";
 import { getProfile } from "@/lib/profile";
-import { DEFAULT_CARD } from "@/lib/types";
 import { LensTimeline } from "./LensTimeline";
-import { Timeline } from "./Timeline";
 
 /** "Experience": every job as a timeline, re-sorted around the active lens. */
 export function Experience() {
@@ -24,11 +21,7 @@ export function Experience() {
         {experience_section.intro}
       </p>
 
-      {/* useSearchParams needs a Suspense boundary. The fallback is the same
-          timeline on the default lens, so the static HTML already shows every job. */}
-      <Suspense fallback={<Timeline {...timelineProps} lens={DEFAULT_CARD} />}>
-        <LensTimeline {...timelineProps} />
-      </Suspense>
+      <LensTimeline {...timelineProps} />
     </section>
   );
 }

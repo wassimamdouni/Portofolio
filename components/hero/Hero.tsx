@@ -1,7 +1,4 @@
-import { Suspense } from "react";
 import { getProfile } from "@/lib/profile";
-import { DEFAULT_CARD } from "@/lib/types";
-import { CardHand } from "./CardHand";
 import { LensCardHand } from "./LensCardHand";
 
 const buttonBase =
@@ -47,11 +44,7 @@ export function Hero() {
         </div>
         <p className="mt-3 text-center text-base text-muted md:text-lg">{hero.cards_hint}</p>
 
-        {/* useSearchParams needs a Suspense boundary. The fallback is the same
-            hand on the default lens, so the static HTML already shows the cards. */}
-        <Suspense fallback={<CardHand {...handProps} active={DEFAULT_CARD} />}>
-          <LensCardHand {...handProps} />
-        </Suspense>
+        <LensCardHand {...handProps} />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Project, Work } from "@/lib/types";
 import { StarIcon } from "../hero/CardIcon";
 import { ScrollHandle } from "./ScrollHandle";
@@ -16,17 +16,23 @@ const PLACEHOLDER_FRAMES = 2;
  * and focus return come from the browser.
  * The open button covers the whole project card (see .project-open in CSS).
  * Metrics are always shown with their caveat in the same panel (site rule).
+ * The scroll content is built only while open: 11 closed scrolls held most of
+ * the page DOM and slowed the first load on phones.
  */
 export function ProjectDetail({ project, work }: { project: Project; work: Work }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const id = `scroll-${project.id}`;
+
+  // Open the modal once its content has rendered.
+  useEffect(() => {
+    if (open && !dialog.current?.open) dialog.current?.showModal();
+  }, [open]);
 
   // A click on the backdrop lands on the <dialog> itself: close it.
   function onDialogClick(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) event.currentTarget.close();
   }
-
-  const hasMetrics = Boolean(project.metrics?.length);
 
   return (
     <>
@@ -34,107 +40,131 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
         type="button"
         className="project-open details-button mt-5"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => setOpen(true)}
       >
         {work.details_button}
         <span className="sr-only">: {project.title}</span>
       </button>
 
-      <dialog ref={dialog} aria-labelledby={`${id}-title`} className="holo-scroll" onClick={onDialogClick}>
-        <ScrollHandle />
+      <dialog
+        ref={dialog}
+        aria-labelledby={`${id}-title`}
+        className="holo-scroll"
+        onClick={onDialogClick}
+        onClose={() => setOpen(false)}
+      >
+        {open && <ScrollContent project={project} work={work} id={id} onClose={() => dialog.current?.close()} />}
+      </dialog>
+    </>
+  );
+}
 
-        <div className="holo-screen">
-          <header className="holo-header">
-            <div className="min-w-0">
-              <p className="holo-label">{project.date}</p>
-              <h2 id={`${id}-title`} className="holo-title">
-                {project.title}
-              </h2>
-            </div>
-            <button type="button" className="holo-close" onClick={() => dialog.current?.close()}>
-              {work.close_button}
-            </button>
-          </header>
+interface ScrollContentProps {
+  project: Project;
+  work: Work;
+  id: string;
+  onClose: () => void;
+}
 
-          <div className="holo-rule" aria-hidden="true">
-            <StarIcon className="holo-rule-star" />
+/** The inside of the scroll: two handles around the glass screen. */
+function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
+  const hasMetrics = Boolean(project.metrics?.length);
+
+  return (
+    <>
+      <ScrollHandle />
+
+      <div className="holo-screen">
+        <header className="holo-header">
+          <div className="min-w-0">
+            <p className="holo-label">{project.date}</p>
+            <h2 id={`${id}-title`} className="holo-title">
+              {project.title}
+            </h2>
           </div>
+          <button type="button" className="holo-close" onClick={onClose}>
+            {work.close_button}
+          </button>
+        </header>
 
-          <div className="holo-grid">
-            <Panel id={`${id}-overview`} icon="overview" title={work.overview_heading} wide>
-              <p className="max-w-[68ch]">{project.summary}</p>
-              {project.context && <p className="holo-muted mt-3 max-w-[68ch]">{project.context}</p>}
-            </Panel>
+        <div className="holo-rule" aria-hidden="true">
+          <StarIcon className="holo-rule-star" />
+        </div>
 
-            <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>
-              <ul role="list" className="holo-shots">
-                {project.screenshots.length > 0
-                  ? project.screenshots.map((shot) => (
-                      <li key={shot.src} className="holo-shot">
-                        <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 48rem) 22rem, 80vw" className="object-cover" />
-                      </li>
-                    ))
-                  : Array.from({ length: PLACEHOLDER_FRAMES }, (_, i) => (
-                      <li key={i} className="holo-shot holo-shot-empty">
-                        <ScrollIcon name="screenshots" className="size-8" />
-                        <span>{work.screenshot_placeholder}</span>
-                      </li>
-                    ))}
+        <div className="holo-grid">
+          <Panel id={`${id}-overview`} icon="overview" title={work.overview_heading} wide>
+            <p className="max-w-[68ch]">{project.summary}</p>
+            {project.context && <p className="holo-muted mt-3 max-w-[68ch]">{project.context}</p>}
+          </Panel>
+
+          <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>
+            <ul role="list" className="holo-shots">
+              {project.screenshots.length > 0
+                ? project.screenshots.map((shot) => (
+                    <li key={shot.src} className="holo-shot">
+                      <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 48rem) 22rem, 80vw" className="object-cover" />
+                    </li>
+                  ))
+                : Array.from({ length: PLACEHOLDER_FRAMES }, (_, i) => (
+                    <li key={i} className="holo-shot holo-shot-empty">
+                      <ScrollIcon name="screenshots" className="size-8" />
+                      <span>{work.screenshot_placeholder}</span>
+                    </li>
+                  ))}
+            </ul>
+          </Panel>
+
+          {project.highlights && project.highlights.length > 0 && (
+            <Panel id={`${id}-highlights`} icon="highlights" title={work.highlights_heading}>
+              <ul className="holo-list">
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </Panel>
+          )}
 
-            {project.highlights && project.highlights.length > 0 && (
-              <Panel id={`${id}-highlights`} icon="highlights" title={work.highlights_heading}>
-                <ul className="holo-list">
-                  {project.highlights.map((item) => (
-                    <li key={item}>{item}</li>
+          <div className="holo-column">
+            {hasMetrics && (
+              <Panel id={`${id}-results`} icon="results" title={work.metrics_heading}>
+                <dl aria-describedby={`${id}-caveat`} className="holo-metrics">
+                  {project.metrics!.map((metric) => (
+                    <div key={metric.label} className="flex flex-col-reverse">
+                      <dt className="holo-muted mt-1 text-sm">{metric.label}</dt>
+                      <dd className="holo-metric">{metric.value}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
+                {/* The caveat sits right under the numbers, inside the same panel. */}
+                <p id={`${id}-caveat`} className="holo-caveat">
+                  {project.metrics_caveat}
+                </p>
               </Panel>
             )}
 
-            <div className="holo-column">
-              {hasMetrics && (
-                <Panel id={`${id}-results`} icon="results" title={work.metrics_heading}>
-                  <dl aria-describedby={`${id}-caveat`} className="holo-metrics">
-                    {project.metrics!.map((metric) => (
-                      <div key={metric.label} className="flex flex-col-reverse">
-                        <dt className="holo-muted mt-1 text-sm">{metric.label}</dt>
-                        <dd className="holo-metric">{metric.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  {/* The caveat sits right under the numbers, inside the same panel. */}
-                  <p id={`${id}-caveat`} className="holo-caveat">
-                    {project.metrics_caveat}
-                  </p>
-                </Panel>
+            <Panel id={`${id}-timeline`} icon="timeline" title={work.timeline_heading}>
+              <p className="holo-date">{project.date}</p>
+              {project.status && (
+                <p className="mt-3 text-sm">
+                  <span className="holo-label">{work.status_label}:</span> {project.status}
+                </p>
               )}
+            </Panel>
 
-              <Panel id={`${id}-timeline`} icon="timeline" title={work.timeline_heading}>
-                <p className="holo-date">{project.date}</p>
-                {project.status && (
-                  <p className="mt-3 text-sm">
-                    <span className="holo-label">{work.status_label}:</span> {project.status}
-                  </p>
-                )}
-              </Panel>
-
-              <Panel id={`${id}-stack`} icon="stack" title={work.stack_label}>
-                <ul role="list" className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <li key={tech} className="holo-tag">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            </div>
+            <Panel id={`${id}-stack`} icon="stack" title={work.stack_label}>
+              <ul role="list" className="flex flex-wrap gap-1.5">
+                {project.stack.map((tech) => (
+                  <li key={tech} className="holo-tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
           </div>
         </div>
+      </div>
 
-        <ScrollHandle />
-      </dialog>
+      <ScrollHandle />
     </>
   );
 }
