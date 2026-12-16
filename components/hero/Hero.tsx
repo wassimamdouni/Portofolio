@@ -22,7 +22,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href={`mailto:${person.email}`}
+            href="#contact"
             className={`${buttonBase} bg-accent text-on-accent hover:bg-ink hover:text-bg`}
           >
             {hero.cta_contact}

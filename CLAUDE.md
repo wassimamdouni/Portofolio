@@ -78,7 +78,7 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - **Open TODO:** project screenshots. Every project has `"screenshots": []`, so the scroll shows placeholder frames. Wassim will supply the images (files go in `public/projects/<id>/`).
 - **Also done (metadata + speed):** title, description, Open Graph / Twitter tags (copy in `site` in the JSON), generated OG image (`app/opengraph-image.tsx`, fonts in `assets/fonts/`), favicon `app/icon.svg` + `app/apple-icon.tsx`, `sitemap.xml`, `robots.txt`. Lighthouse (local, production build): mobile Performance 93-100 (noisy on this PC), Accessibility, Best practices, SEO 100; desktop 100 in all four.
 - **Open TODO:** `site.url` in the JSON is empty until Wassim confirms the final address. Until then metadata uses the Vercel production URL (on Vercel) or localhost.
-- Speed rules: the lens is read with `useLens` (`useSyncExternalStore`, not `useSearchParams`), so sections prerender and only hydrate; a project scroll builds its content only while open; sections below the hero use `content-visibility: auto`.
-- **Next:** wait for Wassim. The hero Contact button still opens mailto directly (not `#contact`).
+- Speed rules: the lens is read with `useLens` (`useSyncExternalStore`, not `useSearchParams`), so sections prerender and only hydrate; a project scroll builds its content only while open.
+- **Next:** wait for Wassim.
 - `skill_lenses` (which card each skill group or skill belongs to) is my categorization, not from the PDF: Wassim may adjust it.
 - **Live:** https://wassim-amdouni-portofolio.vercel.app (Vercel project `wassim-amdouni-portofolio`, Hobby). Git remote `origin` = github.com/wassimamdouni/Portofolio; every push to `main` deploys to production, other branches make previews. The old v0 site is kept in that repo's history (merged 2026-12-16). `site.url` can stay empty: Vercel provides the production URL.
