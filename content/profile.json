@@ -78,7 +78,12 @@
     "intro": "Jobs that match the card you picked come first. The Joker shows every job, hands-on work included.",
     "match_heading": "In your hand",
     "other_heading": "Other cards",
-    "project_link": "See the project"
+    "project_link": "See the project",
+    "stat_roles": "roles",
+    "stat_tech": "in tech",
+    "stat_hands_on": "hands-on",
+    "month": "month",
+    "months": "months"
   },
   "skills_section": {
     "title": "Skills",
@@ -822,7 +827,12 @@
       "intro": "Les postes de la carte choisie viennent en premier. Le Joker montre tous les postes, y compris le travail de terrain.",
       "match_heading": "Dans votre main",
       "other_heading": "Autres cartes",
-      "project_link": "Voir le projet"
+      "project_link": "Voir le projet",
+      "stat_roles": "postes",
+      "stat_tech": "dans la tech",
+      "stat_hands_on": "sur le terrain",
+      "month": "mois",
+      "months": "mois"
     },
     "skills_section": {
       "title": "Compétences",

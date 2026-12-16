@@ -117,6 +117,13 @@ export interface ExperienceSection {
   other_heading: string;
   /** Link from a job to its project card. */
   project_link: string;
+  /** Words after the numbers in the summary line: "8 roles · 5 in tech · 3 hands-on". */
+  stat_roles: string;
+  stat_tech: string;
+  stat_hands_on: string;
+  /** Job length, counted from the dates (one / many). */
+  month: string;
+  months: string;
 }
 
 /** UI copy for the "Skills" section. */
