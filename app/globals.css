@@ -212,12 +212,15 @@ body {
 
 .playing-card {
   --lens: var(--card-ink);
-  /* All cards must fit the screen, even a 320px phone:
-     width = (screen - page padding) / number of cards + overlap.
+  /* All cards must fit the screen, even a 320px phone. n cards overlap
+     n - 1 times, so the row is as wide as the hand (100% = the hand
+     container) minus --room on each side, kept for the tilt of the outer
+     cards (with the page padding). Not 100vw: it grew with any overflow.
      --n (card count) is set on .card-hand by CardHand. */
   --overlap: 2rem;
   --w-max: 6.75rem;
-  --w: min(var(--w-max), calc((100vw - 3rem) / var(--n, 5) + var(--overlap)));
+  --room: 0.5rem;
+  --w: min(var(--w-max), calc((100% - 2 * var(--room) + (var(--n, 5) - 1) * var(--overlap)) / var(--n, 5)));
   --tilt: 4deg;
   container-type: inline-size;
   position: relative;
@@ -336,6 +339,7 @@ body {
   .playing-card {
     --w-max: 8rem;
     --tilt: 5deg;
+    --room: 1.75rem;
   }
 }
 
