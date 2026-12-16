@@ -77,7 +77,7 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
       <div className="holo-screen">
         <header className="holo-header">
           <div className="min-w-0">
-            <p className="holo-label">{project.date}</p>
+            {project.date && <p className="holo-label">{project.date}</p>}
             <h2 id={`${id}-title`} className="holo-title">
               {project.title}
             </h2>
@@ -142,14 +142,16 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
               </Panel>
             )}
 
-            <Panel id={`${id}-timeline`} icon="timeline" title={work.timeline_heading}>
-              <p className="holo-date">{project.date}</p>
-              {project.status && (
-                <p className="mt-3 text-sm">
-                  <span className="holo-label">{work.status_label}:</span> {project.status}
-                </p>
-              )}
-            </Panel>
+            {(project.date || project.status) && (
+              <Panel id={`${id}-timeline`} icon="timeline" title={work.timeline_heading}>
+                {project.date && <p className="holo-date">{project.date}</p>}
+                {project.status && (
+                  <p className="mt-3 text-sm first:mt-0">
+                    <span className="holo-label">{work.status_label}:</span> {project.status}
+                  </p>
+                )}
+              </Panel>
+            )}
 
             <Panel id={`${id}-stack`} icon="stack" title={work.stack_label}>
               <ul role="list" className="flex flex-wrap gap-1.5">

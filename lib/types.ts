@@ -174,7 +174,8 @@ export interface Project {
   title: string;
   /** Lenses this project belongs to. */
   cards: CardId[];
-  date: string;
+  /** Leave out when the dates are not confirmed: the site then shows none. */
+  date?: string;
   context?: string;
   summary: string;
   highlights?: string[];

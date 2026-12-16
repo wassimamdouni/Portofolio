@@ -18,8 +18,10 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
       className="project-card scroll-mt-8"
       data-dimmed={dimmed || undefined}
     >
-      <p className="font-mono text-xs tracking-wider text-muted uppercase">{project.date}</p>
-      <h4 id={titleId} className="mt-2 font-display text-xl leading-snug font-bold text-balance">
+      {project.date && (
+        <p className="font-mono text-xs tracking-wider text-muted uppercase">{project.date}</p>
+      )}
+      <h4 id={titleId} className="mt-2 font-display first:mt-0 text-xl leading-snug font-bold text-balance">
         {project.title}
       </h4>
       {project.context && <p className="mt-1 text-sm text-muted">{project.context}</p>}
