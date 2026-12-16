@@ -12,7 +12,12 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
   const titleId = `project-${project.id}-title`;
 
   return (
-    <article aria-labelledby={titleId} className="project-card" data-dimmed={dimmed || undefined}>
+    <article
+      id={`project-${project.id}`}
+      aria-labelledby={titleId}
+      className="project-card scroll-mt-8"
+      data-dimmed={dimmed || undefined}
+    >
       <p className="font-mono text-xs tracking-wider text-muted uppercase">{project.date}</p>
       <h4 id={titleId} className="mt-2 font-display text-xl leading-snug font-bold text-balance">
         {project.title}

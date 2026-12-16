@@ -423,12 +423,13 @@ body {
    Other projects: dimmed (no fill, no band, muted text) but never hidden.
    Dimming uses the muted token, not opacity, so text keeps AA contrast. */
 
-.project-list { --lens: var(--accent); }
-.project-list[data-lens="data-ai"] { --lens: var(--lens-data-ai); }
-.project-list[data-lens="mobile"] { --lens: var(--lens-mobile); }
-.project-list[data-lens="iot"] { --lens: var(--lens-iot); }
-.project-list[data-lens="web"] { --lens: var(--lens-web); }
-.project-list[data-lens="joker"] { --lens: var(--gold); }
+/* --lens: the active lens color, shared by every lens-sorted section. */
+:is(.project-list, .timeline-section, .skill-groups) { --lens: var(--accent); }
+:is(.project-list, .timeline-section, .skill-groups)[data-lens="data-ai"] { --lens: var(--lens-data-ai); }
+:is(.project-list, .timeline-section, .skill-groups)[data-lens="mobile"] { --lens: var(--lens-mobile); }
+:is(.project-list, .timeline-section, .skill-groups)[data-lens="iot"] { --lens: var(--lens-iot); }
+:is(.project-list, .timeline-section, .skill-groups)[data-lens="web"] { --lens: var(--lens-web); }
+:is(.project-list, .timeline-section, .skill-groups)[data-lens="joker"] { --lens: var(--gold); }
 
 /* Name of the active lens next to the "In your hand" heading. */
 .lens-chip {
@@ -530,6 +531,185 @@ body {
     background: var(--ink);
     color: var(--bg);
   }
+}
+
+/* ---------- Lens tags ----------
+   The lens tags of a job: mono label with a diamond in that lens color. */
+
+.card-tag {
+  --tag: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+}
+.card-tag::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  rotate: 45deg;
+  background: var(--tag);
+}
+.card-tag[data-card="data-ai"] { --tag: var(--lens-data-ai); }
+.card-tag[data-card="mobile"] { --tag: var(--lens-mobile); }
+.card-tag[data-card="iot"] { --tag: var(--lens-iot); }
+.card-tag[data-card="web"] { --tag: var(--lens-web); }
+.card-tag[data-card="joker"] { --tag: var(--gold); }
+
+/* ---------- Experience timeline ----------
+   A gold rail with a diamond (like a card suit) for each job. Phone: dates
+   sit above each entry. From md: dates in their own column left of the rail.
+   Matching jobs: surface card with a band in the lens color.
+   Other jobs: dimmed with the muted token (not opacity), so text keeps AA. */
+
+.timeline {
+  --pad: 2rem;
+  --rail: 0.5rem;
+  --dot: 0.875rem;
+  --dot-top: 0.125rem;
+  position: relative;
+  padding-left: var(--pad);
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(var(--rail) - 0.75px);
+  width: 1.5px;
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.timeline-item { position: relative; }
+.timeline-item + .timeline-item { margin-top: 1.5rem; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: var(--dot-top);
+  left: calc(var(--rail) - var(--pad) - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  rotate: 45deg;
+  border: 2px solid var(--bg);
+  border-radius: 0.125rem;
+  background: var(--lens);
+}
+.timeline-item[data-dimmed]::before {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+.timeline-entry {
+  position: relative;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 12px 24px -16px rgb(0 0 0 / 0.3);
+}
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+  background: var(--lens);
+}
+.timeline-item[data-dimmed] .timeline-entry {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.timeline-item[data-dimmed] .timeline-entry::before { background: var(--line); }
+
+.timeline-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.timeline-link:hover { text-decoration-thickness: 2px; }
+
+@media (min-width: 48rem) {
+  .timeline {
+    --pad: 13rem;
+    --rail: 11rem;
+    --dot-top: 1.625rem;
+  }
+  .timeline-dates {
+    position: absolute;
+    top: 1.5rem;
+    left: calc(-1 * var(--pad));
+    width: 9.5rem;
+    text-align: right;
+  }
+  .timeline-entry {
+    margin-top: 0;
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+/* ---------- Skills ----------
+   Groups in JSON order. Skills that match the lens: ink text, border and
+   diamond in the lens color. Others: muted. A group with no match has no
+   fill. On the Joker lens every skill matches, so the tags stay plain. */
+
+.skill-group {
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+.skill-group[data-dimmed] {
+  background: transparent;
+  color: var(--muted);
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.625rem;
+}
+.skill-tag[data-match] {
+  border-color: var(--lens);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--lens);
+}
+.skill-tag[data-match]::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  rotate: 45deg;
+  background: var(--lens);
+}
+.skill-groups[data-lens="joker"] .skill-tag[data-match] {
+  border-color: var(--line);
+  box-shadow: none;
+}
+.skill-groups[data-lens="joker"] .skill-tag[data-match]::before { content: none; }
+
+.soft-skill {
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
 }
 
 /* ---------- Project scroll (detail view) ----------

@@ -4,7 +4,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useCallback } from "react";
-import { DEFAULT_CARD, type CardId } from "./types";
+import { DEFAULT_CARD, type CardId, type SkillLenses } from "./types";
 
 export const LENS_PARAM = "lens";
 
@@ -23,6 +23,19 @@ export function splitByLens<T extends { cards: CardId[] }>(items: T[], lens: Car
     matching: items.filter((item) => item.cards.includes(lens)),
     others: items.filter((item) => !item.cards.includes(lens)),
   };
+}
+
+/** True if a skill belongs to the lens. The Joker lens matches every skill. */
+export function skillMatchesLens(
+  group: string,
+  skill: string,
+  lens: CardId,
+  skillLenses: SkillLenses,
+): boolean {
+  if (lens === "joker") return true;
+  return Boolean(
+    skillLenses.groups[group]?.includes(lens) || skillLenses.skills[skill]?.includes(lens),
+  );
 }
 
 export function useLens(lensIds: readonly CardId[]): [CardId, (id: CardId) => void] {

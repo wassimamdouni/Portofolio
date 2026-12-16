@@ -48,6 +48,19 @@
     "overview_heading": "Overview",
     "timeline_heading": "Timeline"
   },
+  "experience_section": {
+    "title": "Experience",
+    "intro": "Jobs that match the card you picked come first. The Joker shows every job, hands-on work included.",
+    "match_heading": "In your hand",
+    "other_heading": "Other cards",
+    "project_link": "See the project"
+  },
+  "skills_section": {
+    "title": "Skills",
+    "intro": "Grouped by area. Skills that match the card you picked are marked in its color.",
+    "match_label": "matches your card",
+    "soft_heading": "Soft skills"
+  },
   "cards": [
     {
       "id": "data-ai",
@@ -172,6 +185,69 @@
     "Self-learning",
     "Customer communication"
   ],
+  "skill_lenses": {
+    "_note": "Which hero cards each skill belongs to, for the highlight in the Skills section. A skill matches a card if its group or the skill itself lists it.",
+    "groups": {
+      "Data Science & AI": [
+        "data-ai"
+      ],
+      "Data Engineering & Big Data": [
+        "data-ai"
+      ],
+      "Mobile": [
+        "mobile"
+      ],
+      "Web & Backend": [
+        "web"
+      ],
+      "Databases": [
+        "web"
+      ],
+      "Embedded & IoT": [
+        "iot"
+      ],
+      "Cloud & DevOps": [
+        "web"
+      ]
+    },
+    "skills": {
+      "Python": [
+        "data-ai",
+        "web"
+      ],
+      "R": [
+        "data-ai"
+      ],
+      "SQL": [
+        "data-ai",
+        "web"
+      ],
+      "Dart": [
+        "mobile"
+      ],
+      "Kotlin": [
+        "mobile"
+      ],
+      "Java": [
+        "mobile"
+      ],
+      "C": [
+        "iot"
+      ],
+      "Postman": [
+        "web"
+      ],
+      "Jupyter Notebook": [
+        "data-ai"
+      ],
+      "Yocto": [
+        "iot"
+      ],
+      "Figma": [
+        "mobile"
+      ]
+    }
+  },
   "projects": [
     {
       "id": "chest-xray",
@@ -517,7 +593,8 @@
       "cards": [
         "mobile"
       ],
-      "summary": "Built the Flutter + Firebase gym app on my own, from Figma design to testing. See project."
+      "summary": "Built the Flutter + Firebase gym app on my own, from Figma design to testing.",
+      "project": "body-gym"
     },
     {
       "role": "Data Scientist & AI Application Developer",
@@ -526,7 +603,8 @@
       "cards": [
         "data-ai"
       ],
-      "summary": "Chest X-ray classification and lung segmentation models, served by a Django REST API and used in a Flutter app. See project."
+      "summary": "Chest X-ray classification and lung segmentation models, served by a Django REST API and used in a Flutter app.",
+      "project": "chest-xray"
     },
     {
       "role": "Mobile Developer",
@@ -535,7 +613,8 @@
       "cards": [
         "mobile"
       ],
-      "summary": "Built the administrator app for car reservations on my own, in a two-person team. See project."
+      "summary": "Built the administrator app for car reservations on my own, in a two-person team.",
+      "project": "neapolis-car"
     },
     {
       "role": "Higher Technician in Calibration",
@@ -554,7 +633,8 @@
         "mobile",
         "web"
       ],
-      "summary": "Two Flutter apps and a Django REST API for international conference management, in a two-person Agile Scrum team. See project."
+      "summary": "Two Flutter apps and a Django REST API for international conference management, in a two-person Agile Scrum team.",
+      "project": "sbc-conferences"
     },
     {
       "role": "Android Developer Intern",
@@ -564,7 +644,8 @@
         "mobile",
         "web"
       ],
-      "summary": "Worked under supervision on an Android (Java) app with a Django backend that checks ID cards with an OCR API. See project."
+      "summary": "Worked under supervision on an Android (Java) app with a Django backend that checks ID cards with an OCR API.",
+      "project": "ocr-identity"
     },
     {
       "role": "Technical Support Technician Intern",

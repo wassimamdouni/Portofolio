@@ -44,7 +44,22 @@ function validate(data: ProfileFile): void {
     });
   });
 
-  data.experience.forEach((e) => checkCards(`experience.${e.org}`, e.cards));
+  data.experience.forEach((e) => {
+    checkCards(`experience.${e.org}`, e.cards);
+    if (e.project && !projectIds.has(e.project)) {
+      errors.push(`experience.${e.org}: unknown project "${e.project}"`);
+    }
+  });
+
+  const allSkills = new Set(Object.values(data.skills).flat());
+  Object.entries(data.skill_lenses.groups).forEach(([group, cards]) => {
+    if (!(group in data.skills)) errors.push(`skill_lenses.groups: unknown skill group "${group}"`);
+    checkCards(`skill_lenses.groups.${group}`, cards);
+  });
+  Object.entries(data.skill_lenses.skills).forEach(([skill, cards]) => {
+    if (!allSkills.has(skill)) errors.push(`skill_lenses.skills: unknown skill "${skill}"`);
+    checkCards(`skill_lenses.skills.${skill}`, cards);
+  });
 
   if (errors.length) {
     throw new Error(`content/profile.json is invalid:\n- ${errors.join("\n- ")}`);

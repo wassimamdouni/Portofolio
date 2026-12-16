@@ -69,6 +69,25 @@ export interface Work {
   screenshot_placeholder: string;
 }
 
+/** UI copy for the "Experience" section. */
+export interface ExperienceSection {
+  title: string;
+  intro: string;
+  match_heading: string;
+  other_heading: string;
+  /** Link from a job to its project card. */
+  project_link: string;
+}
+
+/** UI copy for the "Skills" section. */
+export interface SkillsSection {
+  title: string;
+  intro: string;
+  /** Screen-reader text after a skill that matches the active lens. */
+  match_label: string;
+  soft_heading: string;
+}
+
 export interface Card {
   id: CardId;
   /** Short name for the card's corner index, e.g. "IoT". */
@@ -81,6 +100,16 @@ export interface Card {
 
 /** Skill group name -> list of skills, e.g. "Mobile": ["Flutter", ...]. */
 export type Skills = Record<string, string[]>;
+
+/**
+ * Which lenses each skill belongs to. A skill matches a lens when its group
+ * or the skill itself lists that lens.
+ */
+export interface SkillLenses {
+  _note?: string;
+  groups: Record<string, CardId[]>;
+  skills: Record<string, CardId[]>;
+}
 
 export interface Metric {
   label: string;
@@ -118,6 +147,8 @@ export interface Experience {
   dates: string;
   cards: CardId[];
   summary: string;
+  /** Id of the related project, linked from the timeline. */
+  project?: string;
 }
 
 export interface Education {
@@ -135,9 +166,12 @@ export interface ProfileFile {
   ui: Ui;
   hero: Hero;
   work: Work;
+  experience_section: ExperienceSection;
+  skills_section: SkillsSection;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
+  skill_lenses: SkillLenses;
   projects: Project[];
   experience: Experience[];
   education: Education[];
