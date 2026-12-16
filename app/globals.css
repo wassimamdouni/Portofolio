@@ -50,6 +50,15 @@
   --holo-deep: light-dark(#5cc6e6, #1e78dc);
   --holo-text-glow: light-dark(transparent, rgb(79 227 255 / 0.55));
   --holo-gold: light-dark(#b07a1e, #e0b04a);
+
+  /* Admin charts (app/(admin)/admin/admin.css). Two series on one axis:
+     page views in the accent red, visitors in teal. Checked with the dataviz
+     validator on the surface of each theme (lightness, chroma, colorblind
+     separation, contrast). Marks only, never text. */
+  --chart-views: var(--accent);
+  --chart-visitors: light-dark(#008e8a, #1fa39f);
+  /* Admin only: success (saved, published, up). AA on surface in both themes. */
+  --ok: light-dark(#16794c, #5fd39b);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
