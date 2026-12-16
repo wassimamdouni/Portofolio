@@ -1,14 +1,51 @@
 // Rebuilds the site content (ProfileFile) from the Supabase tables.
 // English comes from the typed columns, French from each row's `fr` overlay,
 // so lib/profile.ts can check and merge it exactly as it did the old JSON.
-// Only published projects and jobs are read, whoever asks: the admin's
-// checks then see the same content as a visitor.
+// Two steps: fetchRows() reads the raw rows, buildFile() turns them into the
+// content. The admin applies a change to the rows in memory and checks the
+// result with buildFile() before it writes anything.
+// Only published projects and jobs reach the content, whoever asks: the
+// admin's checks see the same content as a visitor.
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Card, CardId, ProfileFile, Translation } from "./types";
 
-type Fr = Record<string, unknown>;
-type Row = Record<string, unknown> & { fr: Fr };
+export type Fr = Record<string, unknown>;
+export type Row = Record<string, unknown> & { fr: Fr };
+
+/** Tables ordered by `position`. */
+export const ROW_TABLES = [
+  "cards", "projects", "experience", "skill_groups", "skills", "soft_skills",
+  "education", "certifications", "clubs", "languages",
+] as const;
+export type RowTable = (typeof ROW_TABLES)[number];
+
+export interface SectionRow {
+  key: string;
+  en: Fr;
+  fr: Fr;
+}
+
+export type Rows = Record<RowTable, Row[]> & { sections: SectionRow[] };
+
+export async function fetchRows(db: SupabaseClient): Promise<Rows> {
+  const [sectionRows, ...tables] = await Promise.all([
+    db.from("sections").select("key, en, fr"),
+    ...ROW_TABLES.map((t) => db.from(t).select("*").order("position")),
+  ]);
+  if (sectionRows.error) throw new Error(`Could not read sections: ${sectionRows.error.message}`);
+  const rows = { sections: (sectionRows.data ?? []) as SectionRow[] } as Rows;
+  ROW_TABLES.forEach((t, i) => {
+    const { data, error } = tables[i];
+    if (error) throw new Error(`Could not read ${t}: ${error.message}`);
+    rows[t] = (data ?? []) as Row[];
+  });
+  return rows;
+}
+
+export async function fetchProfileFile(db: SupabaseClient): Promise<ProfileFile> {
+  return buildFile(await fetchRows(db));
+}
 
 /** Drops null and undefined values, so optional fields stay absent. */
 function compact<T extends Record<string, unknown>>(obj: T): T {
@@ -18,32 +55,16 @@ function compact<T extends Record<string, unknown>>(obj: T): T {
 /** An empty list means "none": leave the field out, as the JSON did. */
 const listOrNothing = <T,>(list: T[] | null | undefined) => (list && list.length ? list : undefined);
 
-async function all(db: SupabaseClient, table: string, published = false): Promise<Row[]> {
-  let query = db.from(table).select("*").order("position");
-  if (published) query = query.eq("published", true);
-  const { data, error } = await query;
-  if (error) throw new Error(`Could not read ${table}: ${error.message}`);
-  return (data ?? []) as Row[];
-}
+/** The content from the rows: pure, so the admin can run it on a changed copy. */
+export function buildFile(rows: Rows): ProfileFile {
+  const byPosition = (list: Row[]) => [...list].sort((a, b) => (a.position as number) - (b.position as number));
+  const [cards, groups, skills, soft, education, certifications, clubs, languages] = (
+    ["cards", "skill_groups", "skills", "soft_skills", "education", "certifications", "clubs", "languages"] as const
+  ).map((t) => byPosition(rows[t]));
+  const projects = byPosition(rows.projects).filter((p) => p.published);
+  const experience = byPosition(rows.experience).filter((e) => e.published);
 
-export async function fetchProfileFile(db: SupabaseClient): Promise<ProfileFile> {
-  const [sectionRows, cards, projects, experience, groups, skills, soft, education, certifications, clubs, languages] =
-    await Promise.all([
-      db.from("sections").select("key, en, fr"),
-      all(db, "cards"),
-      all(db, "projects", true),
-      all(db, "experience", true),
-      all(db, "skill_groups"),
-      all(db, "skills"),
-      all(db, "soft_skills"),
-      all(db, "education"),
-      all(db, "certifications"),
-      all(db, "clubs"),
-      all(db, "languages"),
-    ]);
-  if (sectionRows.error) throw new Error(`Could not read sections: ${sectionRows.error.message}`);
-
-  const sections = new Map((sectionRows.data ?? []).map((r) => [r.key as string, { en: r.en as Fr, fr: (r.fr ?? {}) as Fr }]));
+  const sections = new Map(rows.sections.map((r) => [r.key, { en: r.en, fr: r.fr ?? {} }]));
   const section = (key: string) => {
     const s = sections.get(key);
     if (!s) throw new Error(`sections: the "${key}" row is missing`);

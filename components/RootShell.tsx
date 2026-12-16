@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ThemeToggle, THEME_SCRIPT } from "@/components/ThemeToggle";
 import { Tracker } from "@/components/Tracker";
+import { fontVariables } from "@/lib/fonts";
 import { getProfile, siteUrl } from "@/lib/profile";
 import { LOCALE_PATHS, LOCALES, OG_LOCALES, type Locale } from "@/lib/types";
 import "@/app/globals.css";
@@ -12,22 +12,6 @@ import "@/app/globals.css";
 // Each language has its own root layout (app/(en)/layout.tsx and
 // app/(fr)/layout.tsx) so <html lang> is right in the prerendered HTML.
 // Both render this shell.
-
-const display = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-});
-
-const sans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 export async function rootMetadata(locale: Locale): Promise<Metadata> {
   const [{ site, person }, base] = await Promise.all([getProfile(locale), siteUrl()]);
@@ -75,7 +59,7 @@ export async function RootShell({ locale, children }: { locale: Locale; children
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
     >
       {/* Root layout shell, not a page: a plain <head> is right here. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
