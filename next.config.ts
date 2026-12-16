@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   // No effect on production builds.
   allowedDevOrigins: ["192.168.1.*"],
   cacheComponents: true,
+  experimental: {
+    // app/global-not-found.tsx: each language has its own root layout, so the
+    // 404 page needs its own (see that file).
+    globalNotFound: true,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

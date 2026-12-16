@@ -1,8 +1,9 @@
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 
 /** Site footer: name and city, a short credit, and a link back to the top. */
-export function Footer() {
-  const { person, footer } = getProfile();
+export function Footer({ locale }: { locale: Locale }) {
+  const { person, footer } = getProfile(locale);
 
   return (
     <footer className="site-footer">

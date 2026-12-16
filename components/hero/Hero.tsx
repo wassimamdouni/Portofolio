@@ -1,11 +1,12 @@
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 import { LensCardHand } from "./LensCardHand";
 
 const buttonBase =
   "inline-flex h-12 items-center justify-center rounded-full px-6 font-medium transition-colors motion-reduce:transition-none";
 
-export function Hero() {
-  const { person, hero, cards } = getProfile();
+export function Hero({ locale }: { locale: Locale }) {
+  const { person, hero, cards } = getProfile(locale);
   const handProps = { cards, labelledBy: "card-hand-label", activeLabel: hero.active_label };
 
   return (

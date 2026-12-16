@@ -15,6 +15,16 @@ export function isCardId(value: unknown): value is CardId {
 /** Lens selected when the site opens: the Joker, the full picture. */
 export const DEFAULT_CARD: CardId = "joker";
 
+/** Site languages. English is the base content; French comes from the `fr` key. */
+export const LOCALES = ["en", "fr"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+/** Home page of each language. English stays at the root. */
+export const LOCALE_PATHS: Record<Locale, string> = { en: "/", fr: "/fr" };
+
+/** Open Graph locale of each language. */
+export const OG_LOCALES: Record<Locale, string> = { en: "en_US", fr: "fr_FR" };
+
 /** CEFR levels, lowest first. */
 export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
@@ -48,6 +58,10 @@ export interface Site {
 export interface Ui {
   /** Label of the light/dark switch. */
   theme_toggle: string;
+  /** Label of the EN / FR switch. */
+  language_switch: string;
+  /** Each language's name, written in that language, e.g. "Français". */
+  language_names: Record<Locale, string>;
 }
 
 /** UI copy for the hero section. */
@@ -139,6 +153,13 @@ export interface ContactSection {
 export interface Footer {
   back_to_top: string;
   built_with: string;
+}
+
+/** Copy of the 404 page, shown in every language at once. */
+export interface NotFound {
+  title: string;
+  text: string;
+  home_link: string;
 }
 
 export interface Card {
@@ -241,6 +262,7 @@ export interface ProfileFile {
   education_section: EducationSection;
   contact_section: ContactSection;
   footer: Footer;
+  not_found: NotFound;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
@@ -250,9 +272,33 @@ export interface ProfileFile {
   education: Education[];
   certifications: Certification[];
   clubs: Club[];
+  /** French text, laid over the English content (see Translation). */
+  fr: Translation;
   /** Facts waiting for confirmation. Must never be rendered on the site. */
   unconfirmed: string[];
 }
 
-/** What components get: the file minus internal notes and unconfirmed items. */
-export type Profile = Omit<ProfileFile, "_note" | "unconfirmed">;
+type DeepPartial<T> = T extends (infer U)[]
+  ? DeepPartial<U>[]
+  : T extends object
+    ? { [K in keyof T]?: DeepPartial<T[K]> }
+    : T;
+
+/**
+ * Another language, laid over the English content: same keys, same array
+ * lengths and order. A field left out stays in English (tech names, stack...).
+ * Skill groups and skill names are object keys in English, so they are
+ * renamed with the two maps instead.
+ */
+export type Translation = DeepPartial<
+  Omit<ProfileFile, "_note" | "unconfirmed" | "fr" | "skills" | "skill_lenses">
+> & {
+  _note?: string;
+  /** English group name -> translated name, e.g. "Databases": "Bases de données". */
+  skill_group_names?: Record<string, string>;
+  /** English skill name -> translated name. Tech names stay as they are. */
+  skill_names?: Record<string, string>;
+};
+
+/** What components get: one language, minus internal notes and unconfirmed items. */
+export type Profile = Omit<ProfileFile, "_note" | "unconfirmed" | "fr">;

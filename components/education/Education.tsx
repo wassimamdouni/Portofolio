@@ -1,12 +1,12 @@
 import { getProfile } from "@/lib/profile";
-import { CEFR_LEVELS } from "@/lib/types";
+import { CEFR_LEVELS, type Locale } from "@/lib/types";
 
 /**
  * "Education & certifications": degrees with their final grades, then
  * certifications, clubs and languages. Same for every lens, so no client code.
  */
-export function Education() {
-  const { education_section: copy, education, certifications, clubs, person } = getProfile();
+export function Education({ locale }: { locale: Locale }) {
+  const { education_section: copy, education, certifications, clubs, person } = getProfile(locale);
 
   return (
     <section

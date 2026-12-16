@@ -1,9 +1,10 @@
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 import { LensProjectList } from "./LensProjectList";
 
 /** "Selected work": every project, re-sorted around the active lens. */
-export function Work() {
-  const { work, cards, projects } = getProfile();
+export function Work({ locale }: { locale: Locale }) {
+  const { work, cards, projects } = getProfile(locale);
   const listProps = { work, cards, projects };
 
   return (

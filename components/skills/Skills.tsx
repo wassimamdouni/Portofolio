@@ -1,9 +1,10 @@
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 import { LensSkillGroups } from "./LensSkillGroups";
 
 /** "Skills": grouped by area; skills that match the active lens are marked. */
-export function Skills() {
-  const { skills_section, cards, skills, skill_lenses, soft_skills } = getProfile();
+export function Skills({ locale }: { locale: Locale }) {
+  const { skills_section, cards, skills, skill_lenses, soft_skills } = getProfile(locale);
   const groupProps = { copy: skills_section, cards, skills, skillLenses: skill_lenses };
 
   return (

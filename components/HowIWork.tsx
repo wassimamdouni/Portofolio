@@ -1,9 +1,10 @@
 import { SuitIcon } from "@/components/hero/CardIcon";
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 
 /** "How I work": three short sentences, each marked with a card suit. Same for every lens. */
-export function HowIWork() {
-  const { how_i_work: copy } = getProfile();
+export function HowIWork({ locale }: { locale: Locale }) {
+  const { how_i_work: copy } = getProfile(locale);
 
   return (
     <section

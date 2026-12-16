@@ -1,9 +1,10 @@
 import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
 import { LensTimeline } from "./LensTimeline";
 
 /** "Experience": every job as a timeline, re-sorted around the active lens. */
-export function Experience() {
-  const { experience_section, cards, experience } = getProfile();
+export function Experience({ locale }: { locale: Locale }) {
+  const { experience_section, cards, experience } = getProfile(locale);
   const timelineProps = { copy: experience_section, cards, experience };
 
   return (

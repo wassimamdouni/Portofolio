@@ -3,18 +3,15 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { CardIcon, StarIcon, SuitIcon } from "@/components/hero/CardIcon";
 import { getProfile } from "@/lib/profile";
-import type { Card } from "@/lib/types";
+import type { Card, Locale } from "@/lib/types";
 
 // Social preview: the Joker's Table in the light theme. Name and intro on the
 // left, the hand of cards on the right with the Joker in the center (active).
 // Built once at build time. Colors are the tokens from app/globals.css
 // (this renderer cannot read CSS variables).
+// Used by app/(en)/opengraph-image.tsx and app/(fr)/fr/opengraph-image.tsx.
 
-const { site, person, hero, cards } = getProfile();
-
-export const alt = site.og_alt;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const OG_SIZE = { width: 1200, height: 630 };
 
 const C = {
   bg: "#f7f1e6",
@@ -46,7 +43,8 @@ const [display, sans, mono] = await Promise.all([
   readFile(join(fontDir, "IBMPlexMono-Medium.ttf")),
 ]);
 
-export default function Image() {
+export function ogImage(locale: Locale) {
+  const { person, hero, cards } = getProfile(locale);
   const lensCards = cards.filter((c) => c.id !== "joker");
   const mid = Math.floor(cards.length / 2);
 
@@ -155,7 +153,7 @@ export default function Image() {
       </div>
     ),
     {
-      ...size,
+      ...OG_SIZE,
       fonts: [
         { name: "Space Grotesk", data: display, weight: 700, style: "normal" },
         { name: "Plex Sans", data: sans, weight: 400, style: "normal" },

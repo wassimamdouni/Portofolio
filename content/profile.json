@@ -29,7 +29,12 @@
     ]
   },
   "ui": {
-    "theme_toggle": "Dark mode"
+    "theme_toggle": "Dark mode",
+    "language_switch": "Language",
+    "language_names": {
+      "en": "English",
+      "fr": "Français"
+    }
   },
   "hero": {
     "intro": "I work where software, AI and data meet, turning technical ideas into apps, models and devices that really work.",
@@ -98,6 +103,11 @@
   "footer": {
     "back_to_top": "Back to top",
     "built_with": "Built with Next.js and Tailwind CSS."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This card is not in the deck.",
+    "home_link": "Back to the portfolio"
   },
   "cards": [
     {
@@ -737,6 +747,421 @@
       "dates": "2021 - 2022"
     }
   ],
+  "fr": {
+    "_note": "French text, written by Claude on 2026-12-16 from the English content; Wassim may reword it. Same keys and same order as the English content. A field left out stays in English (tech names, stack, grades). Skill groups and skill names are renamed with skill_group_names and skill_names. Non-breaking spaces (\\u00a0) go before : ; ? ! % and inside big numbers.",
+    "site": {
+      "title": "Wassim Amdouni\u00a0: développeur Data & IA, mobile, IoT et web",
+      "description": "Wassim Amdouni, développeur à Tunis. Data et IA, applications Flutter et Android, objets connectés (IoT) et backends Django. Projets, expérience, compétences et contact.",
+      "og_alt": "Wassim Amdouni, une main de cartes à jouer\u00a0: Data & IA, Mobile, Le Joker, IoT et Web."
+    },
+    "person": {
+      "location": "Tunis, Tunisie",
+      "languages": [
+        {
+          "name": "Arabe"
+        },
+        {
+          "name": "Anglais"
+        },
+        {
+          "name": "Français"
+        }
+      ]
+    },
+    "ui": {
+      "theme_toggle": "Mode sombre",
+      "language_switch": "Langue"
+    },
+    "hero": {
+      "intro": "Je travaille là où le logiciel, l’IA et les données se rencontrent. Je transforme des idées techniques en applications, modèles et objets qui fonctionnent vraiment.",
+      "cta_contact": "Contact",
+      "cta_work": "Voir mes projets",
+      "cards_label": "Choisissez une carte",
+      "cards_hint": "Chaque carte montre mon travail sous un angle différent.",
+      "active_label": "Carte choisie"
+    },
+    "work": {
+      "title": "Projets choisis",
+      "intro": "Les projets de la carte choisie viennent en premier. Les autres restent en dessous.",
+      "match_heading": "Dans votre main",
+      "other_heading": "Autres cartes",
+      "stack_label": "Technologies",
+      "status_label": "Statut",
+      "details_button": "Ouvrir le parchemin",
+      "close_button": "Fermer",
+      "highlights_heading": "Ce que j’ai fait",
+      "metrics_heading": "Résultats",
+      "screenshots_heading": "Captures d’écran",
+      "screenshot_placeholder": "Capture d’écran bientôt disponible",
+      "overview_heading": "Aperçu",
+      "timeline_heading": "Calendrier"
+    },
+    "how_i_work": {
+      "title": "Ma façon de travailler",
+      "points": [
+        "Je construis de A à Z\u00a0: je dessine les écrans dans Figma, je code l’application, l’API ou le programme de l’appareil, puis je teste sur de vrais téléphones et du vrai matériel.",
+        "Je travaille bien seul ou en petite équipe, et je connais les sprints Agile Scrum avec un product owner et un scrum master.",
+        "Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité, à gérer les commandes urgentes et à apprendre vite de nouveaux outils."
+      ]
+    },
+    "experience_section": {
+      "title": "Expérience",
+      "intro": "Les postes de la carte choisie viennent en premier. Le Joker montre tous les postes, y compris le travail de terrain.",
+      "match_heading": "Dans votre main",
+      "other_heading": "Autres cartes",
+      "project_link": "Voir le projet"
+    },
+    "skills_section": {
+      "title": "Compétences",
+      "intro": "Classées par domaine. Les compétences de la carte choisie sont marquées de sa couleur.",
+      "match_label": "correspond à votre carte",
+      "soft_heading": "Savoir-être"
+    },
+    "education_section": {
+      "title": "Formation et certifications",
+      "intro": "Deux diplômes, des formations courtes, des clubs étudiants et les langues que je parle.",
+      "education_heading": "Formation",
+      "grade_label": "Note finale",
+      "certifications_heading": "Certifications",
+      "clubs_heading": "Clubs",
+      "languages_heading": "Langues",
+      "level_label": "Niveau"
+    },
+    "contact_section": {
+      "title": "Contact",
+      "heading": "Parlons-en.",
+      "intro": "Vous avez un projet ou un poste en tête\u00a0? Envoyez-moi un e-mail ou un message sur LinkedIn.",
+      "email_label": "E-mail",
+      "linkedin_label": "LinkedIn",
+      "linkedin_text": "M’écrire sur LinkedIn",
+      "new_tab": "s’ouvre dans un nouvel onglet"
+    },
+    "footer": {
+      "back_to_top": "Retour en haut",
+      "built_with": "Réalisé avec Next.js et Tailwind CSS."
+    },
+    "not_found": {
+      "title": "Page introuvable",
+      "text": "Cette carte n’est pas dans le jeu.",
+      "home_link": "Retour au portfolio"
+    },
+    "cards": [
+      {
+        "id": "data-ai",
+        "short": "Data & IA",
+        "label": "Ingénieur Data & IA",
+        "tagline": "Deep learning, vision par ordinateur, NLP, et des modèles intégrés dans de vraies applications."
+      },
+      {
+        "id": "mobile",
+        "label": "Développeur mobile",
+        "tagline": "Applications Flutter et Android avec Firebase ou Django, livrées à de vrais clients."
+      },
+      {
+        "id": "joker",
+        "label": "Le Joker",
+        "note": "Polyvalent. Pratique.",
+        "tagline": "Chaque métier est une carte dans ma main\u00a0: data, IA, mobile, IoT, web, et du vrai travail de terrain."
+      },
+      {
+        "id": "iot",
+        "label": "Développeur IoT et embarqué",
+        "tagline": "ESP32, capteurs et RFID reliés à des applications mobiles et à des API REST."
+      },
+      {
+        "id": "web",
+        "label": "Développeur web et backend",
+        "tagline": "Django et API REST, déployés sur Heroku et Railway."
+      }
+    ],
+    "skill_group_names": {
+      "Programming": "Programmation",
+      "Data Science & AI": "Data science & IA",
+      "Data Engineering & Big Data": "Data engineering & big data",
+      "Web & Backend": "Web & backend",
+      "Databases": "Bases de données",
+      "Embedded & IoT": "Embarqué & IoT",
+      "Tools & Methods": "Outils & méthodes",
+      "Systems": "Systèmes"
+    },
+    "skill_names": {
+      "Computer Vision": "Vision par ordinateur",
+      "Parallel & Distributed Computing": "Calcul parallèle et distribué",
+      "Containerization": "Conteneurisation",
+      "Deployment": "Déploiement",
+      "REST APIs": "API REST"
+    },
+    "soft_skills": [
+      "Résolution de problèmes",
+      "Travail en équipe",
+      "Adaptabilité",
+      "Gestion du temps",
+      "Créativité",
+      "Autoformation",
+      "Communication avec les clients"
+    ],
+    "projects": [
+      {
+        "id": "chest-xray",
+        "title": "Classification de radiographies thoraciques et segmentation des poumons",
+        "date": "févr. - juin 2024",
+        "context": "Projet de fin d’études de master, LIMTIC, Université Virtuelle de Tunis. Mémoire déposé et soutenu.",
+        "summary": "Vision par ordinateur médicale de bout en bout\u00a0: un classifieur de radiographies thoraciques à quatre classes et un U-Net qui segmente les poumons, servis par une API Django REST sur Railway et utilisés par une application Flutter.",
+        "highlights": [
+          "Un CNN personnalisé et six modèles de transfer learning comparés (EfficientNetB0, VGG16, VGG19, InceptionV3, DenseNet121, ResNet-50)",
+          "U-Net standard et U-Net avancé (encodeur EfficientNet-B4, LeakyReLU, blocs résiduels)",
+          "Déséquilibre des classes traité avec des poids de classe et une augmentation ciblée\u00a0; surapprentissage limité avec dropout, early stopping et baisse du taux d’apprentissage",
+          "L’application Flutter affiche la classe prédite, le score de confiance et le masque des poumons",
+          "Jeu de données\u00a0: COVID-QU-Ex, 21\u00a0165 images\u00a0; classes COVID-19, Normal, Opacité pulmonaire, Pneumonie virale",
+          "Construit et documenté avec la méthode CRISP-DM"
+        ],
+        "metrics": [
+          {
+            "label": "Accuracy EfficientNetB0",
+            "value": "92,57\u00a0%"
+          },
+          {
+            "label": "F1 EfficientNetB0",
+            "value": "0,9259"
+          },
+          {
+            "label": "Dice U-Net avancé",
+            "value": "0,8827"
+          },
+          {
+            "label": "IoU U-Net avancé",
+            "value": "0,79"
+          },
+          {
+            "label": "Accuracy par pixel U-Net avancé",
+            "value": "94,37\u00a0%"
+          }
+        ],
+        "metrics_caveat": "Résultats déclarés du projet, non vérifiés de façon indépendante. La répartition exacte des données (indiquée comme 70/15/15) doit encore être vérifiée dans le mémoire."
+      },
+      {
+        "id": "body-gym",
+        "title": "BODY GYM BOUMHEL - Application de gestion de salle de sport",
+        "date": "févr. - juin 2025",
+        "context": "Freelance, seul",
+        "summary": "Application multiplateforme pour une salle de sport, avec un accès visiteur et un accès membre\u00a0: actualités, offres, événements, galerie, planning et réservation des cours, programmes d’entraînement, mesures corporelles, notifications push.",
+        "highlights": [
+          "Réalisée seul, de la maquette Figma aux tests manuels sur de vrais appareils",
+          "Client Flutter connecté directement à Firebase (Auth, Firestore, Storage, Cloud Messaging)",
+          "Gestion d’état avec Cubit / flutter_bloc, code organisé en modules par fonctionnalité",
+          "Les visiteurs voient les actualités, les offres, les événements et la galerie\u00a0; les membres peuvent aussi réserver des cours et suivre leurs programmes et leurs mesures",
+          "Prototype fonctionnel accepté par le propriétaire, l’équipe et les clients"
+        ],
+        "status": "Prototype. Non publiée sur Google Play ni sur l’App Store."
+      },
+      {
+        "id": "neapolis-car",
+        "title": "Neapolis Car - Applications de réservation",
+        "date": "juil. - sept. 2023",
+        "context": "Équipe de deux personnes",
+        "summary": "Applications mobiles client et administrateur pour un service de location de voitures et de transferts. J’ai réalisé seul l’application administrateur\u00a0: accepter ou refuser les demandes de réservation, et ajouter, modifier et supprimer des véhicules.",
+        "highlights": [
+          "Application client (transferts et excursions) publiée sur Google Play\u00a0; paiement Konnect intégré par mon coéquipier",
+          "Application administrateur utilisée en privé par le propriétaire et l’équipe",
+          "Flutter, Django, PostgreSQL sur Railway, Firebase Cloud Messaging et Storage, Google Maps",
+          "Les deux applications acceptées par le propriétaire et l’équipe"
+        ]
+      },
+      {
+        "id": "sbc-conferences",
+        "title": "Applications de gestion de conférences",
+        "date": "févr. - juin 2022",
+        "context": "Stage chez Slama Best Choice (SBC Agency). Équipe de deux personnes, Agile Scrum.",
+        "summary": "Deux applications Flutter pour des conférences internationales\u00a0: une pour les participants et une pour les organisateurs, toutes deux reliées à une API Django REST sur Heroku.",
+        "highlights": [
+          "Les participants consultent les conférences, postulent dans l’un des cinq rôles (auditeur, auteur, intervenant, formateur, exposant) et suivent leur statut",
+          "Les organisateurs gèrent les conférences, les sponsors, les comités et les galeries, étudient les candidatures, et gèrent les utilisateurs et les réclamations",
+          "Maquettes dans Figma, modélisation UML avec StarUML, API testée avec Postman",
+          "Travail planifié en sprints avec un product owner et un scrum master"
+        ],
+        "status": "Terminé et présenté à l’entreprise et aux organisateurs des conférences."
+      },
+      {
+        "id": "smart-room",
+        "context": "Freelance, seul",
+        "summary": "Domotique IoT pour une pièce\u00a0: une application Flutter envoie des commandes via une API Django REST à un ESP32 qui contrôle les lumières et les appareils électriques.",
+        "highlights": [
+          "Conçu et réalisé seul, du matériel à l’application",
+          "API Django REST avec PostgreSQL, déployée sur Heroku",
+          "Prototype fonctionnel testé avec le vrai matériel"
+        ]
+      },
+      {
+        "id": "flow-controller",
+        "date": "4-5 déc. 2021",
+        "context": "Hackathon ODC Clubs, Sfax. Projet d’équipe.",
+        "summary": "Prototype de surveillance du niveau d’eau et d’alerte d’urgence avec un ESP32, un capteur à ultrasons HC-SR04 et un interrupteur à flotteur, et une application Android.",
+        "highlights": [
+          "La mesure de distance par ultrasons estime le niveau d’eau\u00a0; l’interrupteur à flotteur ajoute un second contrôle pour les niveaux critiques",
+          "Logique d’alerte sur l’ESP32, écran de suivi dans l’application Android",
+          "Matériel et application reliés en Wi-Fi et HTTP"
+        ],
+        "status": "Prototype testé avec des niveaux d’eau simulés. Pas déployé comme vrai système d’urgence."
+      },
+      {
+        "id": "resto-reservation",
+        "date": "déc. 2021",
+        "context": "Projet académique, seul",
+        "summary": "Site Django de réservation et de tickets pour un restaurant, avec un tableau de bord administrateur, plus un ESP32 et un monnayeur CH-926 pour le paiement.",
+        "highlights": [
+          "Inscription et connexion des clients, réservations, création de tickets et statut des réservations",
+          "Tableau de bord administrateur pour gérer les réservations\u00a0; données stockées dans SQLite",
+          "L’ESP32 lit les signaux des pièces du CH-926 et les transmet au système de tickets",
+          "Prototype fonctionnel testé avec le vrai matériel"
+        ]
+      },
+      {
+        "id": "control-the-class",
+        "date": "janv. 2021",
+        "context": "Projet académique, seul",
+        "summary": "Contrôle d’accès à une salle de classe\u00a0: un ESP32 avec un lecteur RFID RC522 vérifie les cartes des étudiants, avec une application Android pour gérer la classe.",
+        "highlights": [
+          "Le lecteur RC522 sur l’ESP32 lit les cartes RFID des étudiants",
+          "La logique d’accès distingue les cartes autorisées des cartes non autorisées"
+        ],
+        "status": "Preuve de concept."
+      },
+      {
+        "id": "ocr-identity",
+        "title": "Vérification de carte d’identité par OCR",
+        "date": "août - sept. 2021",
+        "context": "Stage chez Siege STB. J’ai travaillé sur certaines parties, sous supervision.",
+        "summary": "Connexion Android (Java) qui vérifie une carte d’identité nationale\u00a0: une API OCR lit l’image de la carte, et un backend Django compare le résultat avec les données des utilisateurs enregistrés.",
+        "highlights": [
+          "Organisation du texte OCR (JSON) pour que le backend puisse l’utiliser pour la vérification",
+          "Tests de l’API OCR avec Postman et de l’application sur un vrai téléphone"
+        ],
+        "status": "Présenté au superviseur. Pas de publication."
+      },
+      {
+        "id": "crop-classification",
+        "title": "Classification d’images de cultures agricoles",
+        "date": "déc. 2023",
+        "context": "Projet académique, en équipe",
+        "summary": "Classifieur d’images de cultures à cinq classes (jute, maïs, blé, canne à sucre, riz) avec des jeux de données Kaggle et des données collectées sur le web\u00a0; modèles profonds et classiques ajustés et comparés.",
+        "highlights": [
+          "Modèles profonds\u00a0: VGG, InceptionV3, ResNet50 et un CNN personnalisé (TensorFlow)",
+          "Modèles classiques\u00a0: SVM, Random Forest, XGBoost, arbre de décision (Scikit-learn)",
+          "Comparés avec l’accuracy, la précision, le rappel et le F1-score"
+        ],
+        "metrics": [
+          {
+            "label": "Accuracy VGG",
+            "value": "96\u00a0%"
+          },
+          {
+            "label": "Accuracy InceptionV3",
+            "value": "96\u00a0%"
+          },
+          {
+            "label": "Accuracy ResNet50",
+            "value": "91\u00a0%"
+          },
+          {
+            "label": "Accuracy SVM",
+            "value": "90,52\u00a0%"
+          }
+        ],
+        "metrics_caveat": "Résultats déclarés du projet sur un jeu d’évaluation de 211 échantillons, non vérifiés de façon indépendante. Le protocole exact de répartition reste à confirmer."
+      },
+      {
+        "id": "arabic-hate-speech",
+        "title": "Détection des discours haineux en arabe",
+        "date": "déc. 2023",
+        "context": "Projet académique, en équipe",
+        "summary": "Classification NLP binaire de textes arabes issus des réseaux sociaux. Six classifieurs classiques et un SimpleRNN comparés.",
+        "highlights": [
+          "Classifieurs\u00a0: Linear SVC, régression logistique, Naive Bayes, MLP, Random Forest, XGBoost",
+          "SimpleRNN avec Keras\u00a0: tokenizer de 10\u00a0000 mots, séquences de 100 tokens, embeddings de dimension 50",
+          "Évalué avec l’accuracy, le F1-score pondéré et des matrices de confusion"
+        ],
+        "metrics": [
+          {
+            "label": "Accuracy Linear SVC",
+            "value": "85\u00a0%"
+          },
+          {
+            "label": "F1 pondéré Linear SVC",
+            "value": "0,84"
+          }
+        ],
+        "metrics_caveat": "Résultats déclarés du projet sur 5\u00a0573 échantillons d’évaluation, non vérifiés de façon indépendante. Les autres classifieurs ont obtenu 80 à 83\u00a0%\u00a0; les métriques finales du SimpleRNN ne sont pas disponibles."
+      }
+    ],
+    "experience": [
+      {
+        "role": "Assistant service client et production d’impression",
+        "dates": "nov. 2025 - juin 2026",
+        "summary": "J’ai pris les commandes des clients et confirmé les détails, imprimé sur une Konica Minolta AccurioPress 3080 et une Epson L8050 (CD et DVD), contrôlé la qualité, et fait la plastification, la reliure et la découpe. J’ai géré les commandes urgentes."
+      },
+      {
+        "role": "Développeur d’applications mobiles (freelance)",
+        "dates": "févr. 2025 - juin 2025",
+        "summary": "J’ai réalisé seul l’application de salle de sport Flutter + Firebase, de la maquette Figma aux tests."
+      },
+      {
+        "role": "Data scientist et développeur d’applications d’IA",
+        "org": "LIMTIC, Université Virtuelle de Tunis (projet de fin d’études de master)",
+        "dates": "févr. 2024 - juin 2024",
+        "summary": "Modèles de classification de radiographies thoraciques et de segmentation des poumons, servis par une API Django REST et utilisés dans une application Flutter."
+      },
+      {
+        "role": "Développeur mobile",
+        "dates": "juil. 2023 - sept. 2023",
+        "summary": "J’ai réalisé seul l’application administrateur de réservation de voitures, dans une équipe de deux personnes."
+      },
+      {
+        "role": "Technicien supérieur en étalonnage",
+        "dates": "avr. 2023 - mai 2023",
+        "summary": "Temps plein. J’ai aidé les techniciens à étalonner et vérifier des instruments industriels (température, pression, électrique, dimensionnel, pesage, débit) avec des équipements de référence, et j’ai enregistré les résultats."
+      },
+      {
+        "role": "Stagiaire développeur mobile",
+        "dates": "févr. 2022 - juin 2022",
+        "summary": "Deux applications Flutter et une API Django REST pour la gestion de conférences internationales, dans une équipe Agile Scrum de deux personnes."
+      },
+      {
+        "role": "Stagiaire développeur Android",
+        "dates": "août 2021 - sept. 2021",
+        "summary": "J’ai travaillé sous supervision sur une application Android (Java) avec un backend Django qui vérifie les cartes d’identité grâce à une API OCR."
+      },
+      {
+        "role": "Stagiaire technicien support technique",
+        "dates": "janv. 2020 - févr. 2020",
+        "summary": "J’ai aidé les techniciens à inspecter et entretenir des routeurs, des switchs et des équipements de fibre optique, et à chercher l’origine des problèmes de connexion."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Master professionnel en Business Analytics & Data Science",
+        "school": "Université Virtuelle de Tunis",
+        "dates": "sept. 2022 - juin 2024"
+      },
+      {
+        "degree": "Licence appliquée en Technologies de l’Informatique, Systèmes embarqués et mobiles",
+        "dates": "sept. 2019 - juin 2022",
+        "grade": "14,94/20 (Bien)"
+      }
+    ],
+    "certifications": [
+      {
+        "dates": "sept. - déc. 2021"
+      },
+      {
+        "name": "Formation en impression 3D",
+        "dates": "févr. - mars 2021"
+      },
+      {
+        "name": "Formation soft skills",
+        "dates": "oct. - nov. 2022"
+      }
+    ]
+  },
   "unconfirmed": [
     "Old portfolio and part of the PDF say 'Computer Science' bachelor; official title is Applied IT. Use the official title.",
     "Neapolis Car: Google Play link, exact split of backend/GPS/notifications work",
