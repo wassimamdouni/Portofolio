@@ -150,6 +150,16 @@ export interface EducationSection {
   languages_heading: string;
   /** Screen-reader prefix for a language level, e.g. "Level". */
   level_label: string;
+  /** Heading of the line with the certifications and clubs by year. */
+  path_heading: string;
+  /** Kind of each item on the learning path. */
+  cert_label: string;
+  club_label: string;
+  /** Words after the numbers in the summary line. */
+  stat_degrees: string;
+  stat_certifications: string;
+  stat_clubs: string;
+  stat_languages: string;
 }
 
 /** UI copy for the "Contact" section. Contact is mailto + LinkedIn only. */

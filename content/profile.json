@@ -101,7 +101,14 @@
     "certifications_heading": "Certifications",
     "clubs_heading": "Clubs",
     "languages_heading": "Languages",
-    "level_label": "Level"
+    "level_label": "Level",
+    "path_heading": "Learning path",
+    "cert_label": "Certification",
+    "club_label": "Club",
+    "stat_degrees": "degrees",
+    "stat_certifications": "certifications",
+    "stat_clubs": "clubs",
+    "stat_languages": "languages"
   },
   "contact_section": {
     "title": "Contact",
@@ -850,7 +857,14 @@
       "certifications_heading": "Certifications",
       "clubs_heading": "Clubs",
       "languages_heading": "Langues",
-      "level_label": "Niveau"
+      "level_label": "Niveau",
+      "path_heading": "Parcours d’apprentissage",
+      "cert_label": "Certification",
+      "club_label": "Club",
+      "stat_degrees": "diplômes",
+      "stat_certifications": "certifications",
+      "stat_clubs": "clubs",
+      "stat_languages": "langues"
     },
     "contact_section": {
       "title": "Contact",
