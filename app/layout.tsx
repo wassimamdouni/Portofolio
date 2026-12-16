@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
 import { getProfile } from "@/lib/profile";
 import "./globals.css";
@@ -38,10 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-bg font-sans text-ink">
-        <header className="mx-auto flex w-full max-w-6xl justify-end px-6 pt-6">
+        <header id="top" className="mx-auto flex w-full max-w-6xl justify-end px-6 pt-6">
           <ThemeToggle label={ui.theme_toggle} />
         </header>
         {children}
+        <Footer />
       </body>
     </html>
   );

@@ -61,6 +61,29 @@
     "match_label": "matches your card",
     "soft_heading": "Soft skills"
   },
+  "education_section": {
+    "title": "Education & certifications",
+    "intro": "Two degrees, short trainings, student clubs and the languages I speak.",
+    "education_heading": "Education",
+    "grade_label": "Final grade",
+    "certifications_heading": "Certifications",
+    "clubs_heading": "Clubs",
+    "languages_heading": "Languages",
+    "level_label": "Level"
+  },
+  "contact_section": {
+    "title": "Contact",
+    "heading": "Let’s talk.",
+    "intro": "Have a project or a role in mind? Send me an email or a message on LinkedIn.",
+    "email_label": "Email",
+    "linkedin_label": "LinkedIn",
+    "linkedin_text": "Message me on LinkedIn",
+    "new_tab": "opens in a new tab"
+  },
+  "footer": {
+    "back_to_top": "Back to top",
+    "built_with": "Built with Next.js and Tailwind CSS."
+  },
   "cards": [
     {
       "id": "data-ai",
@@ -672,13 +695,33 @@
     }
   ],
   "certifications": [
-    "Internet of Things 2.0 - Cisco Networking Academy (Sep - Dec 2021)",
-    "3D Printing Training - El Fab Space Lac (Feb - Mar 2021)",
-    "Soft Skills Training - ANETI (Oct - Nov 2022)"
+    {
+      "name": "Internet of Things 2.0",
+      "issuer": "Cisco Networking Academy",
+      "dates": "Sep - Dec 2021"
+    },
+    {
+      "name": "3D Printing Training",
+      "issuer": "El Fab Space Lac",
+      "dates": "Feb - Mar 2021"
+    },
+    {
+      "name": "Soft Skills Training",
+      "issuer": "ANETI",
+      "dates": "Oct - Nov 2022"
+    }
   ],
   "clubs": [
-    "Microsoft Tech Club, ISET Kairouan (2019-2021)",
-    "IEEE Student Branch, ISET Kairouan (2021-2022)"
+    {
+      "name": "Microsoft Tech Club",
+      "org": "ISET Kairouan",
+      "dates": "2019 - 2021"
+    },
+    {
+      "name": "IEEE Student Branch",
+      "org": "ISET Kairouan",
+      "dates": "2021 - 2022"
+    }
   ],
   "unconfirmed": [
     "Old portfolio and part of the PDF say 'Computer Science' bachelor; official title is Applied IT. Use the official title.",

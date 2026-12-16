@@ -1,0 +1,21 @@
+import { getProfile } from "@/lib/profile";
+
+/** Site footer: name and city, a short credit, and a link back to the top. */
+export function Footer() {
+  const { person, footer } = getProfile();
+
+  return (
+    <footer className="site-footer">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-8 text-sm text-muted">
+        <p>
+          © {person.name} · {person.location}
+        </p>
+        <p>{footer.built_with}</p>
+        <a href="#top" className="footer-link">
+          {footer.back_to_top}
+          <span aria-hidden="true"> ↑</span>
+        </a>
+      </div>
+    </footer>
+  );
+}

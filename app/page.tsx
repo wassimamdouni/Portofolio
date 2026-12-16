@@ -1,3 +1,5 @@
+import { Contact } from "@/components/contact/Contact";
+import { Education } from "@/components/education/Education";
 import { Experience } from "@/components/experience/Experience";
 import { Hero } from "@/components/hero/Hero";
 import { Skills } from "@/components/skills/Skills";
@@ -10,6 +12,8 @@ export default function Home() {
       <Work />
       <Experience />
       <Skills />
+      <Education />
+      <Contact />
     </main>
   );
 }

@@ -6,7 +6,7 @@
 
 import "server-only";
 import raw from "@/content/profile.json";
-import { DEFAULT_CARD, isCardId, type CardId, type Profile, type ProfileFile } from "./types";
+import { CEFR_LEVELS, DEFAULT_CARD, isCardId, type CardId, type Profile, type ProfileFile } from "./types";
 
 /** Fails the build early if the JSON breaks the rules the UI relies on. */
 function validate(data: ProfileFile): void {
@@ -63,6 +63,13 @@ function validate(data: ProfileFile): void {
     if (!allSkills.has(skill)) errors.push(`skill_lenses.skills: unknown skill "${skill}"`);
     checkCards(`skill_lenses.skills.${skill}`, cards);
   });
+
+  data.person.languages.forEach((lang) => {
+    if (!(CEFR_LEVELS as readonly string[]).includes(lang.level)) {
+      errors.push(`person.languages.${lang.name}: level must be one of ${CEFR_LEVELS.join(", ")}`);
+    }
+  });
+  if (!/^https:\/\//.test(data.person.linkedin)) errors.push("person.linkedin: must be an https:// URL");
 
   if (errors.length) {
     throw new Error(`content/profile.json is invalid:\n- ${errors.join("\n- ")}`);

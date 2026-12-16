@@ -15,9 +15,12 @@ export function isCardId(value: unknown): value is CardId {
 /** Lens selected when the site opens: the Joker, the full picture. */
 export const DEFAULT_CARD: CardId = "joker";
 
+/** CEFR levels, lowest first. */
+export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+
 export interface Language {
   name: string;
-  /** CEFR level, e.g. "B1". */
+  /** CEFR level, one of CEFR_LEVELS, e.g. "B1". */
   level: string;
 }
 
@@ -86,6 +89,39 @@ export interface SkillsSection {
   /** Screen-reader text after a skill that matches the active lens. */
   match_label: string;
   soft_heading: string;
+}
+
+/** UI copy for the "Education & certifications" section. */
+export interface EducationSection {
+  title: string;
+  intro: string;
+  education_heading: string;
+  /** Read before the grade, e.g. "Final grade". */
+  grade_label: string;
+  certifications_heading: string;
+  clubs_heading: string;
+  languages_heading: string;
+  /** Screen-reader prefix for a language level, e.g. "Level". */
+  level_label: string;
+}
+
+/** UI copy for the "Contact" section. Contact is mailto + LinkedIn only. */
+export interface ContactSection {
+  title: string;
+  heading: string;
+  intro: string;
+  email_label: string;
+  linkedin_label: string;
+  /** Visible text of the LinkedIn link. */
+  linkedin_text: string;
+  /** Screen-reader note on links that open a new tab. */
+  new_tab: string;
+}
+
+/** UI copy for the site footer. */
+export interface Footer {
+  back_to_top: string;
+  built_with: string;
 }
 
 export interface Card {
@@ -161,6 +197,18 @@ export interface Education {
   grade?: string;
 }
 
+export interface Certification {
+  name: string;
+  issuer: string;
+  dates: string;
+}
+
+export interface Club {
+  name: string;
+  org: string;
+  dates: string;
+}
+
 /** The shape of content/profile.json as stored on disk. */
 export interface ProfileFile {
   _note: string;
@@ -170,6 +218,9 @@ export interface ProfileFile {
   work: Work;
   experience_section: ExperienceSection;
   skills_section: SkillsSection;
+  education_section: EducationSection;
+  contact_section: ContactSection;
+  footer: Footer;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
@@ -177,8 +228,8 @@ export interface ProfileFile {
   projects: Project[];
   experience: Experience[];
   education: Education[];
-  certifications: string[];
-  clubs: string[];
+  certifications: Certification[];
+  clubs: Club[];
   /** Facts waiting for confirmation. Must never be rendered on the site. */
   unconfirmed: string[];
 }

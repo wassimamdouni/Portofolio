@@ -69,12 +69,13 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 Hero (card hand) - Selected work - Experience - Skills - Education & certifications - Contact.
 - Education shows the final grades (`grade` in the JSON); Wassim approved this.
 - Skills section also shows `soft_skills`.
+- Footer after Contact (in `app/layout.tsx`).
 
-## Status (2026-12-16, after Experience + Skills)
+## Status (2026-12-16, all sections built)
 - **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; every card opens its project scroll; metrics and caveat share one panel). Experience (`#experience`: timeline, jobs matching the lens first, others dimmed; jobs link to their project card via `project`). Skills (`#skills`: JSON groups; skills matching the lens marked in its color via `skill_lenses`; soft skills below). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
-- **Not built yet:** Education & certifications, Contact.
+- **Also done:** Education & certifications (`#education`: degree cards with grades, then Certifications, Clubs, Languages with CEFR diamonds A1-C2; same for every lens). Contact (`#contact`: mailto + LinkedIn only, no phone, no form). Site footer (name, city, credit, back to top). Copy in `education_section`, `contact_section`, `footer`.
 - **Open TODO:** company logos for Experience (placeholder tiles with initials until `logo` is set; files go in `public/companies/`).
 - **Open TODO:** project screenshots. Every project has `"screenshots": []`, so the scroll shows placeholder frames. Wassim will supply the images (files go in `public/projects/<id>/`).
-- **Next:** Education & certifications. Wait for Wassim to ask before building it.
+- **Next:** wait for Wassim. The hero Contact button still opens mailto directly (not `#contact`).
 - `skill_lenses` (which card each skill group or skill belongs to) is my categorization, not from the PDF: Wassim may adjust it.
 - Git repository on branch `main` (no remote yet).
