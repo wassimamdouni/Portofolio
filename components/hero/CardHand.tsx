@@ -54,13 +54,17 @@ export function CardHand({ cards, active, onSelect, labelledBy, activeLabel }: C
               className="playing-card"
               data-lens={card.id}
               aria-pressed={card.id === active}
-              // Visible text is the short name; the full label is the accessible name
-              // (it starts with the visible text, as WCAG 2.5.3 asks).
-              aria-label={card.label}
+              // Name = the text printed on the card, so voice control ("click
+              // Mobile") works in every language (WCAG 2.5.3). The full title
+              // ("Mobile Developer", "Développeur mobile") is read after it.
+              aria-describedby={`card-${card.id}-title`}
               style={style}
               onClick={() => onSelect?.(card.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
             >
+              <span id={`card-${card.id}-title`} hidden>
+                {card.label}
+              </span>
               {card.id === "joker" ? (
                 <>
                   <StarIcon className="joker-star" />
@@ -75,7 +79,7 @@ export function CardHand({ cards, active, onSelect, labelledBy, activeLabel }: C
                   <span className="card-name">{card.short}</span>
                   <CardIcon id={card.id} className="card-icon" />
                   {/* Corner index like a real card: first letter + rank, e.g. D1. */}
-                  <span className="card-index">
+                  <span className="card-index" aria-hidden="true">
                     {card.short.charAt(0).toUpperCase()}
                     {rankOf(card.id) + 1}
                   </span>
