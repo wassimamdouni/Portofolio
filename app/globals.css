@@ -1170,3 +1170,12 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   .contact-link { transition: none; }
   .contact-link:hover { translate: none; }
 }
+
+/* ---------- How I work ----------
+   Three panels, each marked with a card suit (decoration only). */
+
+.how-suit {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}

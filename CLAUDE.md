@@ -66,7 +66,8 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 - `npm run dev` from a phone on the home Wi-Fi works thanks to `allowedDevOrigins` in `next.config.ts`; restart the dev server after config changes.
 
 ## Sections (in order)
-Hero (card hand) - Selected work - Experience - Skills - Education & certifications - Contact.
+Hero (card hand) - Selected work - How I work - Experience - Skills - Education & certifications - Contact.
+- How I work (`#how-i-work`): three sentences in `how_i_work.points`, written by Claude from JSON facts (2026-12-16); Wassim may reword them.
 - Education shows the final grades (`grade` in the JSON); Wassim approved this.
 - Skills section also shows `soft_skills`.
 - Footer after Contact (in `app/layout.tsx`).

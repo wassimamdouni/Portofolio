@@ -83,6 +83,12 @@ export interface Work {
   screenshot_placeholder: string;
 }
 
+/** The short "How I work" section: a title and three sentences. */
+export interface HowIWork {
+  title: string;
+  points: string[];
+}
+
 /** UI copy for the "Experience" section. */
 export interface ExperienceSection {
   title: string;
@@ -229,6 +235,7 @@ export interface ProfileFile {
   ui: Ui;
   hero: Hero;
   work: Work;
+  how_i_work: HowIWork;
   experience_section: ExperienceSection;
   skills_section: SkillsSection;
   education_section: EducationSection;
