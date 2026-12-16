@@ -1,0 +1,9 @@
+# Not needed on Vercel: Vercel installs and builds from the source.
+.next
+node_modules
+*.tsbuildinfo
+next-env.d.ts
+.env*
+# Local agent files and design references.
+.claude
+docs
