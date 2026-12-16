@@ -2,9 +2,12 @@ import { OG_SIZE, ogImage } from "@/components/OgImage";
 import { getProfile } from "@/lib/profile";
 
 // Social preview of the French page.
-export const alt = getProfile("fr").site.og_alt;
-export const size = OG_SIZE;
-export const contentType = "image/png";
+// generateImageMetadata (not `export const alt`): the alt text is content,
+// read from the database.
+export async function generateImageMetadata() {
+  const { site } = await getProfile("fr");
+  return [{ id: "cards", alt: site.og_alt, size: OG_SIZE, contentType: "image/png" }];
+}
 
 export default function Image() {
   return ogImage("fr");

@@ -43,8 +43,8 @@ const [display, sans, mono] = await Promise.all([
   readFile(join(fontDir, "IBMPlexMono-Medium.ttf")),
 ]);
 
-export function ogImage(locale: Locale) {
-  const { person, hero, cards } = getProfile(locale);
+export async function ogImage(locale: Locale) {
+  const { person, hero, cards } = await getProfile(locale);
   const lensCards = cards.filter((c) => c.id !== "joker");
   const mid = Math.floor(cards.length / 2);
 

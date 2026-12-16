@@ -1,10 +1,9 @@
 import { BadgeCheck, GraduationCap, Languages, Users, type LucideIcon } from "lucide-react";
 import { StarIcon } from "@/components/hero/CardIcon";
 import type { CSSProperties } from "react";
+import { parseCertDates, parseClubDates } from "@/lib/dates";
 import { getProfile } from "@/lib/profile";
-import { CEFR_LEVELS, type Locale } from "@/lib/types";
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+import { CEFR_LEVELS, type Locale, type Profile } from "@/lib/types";
 
 interface PathItem {
   kind: "cert" | "club";
@@ -19,27 +18,22 @@ interface PathItem {
 /**
  * Certifications and clubs grouped by start year, read from the English
  * dates (French dates are translated, the order is the same). Certifications
- * read "Mon - Mon YYYY" or "Mon YYYY - Mon YYYY", clubs "YYYY - YYYY"; the
- * build fails on any other form. Clubs have no month, so they come last in
+ * read "Mon - Mon YYYY" or "Mon YYYY - Mon YYYY", clubs "YYYY - YYYY";
+ * lib/profile.ts refuses any other form. Clubs have no month, so they come last in
  * their year: the site never claims a month it does not know.
  */
-function learningPath(locale: Locale): [number, PathItem[]][] {
-  const en = getProfile("en");
-  const { certifications, clubs } = getProfile(locale);
-
+function learningPath(en: Profile, { certifications, clubs }: Profile): [number, PathItem[]][] {
   const certs = en.certifications.map(({ name, dates }, i): PathItem => {
-    const m = /^([A-Z][a-z]{2})(?: (\d{4}))? - ([A-Z][a-z]{2}) (\d{4})$/.exec(dates);
-    if (!m || MONTHS.indexOf(m[1]) < 0) {
-      throw new Error(`certifications.${name}: dates must read "Mon - Mon YYYY", got "${dates}"`);
-    }
+    const d = parseCertDates(dates);
+    if (!d) throw new Error(`certifications.${name}: dates must read "Mon - Mon YYYY", got "${dates}"`);
     const c = certifications[i];
-    return { kind: "cert", name: c.name, org: c.issuer, dates: c.dates, year: Number(m[2] ?? m[4]), month: MONTHS.indexOf(m[1]) };
+    return { kind: "cert", name: c.name, org: c.issuer, dates: c.dates, year: d.year, month: d.month };
   });
   const clubItems = en.clubs.map(({ name, dates }, i): PathItem => {
-    const m = /^(\d{4}) - (\d{4})$/.exec(dates);
-    if (!m) throw new Error(`clubs.${name}: dates must read "YYYY - YYYY", got "${dates}"`);
+    const d = parseClubDates(dates);
+    if (!d) throw new Error(`clubs.${name}: dates must read "YYYY - YYYY", got "${dates}"`);
     const c = clubs[i];
-    return { kind: "club", name: c.name, org: c.org, dates: c.dates, year: Number(m[1]), month: 12 };
+    return { kind: "club", name: c.name, org: c.org, dates: c.dates, year: d.year, month: 12 };
   });
 
   const items = [...certs, ...clubItems].sort((a, b) => a.year - b.year || a.month - b.month);
@@ -59,9 +53,10 @@ function splitGrade(grade: string): [string, string | null] {
  * by year) and the languages on a CEFR scale. Same for every lens, so no
  * client code.
  */
-export function Education({ locale }: { locale: Locale }) {
-  const { education_section: copy, education, certifications, clubs, person } = getProfile(locale);
-  const path = learningPath(locale);
+export async function Education({ locale }: { locale: Locale }) {
+  const [profile, en] = await Promise.all([getProfile(locale), getProfile("en")]);
+  const { education_section: copy, education, certifications, clubs, person } = profile;
+  const path = learningPath(en, profile);
   const kinds: Record<PathItem["kind"], { icon: LucideIcon; label: string }> = {
     cert: { icon: BadgeCheck, label: copy.cert_label },
     club: { icon: Users, label: copy.club_label },

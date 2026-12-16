@@ -28,12 +28,12 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-export function rootMetadata(locale: Locale): Metadata {
-  const { site, person } = getProfile(locale);
+export async function rootMetadata(locale: Locale): Promise<Metadata> {
+  const [{ site, person }, base] = await Promise.all([getProfile(locale), siteUrl()]);
   const path = LOCALE_PATHS[locale];
 
   return {
-    metadataBase: new URL(siteUrl()),
+    metadataBase: new URL(base),
     title: site.title,
     description: site.description,
     authors: [{ name: person.name, url: person.linkedin }],
@@ -66,8 +66,8 @@ export const rootViewport: Viewport = {
   ],
 };
 
-export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const { ui } = getProfile(locale);
+export async function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const { ui } = await getProfile(locale);
 
   return (
     // suppressHydrationWarning: THEME_SCRIPT may set data-theme before React loads.

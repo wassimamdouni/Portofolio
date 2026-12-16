@@ -1,12 +1,16 @@
-// Typed loader for content/profile.json.
-// The JSON is imported at build time, checked once, and exposed without the
-// `_note` and `unconfirmed` fields so they can never reach the UI.
-// French = the English content with the `fr` key laid over it.
-// Server-only: never import this from a "use client" file, or the whole JSON
-// (including `unconfirmed`) ends up in the browser bundle.
+// Typed loader for the site content, stored in Supabase.
+// The tables are read with the public key, checked, and exposed per language.
+// French = the English content with the `fr` overlay laid over it.
+// Cached with the "content" tag: pages prerender once, and an admin save
+// expires the tag (lib/admin/content-actions.ts), so visitors never wait on
+// the database.
+// Server-only: never import this from a "use client" file.
 
 import "server-only";
-import raw from "@/content/profile.json";
+import { cacheLife, cacheTag } from "next/cache";
+import { fetchProfileFile } from "./content-source";
+import { parseCertDates, parseClubDates, parseJobDates } from "./dates";
+import { publicClient } from "./supabase/public";
 import {
   CEFR_LEVELS,
   DEFAULT_CARD,
@@ -17,8 +21,11 @@ import {
   type Translation,
 } from "./types";
 
-/** Fails the build early if the JSON breaks the rules the UI relies on. */
-function validate(data: ProfileFile): void {
+/** Cache tag of everything read from the content tables. */
+export const CONTENT_TAG = "content";
+
+/** Problems that would break the site or its design rules. Empty: valid. */
+function check(data: ProfileFile): string[] {
   const errors: string[] = [];
 
   data.cards.forEach((card) => {
@@ -30,7 +37,7 @@ function validate(data: ProfileFile): void {
   // Design rule: the Joker is the center card of the hand.
   const jokerIndex = data.cards.findIndex((card) => card.id === "joker");
   if (jokerIndex !== -1 && jokerIndex !== Math.floor(data.cards.length / 2)) {
-    errors.push(`cards: "joker" must be the middle card (index ${Math.floor(data.cards.length / 2)})`);
+    errors.push(`cards: "joker" must be the middle card (position ${Math.floor(data.cards.length / 2) + 1})`);
   }
 
   const checkCards = (where: string, cards: unknown[]) => {
@@ -38,6 +45,7 @@ function validate(data: ProfileFile): void {
       if (!isCardId(id)) errors.push(`${where}: unknown card id "${String(id)}"`);
     });
   };
+  const isMedia = (src: string) => src.startsWith("/") || src.startsWith("https://");
 
   const projectIds = new Set<string>();
   data.projects.forEach((p) => {
@@ -45,11 +53,11 @@ function validate(data: ProfileFile): void {
     projectIds.add(p.id);
     checkCards(`projects.${p.id}`, p.cards);
     if (p.metrics?.length && !p.metrics_caveat) {
-      errors.push(`projects.${p.id}: metrics need a metrics_caveat`);
+      errors.push(`projects.${p.id}: metrics need a caveat (keep it next to the numbers)`);
     }
     p.screenshots.forEach((shot, i) => {
-      if (!shot.src.startsWith("/")) errors.push(`projects.${p.id}.screenshots[${i}]: src must start with "/" (a file in public/)`);
-      if (!shot.alt.trim()) errors.push(`projects.${p.id}.screenshots[${i}]: alt text is required`);
+      if (!isMedia(shot.src)) errors.push(`projects.${p.id}: screenshot ${i + 1} needs a file from the media library`);
+      if (!shot.alt.trim()) errors.push(`projects.${p.id}: screenshot ${i + 1} needs alt text`);
     });
   });
 
@@ -58,9 +66,20 @@ function validate(data: ProfileFile): void {
     if (e.project && !projectIds.has(e.project)) {
       errors.push(`experience.${e.org}: unknown project "${e.project}"`);
     }
-    if (e.logo !== undefined && !e.logo.startsWith("/")) {
-      errors.push(`experience.${e.org}: logo must start with "/" (a file in public/)`);
+    if (e.logo !== undefined && !isMedia(e.logo)) {
+      errors.push(`experience.${e.org}: the logo needs a file from the media library`);
     }
+    if (!parseJobDates(e.dates)) {
+      errors.push(`experience.${e.org}: dates must read "Mon YYYY - Mon YYYY" (e.g. "Jan 2024 - Jun 2024"), got "${e.dates}"`);
+    }
+  });
+  data.certifications.forEach((c) => {
+    if (!parseCertDates(c.dates)) {
+      errors.push(`certifications.${c.name}: dates must read "Mon - Mon YYYY" or "Mon YYYY - Mon YYYY", got "${c.dates}"`);
+    }
+  });
+  data.clubs.forEach((c) => {
+    if (!parseClubDates(c.dates)) errors.push(`clubs.${c.name}: dates must read "YYYY - YYYY", got "${c.dates}"`);
   });
 
   const allSkills = new Set(Object.values(data.skills).flat());
@@ -75,7 +94,7 @@ function validate(data: ProfileFile): void {
 
   data.person.languages.forEach((lang) => {
     if (!(CEFR_LEVELS as readonly string[]).includes(lang.level)) {
-      errors.push(`person.languages.${lang.name}: level must be one of ${CEFR_LEVELS.join(", ")}`);
+      errors.push(`languages.${lang.name}: level must be one of ${CEFR_LEVELS.join(", ")}`);
     }
   });
   if (!/^https:\/\//.test(data.person.linkedin)) errors.push("person.linkedin: must be an https:// URL");
@@ -83,17 +102,16 @@ function validate(data: ProfileFile): void {
   if (data.site.url && !/^https:\/\/[^/]+$/.test(data.site.url)) {
     errors.push("site.url: must be https://host, with no path or trailing slash");
   }
-
-  if (errors.length) {
-    throw new Error(`content/profile.json is invalid:\n- ${errors.join("\n- ")}`);
-  }
+  return errors;
 }
 
 /**
  * Fields inside items that are the same in every language: a translation must
  * not set them. (Top-level "cards" is the hand itself and is translated.)
  */
-const NOT_TRANSLATED = new Set(["cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level"]);
+const NOT_TRANSLATED = new Set([
+  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon",
+]);
 
 /**
  * Lays a translation over the English content: same keys, same array lengths.
@@ -171,37 +189,42 @@ function renameSkills(profile: Profile, t: Translation, errors: string[]): Profi
   };
 }
 
-function load(): Record<Locale, Profile> {
-  const data = raw as ProfileFile;
-  validate(data);
+/**
+ * Checks the content and builds both languages. Returns the problems instead
+ * when there are any: the admin shows them and keeps the old version.
+ */
+export function buildProfiles(data: ProfileFile): { profiles: Record<Locale, Profile> } | { errors: string[] } {
+  const errors = check(data);
   // Drop internal fields: unconfirmed facts must not appear on the site.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _note, unconfirmed, fr, ...en } = data;
-
-  const errors: string[] = [];
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _note: _frNote, skill_group_names, skill_names, ...frText } = fr;
   const french = renameSkills(overlay(en, frText, "fr", errors) as Profile, fr, errors);
-  if (errors.length) {
-    throw new Error(`content/profile.json "fr" is invalid:\n- ${errors.join("\n- ")}`);
-  }
-
-  return { en, fr: french };
+  return errors.length ? { errors } : { profiles: { en, fr: french } };
 }
 
-const profiles = load();
+async function loadProfiles(): Promise<Record<Locale, Profile>> {
+  "use cache";
+  cacheTag(CONTENT_TAG);
+  cacheLife("max");
+  const result = buildProfiles(await fetchProfileFile(publicClient()));
+  if ("errors" in result) throw new Error(`Site content is invalid:\n- ${result.errors.join("\n- ")}`);
+  return result.profiles;
+}
 
 /** The site content in one language. */
-export function getProfile(locale: Locale): Profile {
-  return profiles[locale];
+export async function getProfile(locale: Locale): Promise<Profile> {
+  return (await loadProfiles())[locale];
 }
 
 /**
  * Absolute site address for metadata, Open Graph and the sitemap:
- * site.url from the JSON, else the Vercel production domain, else localhost.
+ * site.url from the content, else the Vercel production domain, else localhost.
  */
-export function siteUrl(): string {
-  if (profiles.en.site.url) return profiles.en.site.url;
+export async function siteUrl(): Promise<string> {
+  const { site } = await getProfile("en");
+  if (site.url) return site.url;
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   return vercel ? `https://${vercel}` : "http://localhost:3000";
 }

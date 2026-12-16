@@ -1,6 +1,7 @@
-// Icons for skill badges and project stacks, keyed by the English names in
-// content/profile.json (French skill names are mapped back by position, see
-// components/skills/Skills.tsx). Icons are decoration only: they never
+// Icons for skill badges and project stacks, keyed by the English names
+// (French skill names are mapped back by position, see
+// components/skills/Skills.tsx). An icon picked in the admin (the `icon`
+// columns) wins over these maps; they are the defaults and the catalog. Icons are decoration only: they never
 // replace a name. Safe to import on the client: no icon data here, only ids
 // of symbols in the sprite (lib/skill-icon-symbols.ts).
 
@@ -123,3 +124,29 @@ export const TECH_ICONS: Record<string, string> = {
   "CH-926": "lu-coins",
   RC522: "lu-nfc",
 };
+
+/** Every group icon, for the admin's picker. */
+export const GROUP_ICON_IDS: GroupIcon[] = [
+  "code", "brain", "data-engineering", "smartphone", "globe", "database", "cpu", "cloud", "wrench", "monitor", "palette",
+];
+
+/** Every soft-skill icon, for the admin's picker. */
+export const SOFT_ICON_IDS: SoftIcon[] = ["puzzle", "users", "shuffle", "hourglass", "lightbulb", "book", "messages"];
+
+/** Symbol shown for a skill with no logo of its own. */
+export const FALLBACK_TECH_ICON = "lu-blocks";
+
+/** Icon of a skill: the one picked in the admin, else the name map, else a generic one. */
+export function techIcon(picked: string | undefined, name: string): string {
+  return picked ?? TECH_ICONS[name] ?? FALLBACK_TECH_ICON;
+}
+
+export function groupIcon(picked: string | undefined, name: string): GroupIcon {
+  const id = picked ?? GROUP_ICONS[name];
+  return (GROUP_ICON_IDS as string[]).includes(id ?? "") ? (id as GroupIcon) : "wrench";
+}
+
+export function softIcon(picked: string | undefined, name: string): SoftIcon {
+  const id = picked ?? SOFT_ICONS[name];
+  return (SOFT_ICON_IDS as string[]).includes(id ?? "") ? (id as SoftIcon) : "lightbulb";
+}

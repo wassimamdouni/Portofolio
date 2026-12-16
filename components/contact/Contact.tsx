@@ -2,8 +2,8 @@ import { getProfile } from "@/lib/profile";
 import type { Locale } from "@/lib/types";
 
 /** "Contact": email (mailto) and LinkedIn only. No form, no backend. */
-export function Contact({ locale }: { locale: Locale }) {
-  const { contact_section: copy, person } = getProfile(locale);
+export async function Contact({ locale }: { locale: Locale }) {
+  const { contact_section: copy, person } = await getProfile(locale);
   const [emailUser, emailDomain] = person.email.split("@");
 
   return (

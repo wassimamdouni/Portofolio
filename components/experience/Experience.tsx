@@ -1,34 +1,27 @@
+import { parseJobDates } from "@/lib/dates";
 import { getProfile } from "@/lib/profile";
-import type { Locale } from "@/lib/types";
+import type { Experience as Job, Locale } from "@/lib/types";
 import { LensTimeline } from "./LensTimeline";
 import type { JobFacts } from "./Timeline";
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /**
  * Start year and length of each job, read from the English dates (French
  * dates are translated, the order is the same). Months are counted like a
  * CV: both ends included, so "Jan 2020 - Feb 2020" is 2 months.
- * Fails the build if a date does not read "Mon YYYY - Mon YYYY".
+ * lib/profile.ts refuses content whose dates do not read "Mon YYYY - Mon YYYY".
  */
-function jobFacts(): JobFacts[] {
-  return getProfile("en").experience.map(({ org, dates }) => {
-    const match = /^([A-Z][a-z]{2}) (\d{4}) - ([A-Z][a-z]{2}) (\d{4})$/.exec(dates);
-    const start = match ? MONTHS.indexOf(match[1]) : -1;
-    const end = match ? MONTHS.indexOf(match[3]) : -1;
-    if (!match || start < 0 || end < 0) {
-      throw new Error(`experience.${org}: dates must read "Mon YYYY - Mon YYYY", got "${dates}"`);
-    }
-    const months = (Number(match[4]) - Number(match[2])) * 12 + end - start + 1;
-    if (months < 1) throw new Error(`experience.${org}: dates end before they start`);
-    return { year: Number(match[2]), months };
+function jobFacts(english: Job[]): JobFacts[] {
+  return english.map(({ org, dates }) => {
+    const facts = parseJobDates(dates);
+    if (!facts) throw new Error(`experience.${org}: dates must read "Mon YYYY - Mon YYYY", got "${dates}"`);
+    return facts;
   });
 }
 
 /** "Experience": every job on a timeline, re-sorted around the active lens. */
-export function Experience({ locale }: { locale: Locale }) {
-  const { experience_section: copy, cards, experience } = getProfile(locale);
-  const timelineProps = { copy, cards, experience, facts: jobFacts() };
+export async function Experience({ locale }: { locale: Locale }) {
+  const [{ experience_section: copy, cards, experience }, en] = await Promise.all([getProfile(locale), getProfile("en")]);
+  const timelineProps = { copy, cards, experience, facts: jobFacts(en.experience) };
 
   // The whole career, whatever the lens: hands-on jobs carry only the Joker tag.
   const handsOn = experience.filter((job) => job.cards.every((id) => id === "joker")).length;

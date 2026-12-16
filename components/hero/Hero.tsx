@@ -31,9 +31,9 @@ function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profil
   ) as Record<CardId, CardBack>;
 }
 
-export function Hero({ locale }: { locale: Locale }) {
-  const profile = getProfile(locale);
-  const { person, hero, cards } = profile;
+export async function Hero({ locale }: { locale: Locale }) {
+  const profile = await getProfile(locale);
+  const { person, hero, cards, visibility: show } = profile;
   const handProps = {
     cards,
     backs: cardBacks(profile),
@@ -54,18 +54,23 @@ export function Hero({ locale }: { locale: Locale }) {
         <p className="mt-5 text-lg text-muted md:text-xl">{hero.intro}</p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#contact"
-            className={`${buttonBase} bg-accent text-on-accent hover:bg-ink hover:text-bg`}
-          >
-            {hero.cta_contact}
-          </a>
-          <a
-            href="#work"
-            className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-bg`}
-          >
-            {hero.cta_work}
-          </a>
+          {/* A hidden section (admin Settings) takes its button with it. */}
+          {show.contact && (
+            <a
+              href="#contact"
+              className={`${buttonBase} bg-accent text-on-accent hover:bg-ink hover:text-bg`}
+            >
+              {hero.cta_contact}
+            </a>
+          )}
+          {show.work && (
+            <a
+              href="#work"
+              className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-bg`}
+            >
+              {hero.cta_work}
+            </a>
+          )}
         </div>
       </div>
 

@@ -1,4 +1,6 @@
-// Types for content/profile.json, the single source of truth for site content.
+// Types for the site content. It lives in Supabase (supabase/migrations);
+// lib/content-source.ts rebuilds this shape from the tables, and
+// supabase/seed/profile.json holds the first version of it.
 
 /**
  * Lens ids used to tag projects and experience, and the hero cards.
@@ -38,7 +40,6 @@ export interface Person {
   name: string;
   location: string;
   email: string;
-  phone: string;
   linkedin: string;
   languages: Language[];
 }
@@ -101,6 +102,10 @@ export interface Work {
   screenshots_heading: string;
   /** Text in an empty screenshot frame. */
   screenshot_placeholder: string;
+  /** Heading and labels of a project's GitHub / live demo links (shown only when set). */
+  links_heading: string;
+  github_link: string;
+  live_link: string;
 }
 
 /** The short "How I work" section: a title and three sentences. */
@@ -162,7 +167,7 @@ export interface EducationSection {
   stat_languages: string;
 }
 
-/** UI copy for the "Contact" section. Contact is mailto + LinkedIn only. */
+/** UI copy for the "Contact" section: email, LinkedIn and the contact form. */
 export interface ContactSection {
   title: string;
   heading: string;
@@ -173,6 +178,38 @@ export interface ContactSection {
   linkedin_text: string;
   /** Screen-reader note on links that open a new tab. */
   new_tab: string;
+  form_heading: string;
+  form_name: string;
+  form_email: string;
+  form_message: string;
+  form_send: string;
+  form_sending: string;
+  form_sent: string;
+  form_invalid: string;
+  form_error: string;
+  form_too_many: string;
+  /** Short note under the form: what the name and email are used for. */
+  form_privacy: string;
+}
+
+/** Sections the admin can hide. The hero is always shown. */
+export interface Visibility {
+  work: boolean;
+  how_i_work: boolean;
+  experience: boolean;
+  skills: boolean;
+  education: boolean;
+  contact: boolean;
+}
+
+/**
+ * Icons picked in the admin, keyed by the English names (French names map
+ * back by position). Missing: the lib/skill-icons.ts maps, then a generic icon.
+ */
+export interface Icons {
+  groups: Record<string, string>;
+  skills: Record<string, string>;
+  soft: Record<string, string>;
 }
 
 /** UI copy for the site footer. */
@@ -226,7 +263,7 @@ export interface Metric {
   value: string;
 }
 
-/** A project screenshot stored in public/, e.g. "/projects/body-gym/home.png". */
+/** A project screenshot: a file in public/ ("/projects/...") or in the media bucket (https://...). */
 export interface Screenshot {
   src: string;
   alt: string;
@@ -250,6 +287,8 @@ export interface Project {
   stack: string[];
   /** Empty until real screenshots exist; the scroll then shows placeholder frames. */
   screenshots: Screenshot[];
+  github_url?: string;
+  live_url?: string;
 }
 
 export interface Experience {
@@ -260,7 +299,7 @@ export interface Experience {
   summary: string;
   /** Id of the related project, linked from the timeline. */
   project?: string;
-  /** Company logo in public/, e.g. "/companies/neapolis-car.png". Empty: a placeholder tile. */
+  /** Company logo: a file in public/ or in the media bucket. Empty: a placeholder tile. */
   logo?: string;
 }
 
@@ -284,7 +323,7 @@ export interface Club {
   dates: string;
 }
 
-/** The shape of content/profile.json as stored on disk. */
+/** The whole content, as rebuilt from the tables (and as in the seed file). */
 export interface ProfileFile {
   _note: string;
   site: Site;
@@ -299,10 +338,12 @@ export interface ProfileFile {
   contact_section: ContactSection;
   footer: Footer;
   not_found: NotFound;
+  visibility: Visibility;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
   skill_lenses: SkillLenses;
+  icons: Icons;
   projects: Project[];
   experience: Experience[];
   education: Education[];
@@ -327,7 +368,7 @@ type DeepPartial<T> = T extends (infer U)[]
  * renamed with the two maps instead.
  */
 export type Translation = DeepPartial<
-  Omit<ProfileFile, "_note" | "unconfirmed" | "fr" | "skills" | "skill_lenses">
+  Omit<ProfileFile, "_note" | "unconfirmed" | "fr" | "skills" | "skill_lenses" | "icons" | "visibility">
 > & {
   _note?: string;
   /** English group name -> translated name, e.g. "Databases": "Bases de données". */
