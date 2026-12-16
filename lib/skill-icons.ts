@@ -26,6 +26,19 @@ export const GROUP_ICONS: Record<string, GroupIcon> = {
   Design: "palette",
 };
 
+/** Lucide icon of each soft skill (English name), in components/skills/SoftSkills.tsx. */
+export type SoftIcon = "puzzle" | "users" | "shuffle" | "hourglass" | "lightbulb" | "book" | "messages";
+
+export const SOFT_ICONS: Record<string, SoftIcon> = {
+  "Problem solving": "puzzle",
+  Teamwork: "users",
+  Adaptability: "shuffle",
+  "Time management": "hourglass",
+  Creativity: "lightbulb",
+  "Self-learning": "book",
+  "Customer communication": "messages",
+};
+
 /**
  * Name -> sprite symbol id. Official logos first: Simple Icons (plain slug),
  * then Devicon ("dv-") for the ones Simple Icons removed. Skills with no

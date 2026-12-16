@@ -1,8 +1,9 @@
 import { getProfile } from "@/lib/profile";
-import { GROUP_ICONS, TECH_ICONS } from "@/lib/skill-icons";
+import { GROUP_ICONS, SOFT_ICONS, TECH_ICONS, type SoftIcon } from "@/lib/skill-icons";
 import type { Locale } from "@/lib/types";
 import { LensSkillGroups } from "./LensSkillGroups";
 import type { GroupMeta } from "./SkillGroups";
+import { SoftSkills } from "./SoftSkills";
 
 /**
  * Icons per group, by position: French groups and skills are renamed but keep
@@ -28,6 +29,17 @@ function groupMeta(): GroupMeta[] {
   }));
 }
 
+/** Icon of each soft skill, by position (English names, like groupMeta). Fails the build if one is missing. */
+function softIcons(): SoftIcon[] {
+  const english = getProfile("en").soft_skills;
+  const missing = english.filter((s) => !SOFT_ICONS[s]);
+  const unknown = Object.keys(SOFT_ICONS).filter((s) => !english.includes(s));
+  if (missing.length || unknown.length) {
+    throw new Error(`lib/skill-icons.ts SOFT_ICONS: no icon for ${JSON.stringify(missing)}; unknown ${JSON.stringify(unknown)}`);
+  }
+  return english.map((s) => SOFT_ICONS[s]);
+}
+
 /** "Skills": grouped by area; skills that match the active lens are marked. */
 export function Skills({ locale }: { locale: Locale }) {
   const { skills_section, cards, skills, skill_lenses, soft_skills } = getProfile(locale);
@@ -51,18 +63,7 @@ export function Skills({ locale }: { locale: Locale }) {
       <LensSkillGroups {...groupProps} />
 
       {/* Soft skills belong to every card, so they are never filtered. */}
-      <div className="mt-12 md:mt-16">
-        <h3 className="font-mono text-sm tracking-wider text-muted uppercase">
-          {skills_section.soft_heading}
-        </h3>
-        <ul role="list" className="mt-4 flex flex-wrap gap-2">
-          {soft_skills.map((skill) => (
-            <li key={skill} className="soft-skill">
-              {skill}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <SoftSkills copy={skills_section} skills={soft_skills} icons={softIcons()} />
     </section>
   );
 }
