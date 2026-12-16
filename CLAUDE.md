@@ -19,7 +19,7 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 **Palette** (theme colors switch with `light-dark()`):
 - Light: background cream `#F7F1E6`, surface `#FFFDF8`, text ink navy `#1B2433`, muted `#545C6B`, accent card red `#B3261E`, gold `#C08A2A`.
 - Dark: background deep navy `#0F1524`, surface `#182036`, text `#EDEEF3`, muted `#A3AABB`, accent `#E5675E`, gold `#D9A845`.
-- Card faces stay cream (`#FBF7EE`, ink `#1B2433`) in **both** themes. Active card red `#C62F22`.
+- Card faces stay cream (`#FBF7EE`, ink `#1B2433`) in **both** themes.
 - Lens colors (decoration only: bands, icons, suits; never body text): Data & AI teal `#0E7C7B`, Mobile purple `#6B2FB3`, IoT orange `#C2410C`, Web blue `#1D5FC4`.
 - Gold is for ornaments and the Joker card frame only (divider lines, stars), never text. Joker card gold `#B07A1E`.
 
@@ -29,7 +29,7 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 - A fan of cards on every screen size, phone included (smaller cards, never a vertical list or sideways scroll). Outer cards tilt and sit lower. Card width is computed from the card count so the whole hand fits a 320px phone.
 - Card face: colored header band in the lens color, short name in bold uppercase, big bold icon in the lens color, corner index bottom-left (first letter + rank among lens cards: D1, M2, I3, W4), suit bottom-right (diamond, heart, club, spade). Thin inner border like a printed card.
 - Joker card: gold frame and gold-tinted face, star above "JOKER", jester cap icon, a thin gold rule, the note "Wild card. Hands-on." (from the JSON), a small gold star bottom-right. No band, index or suit.
-- Active card: straight, raised, red border, red band, red icon and index, soft red glow (stronger in dark mode). The active Joker keeps its gold colors and gets the red ring and glow.
+- Active card: straight, raised, thin border and soft glow in the card's own color (Joker gold, Data & AI teal, Mobile purple, IoT orange, Web blue; stronger in dark mode). No red: Wassim did not like the red border (2026-12-16).
 - Card sizes inside a card use `cqi` units so one design scales from phone to desktop.
 - **Card table redesign (asked by Wassim 2026-12-16):** the Joker is 1.12x wider (`--k`) and floats a little above the hand, with a gold glow and a gold shine that crosses it every 7 s. A click picks the lens **and** turns the card over; a second click or Esc turns it back; nothing is turned when the page opens. The back: a lattice in the card's own color around a cream panel with facts counted from the JSON (projects and jobs of that lens, a stat of 0 is left out; up to 4 skills + "+N" on big cards; the Joker: all projects, jobs, skills and the four suits). The back is `aria-hidden`; the same facts are in the button's `aria-describedby`. Mouse hover: 3D tilt toward the pointer, a soft light that follows it, a glow in the card's color. Around the hand: a soft light in the active card's color, paper grain (`--grain`, an SVG noise tile), gold arcs, sparkles and faint suits (`TableDecor`). Under the hand: label (+ `motto`, the Joker's) on one line, tagline below. Phones keep the fan; the turned card grows 1.15x.
 

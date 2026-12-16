@@ -24,7 +24,6 @@
   --card-face: #fbf7ee;
   --card-ink: #1b2433;
   --card-edge: rgb(27 36 51 / 0.12);
-  --card-active: #c62f22;
   --card-gold: #b07a1e;
   /* Paper grain (an SVG noise tile) for card faces and the card table. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 .22 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -562,20 +561,20 @@ body {
 
 /* ---------- States ---------- */
 
-/* Active card: straight, raised, red band, red icon and a red glow. */
+/* Active card: straight, raised, and glowing in its own color (Joker gold,
+   Data & AI teal...), like the light on the table. No red. */
 .playing-card[aria-pressed="true"] {
-  --lens: var(--card-active);
   z-index: 10;
   transform: translateY(-1.25rem) rotate(0deg);
 }
 .playing-card[aria-pressed="true"] .card-face {
-  border-color: var(--card-active);
+  border-color: color-mix(in srgb, var(--own) 70%, transparent);
   box-shadow:
-    0 0 0 2px var(--card-active),
-    0 0 28px 2px light-dark(rgb(198 47 34 / 0.35), rgb(229 80 64 / 0.6)),
+    0 0 0 1.5px color-mix(in srgb, var(--own) 75%, transparent),
+    0 0 30px 3px light-dark(color-mix(in srgb, var(--own) 40%, transparent), color-mix(in srgb, var(--own) 75%, transparent)),
     0 18px 36px -16px rgb(0 0 0 / 0.45);
 }
-.playing-card[aria-pressed="true"] .card-index { color: var(--card-active); }
+.playing-card[aria-pressed="true"] .card-index { color: var(--own); }
 
 .playing-card:focus-visible {
   z-index: 11;
@@ -632,8 +631,7 @@ body {
 /* ---------- The Joker (center card) ----------
    A little bigger and floating above the hand. Gold frame, warm gold-tinted
    face, star, jester cap, a short note and a small star in the corner. No
-   band, index or suit. A gold shine crosses it now and then. When active it
-   keeps its gold colors and gets the same red ring and glow as the others. */
+   band, index or suit. A gold shine crosses it now and then. When active it glows gold. */
 
 .playing-card[data-lens="joker"] {
   --own: var(--card-gold);
@@ -641,10 +639,7 @@ body {
   z-index: 4;
   width: calc(var(--w) * var(--k));
 }
-.playing-card[data-lens="joker"][aria-pressed="true"] {
-  --lens: var(--card-gold);
-  z-index: 10;
-}
+.playing-card[data-lens="joker"][aria-pressed="true"] { z-index: 10; }
 @media (hover: hover) {
   .playing-card[data-lens="joker"]:not([aria-pressed="true"]):hover { --lift: 1.25rem; }
 }
