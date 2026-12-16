@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them. TODO: project screenshots are not added yet. Put the files in public/projects/<project id>/ and list them in that project's \"screenshots\" ({ \"src\", \"alt\" }).",
+  "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them. TODO: project screenshots are not added yet. Put the files in public/projects/<project id>/ and list them in that project's \"screenshots\" ({ \"src\", \"alt\" }). TODO: company logos are not added yet. Put the files in public/companies/ and set \"logo\" on each experience entry (e.g. \"/companies/neapolis-car.png\"); until then the timeline shows a placeholder tile with initials.",
   "person": {
     "name": "Wassim Amdouni",
     "location": "Tunis, Tunisia",

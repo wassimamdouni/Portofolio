@@ -73,6 +73,7 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 ## Status (2026-12-16, after Experience + Skills)
 - **Done:** project setup, typed loader, design tokens, header with light/dark switch, Hero (name, intro, Contact / View work buttons, card hand with `?lens=` in the URL). Selected work (`#work`: projects matching the active lens first, others dimmed; every card opens its project scroll; metrics and caveat share one panel). Experience (`#experience`: timeline, jobs matching the lens first, others dimmed; jobs link to their project card via `project`). Skills (`#skills`: JSON groups; skills matching the lens marked in its color via `skill_lenses`; soft skills below). `content/profile.json` fully updated from the "All Informations of Wassim Amdouni" PDF.
 - **Not built yet:** Education & certifications, Contact.
+- **Open TODO:** company logos for Experience (placeholder tiles with initials until `logo` is set; files go in `public/companies/`).
 - **Open TODO:** project screenshots. Every project has `"screenshots": []`, so the scroll shows placeholder frames. Wassim will supply the images (files go in `public/projects/<id>/`).
 - **Next:** Education & certifications. Wait for Wassim to ask before building it.
 - `skill_lenses` (which card each skill group or skill belongs to) is my categorization, not from the PDF: Wassim may adjust it.

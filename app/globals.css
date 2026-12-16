@@ -630,6 +630,34 @@ body {
 }
 .timeline-item[data-dimmed] .timeline-entry::before { background: var(--line); }
 
+/* Company logo: a small cream tile, like a card corner. Until the real logo
+   exists, a dashed tile with the company initials. */
+.company-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--card-face);
+}
+.company-logo-empty {
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.timeline-item[data-dimmed] .company-logo-empty { background: transparent; }
+@media (min-width: 48rem) {
+  .company-logo { width: 3.5rem; height: 3.5rem; }
+}
+
 .timeline-link {
   font-size: 0.9375rem;
   font-weight: 500;

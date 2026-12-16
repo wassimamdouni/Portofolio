@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { splitByLens } from "@/lib/lens";
 import type { Card, CardId, Experience, ExperienceSection } from "@/lib/types";
 
@@ -46,6 +47,39 @@ interface JobListProps {
   dimmed?: boolean;
 }
 
+/**
+ * Initials for the placeholder tile: the name before any comma or bracket,
+ * first letter of its first two words ("Neapolis Car" -> "NC", "METROCAL" -> "M").
+ */
+function initials(org: string): string {
+  const name = org.split(/[,(]/)[0].trim();
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
+/**
+ * The company logo, or a dashed placeholder tile with initials until the file
+ * exists. Decorative: the company name is written right next to it.
+ */
+function CompanyLogo({ job }: { job: Experience }) {
+  if (job.logo) {
+    return (
+      <span className="company-logo">
+        <Image src={job.logo} alt="" width={56} height={56} className="object-contain" />
+      </span>
+    );
+  }
+  return (
+    <span className="company-logo company-logo-empty" aria-hidden="true">
+      {initials(job.org)}
+    </span>
+  );
+}
+
 function JobList({ jobs, cards, copy, dimmed = false }: JobListProps) {
   return (
     <ol role="list" className="timeline mt-6">
@@ -59,10 +93,15 @@ function JobList({ jobs, cards, copy, dimmed = false }: JobListProps) {
             {job.dates}
           </p>
           <article className="timeline-entry">
-            <h4 className="font-display text-lg leading-snug font-bold text-balance md:text-xl">
-              {job.role}
-            </h4>
-            <p className="mt-1 text-sm text-muted">{job.org}</p>
+            <div className="flex items-start gap-4">
+              <CompanyLogo job={job} />
+              <div className="min-w-0">
+                <h4 className="font-display text-lg leading-snug font-bold text-balance md:text-xl">
+                  {job.role}
+                </h4>
+                <p className="mt-1 text-sm text-muted">{job.org}</p>
+              </div>
+            </div>
             <p className="mt-3 max-w-[68ch]">{job.summary}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

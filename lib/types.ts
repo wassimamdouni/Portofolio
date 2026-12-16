@@ -149,6 +149,8 @@ export interface Experience {
   summary: string;
   /** Id of the related project, linked from the timeline. */
   project?: string;
+  /** Company logo in public/, e.g. "/companies/neapolis-car.png". Empty: a placeholder tile. */
+  logo?: string;
 }
 
 export interface Education {

@@ -49,6 +49,9 @@ function validate(data: ProfileFile): void {
     if (e.project && !projectIds.has(e.project)) {
       errors.push(`experience.${e.org}: unknown project "${e.project}"`);
     }
+    if (e.logo !== undefined && !e.logo.startsWith("/")) {
+      errors.push(`experience.${e.org}: logo must start with "/" (a file in public/)`);
+    }
   });
 
   const allSkills = new Set(Object.values(data.skills).flat());
