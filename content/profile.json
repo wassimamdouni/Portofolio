@@ -41,8 +41,13 @@
     "cta_contact": "Contact",
     "cta_work": "View work",
     "cards_label": "Pick a card",
-    "cards_hint": "Each card shows my work through a different lens.",
-    "active_label": "Now showing"
+    "cards_hint": "Each card reveals a different dimension of my journey.",
+    "active_label": "Now showing",
+    "back_project": "project",
+    "back_projects": "projects",
+    "back_job": "job",
+    "back_jobs": "jobs",
+    "back_skills": "skills"
   },
   "work": {
     "title": "Selected work",
@@ -127,7 +132,8 @@
       "short": "Joker",
       "label": "The Joker",
       "note": "Wild card. Hands-on.",
-      "tagline": "Every career is a card in my hand: data, AI, mobile, IoT, web, and real hands-on work."
+      "motto": "Versatility is my strongest card.",
+      "tagline": "Data, AI, Mobile, IoT, Web, and real-world experience. Different disciplines, one adaptable mindset."
     },
     {
       "id": "iot",
@@ -777,8 +783,13 @@
       "cta_contact": "Contact",
       "cta_work": "Voir mes projets",
       "cards_label": "Choisissez une carte",
-      "cards_hint": "Chaque carte montre mon travail sous un angle différent.",
-      "active_label": "Carte choisie"
+      "cards_hint": "Chaque carte révèle une autre facette de mon parcours.",
+      "active_label": "Carte choisie",
+      "back_project": "projet",
+      "back_projects": "projets",
+      "back_job": "poste",
+      "back_jobs": "postes",
+      "back_skills": "compétences"
     },
     "work": {
       "title": "Projets choisis",
@@ -861,7 +872,8 @@
         "id": "joker",
         "label": "Le Joker",
         "note": "Polyvalent. Pratique.",
-        "tagline": "Chaque métier est une carte dans ma main\u00a0: data, IA, mobile, IoT, web, et du vrai travail de terrain."
+        "motto": "La polyvalence est ma meilleure carte.",
+        "tagline": "Data, IA, mobile, IoT, web et expérience de terrain. Des disciplines différentes, un même esprit d’adaptation."
       },
       {
         "id": "iot",

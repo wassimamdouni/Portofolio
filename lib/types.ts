@@ -74,6 +74,12 @@ export interface Hero {
   cards_hint: string;
   /** Prefix read before the active card's tagline, e.g. "Now showing". */
   active_label: string;
+  /** Words next to the numbers on the back of a card (one / many). */
+  back_project: string;
+  back_projects: string;
+  back_job: string;
+  back_jobs: string;
+  back_skills: string;
 }
 
 /** UI copy for the "Selected work" section. */
@@ -169,7 +175,17 @@ export interface Card {
   label: string;
   /** Optional line printed on the card face, e.g. the Joker's "Wild card. Hands-on." */
   note?: string;
+  /** Optional statement shown after the label under the hand, e.g. the Joker's. */
+  motto?: string;
   tagline: string;
+}
+
+/** Facts printed on the back of a hero card, counted from the JSON. */
+export interface CardBack {
+  projects: number;
+  jobs: number;
+  /** Skills of this lens, in JSON order (the Joker: every skill). */
+  skills: string[];
 }
 
 /** Skill group name -> list of skills, e.g. "Mobile": ["Flutter", ...]. */
