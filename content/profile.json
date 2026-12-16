@@ -341,7 +341,7 @@
       ],
       "date": "Feb - Jun 2025",
       "context": "Freelance, solo",
-      "summary": "Cross-platform gym app with visitor and member access levels: news, offers, events, gallery, class schedules and booking, subscriptions, training programs, body measurements, push notifications.",
+      "summary": "Cross-platform gym app with visitor and member access levels: news, offers, events, gallery, class schedules and booking, training programs, body measurements, push notifications.",
       "highlights": [
         "Built independently, from Figma design to manual testing on real devices",
         "Flutter client talking directly to Firebase (Auth, Firestore, Storage, Cloud Messaging)",
