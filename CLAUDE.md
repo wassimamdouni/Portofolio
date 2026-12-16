@@ -81,4 +81,4 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - Speed rules: the lens is read with `useLens` (`useSyncExternalStore`, not `useSearchParams`), so sections prerender and only hydrate; a project scroll builds its content only while open; sections below the hero use `content-visibility: auto`.
 - **Next:** wait for Wassim. The hero Contact button still opens mailto directly (not `#contact`).
 - `skill_lenses` (which card each skill group or skill belongs to) is my categorization, not from the PDF: Wassim may adjust it.
-- Git repository on branch `main` (no remote yet).
+- **Live:** https://wassim-amdouni-portofolio.vercel.app (Vercel project `wassim-amdouni-portofolio`, Hobby). Git remote `origin` = github.com/wassimamdouni/Portofolio; every push to `main` deploys to production, other branches make previews. The old v0 site is kept in that repo's history (merged 2026-12-16). `site.url` can stay empty: Vercel provides the production URL.
