@@ -3,7 +3,8 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { THEME_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle, THEME_SCRIPT } from "@/components/ThemeToggle";
+import { Tracker } from "@/components/Tracker";
 import { getProfile, siteUrl } from "@/lib/profile";
 import { LOCALE_PATHS, LOCALES, OG_LOCALES, type Locale } from "@/lib/types";
 import "@/app/globals.css";
@@ -88,6 +89,7 @@ export async function RootShell({ locale, children }: { locale: Locale; children
         </header>
         {children}
         <Footer locale={locale} />
+        <Tracker />
       </body>
     </html>
   );

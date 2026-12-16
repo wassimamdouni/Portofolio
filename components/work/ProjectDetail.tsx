@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { track } from "@/lib/track";
 import type { Project, Work } from "@/lib/types";
 import { StarIcon } from "../hero/CardIcon";
 import { TechIcon } from "../TechIcon";
@@ -41,7 +42,10 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
         type="button"
         className="project-open details-button mt-5"
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          track({ type: "project_open", project: project.id });
+        }}
       >
         {work.details_button}
         <span className="sr-only">: {project.title}</span>
@@ -164,6 +168,30 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
                 ))}
               </ul>
             </Panel>
+
+            {/* Only links that are set: nothing is invented. */}
+            {(project.github_url || project.live_url) && (
+              <Panel id={`${id}-links`} icon="links" title={work.links_heading}>
+                <ul role="list" className="flex flex-wrap gap-2">
+                  {project.github_url && (
+                    <li>
+                      <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="holo-link">
+                        {work.github_link}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    </li>
+                  )}
+                  {project.live_url && (
+                    <li>
+                      <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="holo-link">
+                        {work.live_link}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </Panel>
+            )}
           </div>
         </div>
       </div>

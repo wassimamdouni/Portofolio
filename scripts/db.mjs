@@ -174,6 +174,8 @@ async function createAdmin(db) {
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Sign-ups are closed to every email not on this list (migration 0003).
+  await db.query("insert into private.allowed_emails (email) values ($1) on conflict do nothing", [email]);
   let user = (await db.query("select id from auth.users where lower(email) = $1", [email])).rows[0];
   if (!user) {
     if (!password || password.length < 12) throw new Error("New admin: ADMIN_PASSWORD needs at least 12 characters.");
