@@ -13,13 +13,15 @@ interface LanguageSwitchProps {
 
 /**
  * EN / FR links in the header. Each language is its own page (/ and /fr).
- * The picked lens (?lens=) and the section (#work) come along on the way.
+ * The picked lens (?lens=) comes along; the new page opens at the top.
  */
 export function LanguageSwitch({ locale, label, names }: LanguageSwitchProps) {
   // Plain links work without JavaScript; just before the visit, add the
-  // current ?lens= and #section so the visitor lands in the same place.
+  // current ?lens= so the same card stays picked. Not the #hash: it is the
+  // last anchor clicked (e.g. #work from "View work"), not where the visitor
+  // is now, so keeping it made the new page jump to that section.
   function keepState(event: MouseEvent<HTMLAnchorElement>, target: Locale) {
-    event.currentTarget.href = LOCALE_PATHS[target] + window.location.search + window.location.hash;
+    event.currentTarget.href = LOCALE_PATHS[target] + window.location.search;
   }
 
   return (
