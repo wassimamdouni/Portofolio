@@ -84,7 +84,9 @@
     "title": "Skills",
     "intro": "Grouped by area. Skills that match the card you picked are marked in its color.",
     "match_label": "matches your card",
-    "soft_heading": "Soft skills"
+    "soft_heading": "Soft skills",
+    "soft_title": "The Human Side of My Work",
+    "soft_intro": "The qualities that shape how I think, collaborate, and create."
   },
   "education_section": {
     "title": "Education & certifications",
@@ -826,7 +828,9 @@
       "title": "Compétences",
       "intro": "Classées par domaine. Les compétences de la carte choisie sont marquées de sa couleur.",
       "match_label": "correspond à votre carte",
-      "soft_heading": "Savoir-être"
+      "soft_heading": "Savoir-être",
+      "soft_title": "Le côté humain de mon travail",
+      "soft_intro": "Les qualités qui guident ma façon de penser, de collaborer et de créer."
     },
     "education_section": {
       "title": "Formation et certifications",

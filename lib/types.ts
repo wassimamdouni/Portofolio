@@ -125,7 +125,10 @@ export interface SkillsSection {
   intro: string;
   /** Screen-reader text after a skill that matches the active lens. */
   match_label: string;
+  /** Small label above the soft skills, e.g. "Soft skills". */
   soft_heading: string;
+  soft_title: string;
+  soft_intro: string;
 }
 
 /** UI copy for the "Education & certifications" section. */
