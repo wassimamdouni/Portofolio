@@ -908,7 +908,7 @@ body {
    Jobs that do not match the lens: dimmed with the muted token (not
    opacity), so text keeps AA. */
 
-.career-stats {
+.stat-line {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -921,14 +921,18 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.career-stat {
+.stat-item {
   position: relative;
   display: inline-flex;
   align-items: baseline;
   gap: 0.375rem;
 }
 /* A small gold diamond between the numbers. */
-.career-stat + .career-stat::before {
+/* Diamonds only when the line has room: a wrapped line must not start with one. */
+@media (max-width: 29.99rem) {
+  .stat-item + .stat-item::before { display: none; }
+}
+.stat-item + .stat-item::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -939,7 +943,7 @@ body {
   rotate: 45deg;
   background: var(--gold);
 }
-.career-stat-num {
+.stat-num {
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -1946,57 +1950,301 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 }
 
 /* ---------- Education & certifications ----------
-   Degree cards with a thin gold band (ornament), then three plain panels.
-   Language levels: six diamonds A1 to C2, red like a card suit. */
+   Summary line (.stat-line, shared with Experience). The degrees are framed
+   diplomas: double gold frame, gold corners, cap icon, the final grade in a
+   gold seal (ink text inside: gold is never text). Then a learning path
+   (certifications and clubs by start year: a line across on md+, down the
+   left on phones) and the languages on a CEFR track A1-C2. */
 
-.edu-card,
+/* Plain panel, also used by How I work. */
 .info-panel {
   padding: 1.5rem 1.375rem 1.375rem;
   border: 1px solid var(--line);
   border-radius: 0.875rem;
   background: var(--surface);
 }
-.edu-card {
+
+.diploma {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  padding: 1.75rem 1.625rem 1.625rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 0.625rem;
+  background:
+    var(--grain),
+    radial-gradient(130% 80% at 100% 100%, color-mix(in oklab, var(--gold) 11%, transparent), transparent 60%),
+    var(--surface);
+  /* Second, inner frame line, like a printed diploma. */
   box-shadow:
+    inset 0 0 0 5px var(--surface),
+    inset 0 0 0 6px color-mix(in srgb, var(--gold) 40%, transparent),
     0 1px 2px rgb(0 0 0 / 0.05),
-    0 12px 24px -16px rgb(0 0 0 / 0.3);
+    0 14px 28px -18px rgb(0 0 0 / 0.35);
 }
-.edu-card::before {
+
+.diploma-corners {
+  position: absolute;
+  inset: 0.875rem;
+  --c: color-mix(in srgb, var(--gold) 85%, transparent);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 1rem 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px 1rem no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1rem 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px 1rem no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1rem 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px 1rem no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1rem 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px 1rem no-repeat;
+  pointer-events: none;
+}
+
+.diploma-icon {
+  --g: light-dark(var(--gold), color-mix(in oklab, var(--gold) 70%, white));
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in oklab, var(--g) 30%, transparent);
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--g) 20%, transparent), color-mix(in oklab, var(--g) 5%, transparent));
+  color: var(--g);
+}
+
+/* The grade, stamped in a gold seal. */
+.diploma-seal {
+  display: grid;
+  place-content: center;
+  justify-self: end;
+  width: 7.25rem;
+  aspect-ratio: 1;
+  margin-top: 1.25rem;
+  padding: 0.5rem;
+  border: 2px solid color-mix(in srgb, var(--gold) 80%, transparent);
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  outline-offset: 3px;
+  background: radial-gradient(circle, var(--surface) 55%, color-mix(in oklab, var(--gold) 16%, var(--surface)));
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 70%, transparent);
+  rotate: -6deg;
+  text-align: center;
+}
+.diploma-seal-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.diploma-seal-score {
+  margin-top: 0.125rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.diploma-seal-mention {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+/* The seal goes beside the text only when the diploma itself is wide. */
+.diploma-wrap { container-type: inline-size; }
+.diploma-wrap > .diploma { height: 100%; }
+@container (min-width: 30rem) {
+  .diploma {
+    grid-template-columns: 1fr auto;
+    column-gap: 1.25rem;
+  }
+  .diploma > :not(.diploma-seal, .diploma-corners) { grid-column: 1; }
+  .diploma-seal {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* Learning path. Phones: a line down the left, a year pill on it, the items
+   below. md+: a line across, one column per year. */
+.learning-path {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.learning-path::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 1.5px;
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+.path-year + .path-year { margin-top: 1.5rem; }
+.path-year-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-left: calc(-1.25rem - 1px);
+  padding: 0 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.375rem;
+}
+.path-items {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.path-item {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1.125rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px color-mix(in oklab, var(--gold) 14%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 10px 22px -16px rgb(0 0 0 / 0.28);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+.path-item::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 0.375rem;
-  background: var(--gold);
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 15%, transparent));
 }
-
-.grade-pill {
-  padding: 0.125rem 0.625rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5rem;
-}
-
-.level-pips {
-  display: inline-flex;
+.path-kind {
+  display: flex;
+  align-items: center;
   gap: 0.375rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.level-pips > span {
-  width: 0.5rem;
+.path-kind svg { color: var(--gold); }
+
+@media (hover: hover) {
+  .path-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 4px var(--surface),
+      inset 0 0 0 5px color-mix(in oklab, var(--gold) 28%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--gold) 25%, transparent),
+      0 16px 28px -18px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media (min-width: 48rem) {
+  .learning-path {
+    display: grid;
+    grid-template-columns: repeat(var(--years, 3), minmax(0, 1fr));
+    gap: 1rem;
+    padding-left: 0;
+  }
+  .learning-path::before {
+    top: 0.6875rem;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--gold) 55%, transparent) 6%,
+      color-mix(in srgb, var(--gold) 55%, transparent) 94%,
+      transparent
+    );
+  }
+  .path-year + .path-year { margin-top: 0; }
+  .path-year { text-align: center; }
+  .path-year-label { margin-left: 0; }
+  .path-items {
+    margin-top: 1rem;
+    text-align: start;
+  }
+}
+
+/* Languages: a printed card with a CEFR track per language. */
+.lang-card {
+  align-self: start;
+  padding: 1.5rem 1.375rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px color-mix(in oklab, var(--gold) 14%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 10px 22px -16px rgb(0 0 0 / 0.28);
+}
+.cefr-head,
+.cefr-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.25rem;
+}
+.cefr-head {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.cefr-track { margin-top: 0.5rem; }
+.cefr-track > span {
+  position: relative;
   height: 0.5rem;
-  rotate: 45deg;
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 0.1875rem;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
-.level-pips > span[data-on] {
-  border-color: var(--accent);
-  background: var(--accent);
+.cefr-track > span[data-on] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--gold) 80%, transparent));
+}
+.cefr-track > span[data-here] { background: var(--gold); }
+/* The level: a gold star in a small cream disc on the track. */
+.cefr-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: -50% -50%;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.cefr-star {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-item { transition: none; }
 }
 
 /* ---------- Contact ----------

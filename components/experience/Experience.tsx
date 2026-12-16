@@ -53,10 +53,10 @@ export function Experience({ locale }: { locale: Locale }) {
         {copy.intro}
       </p>
 
-      <ul role="list" className="career-stats">
+      <ul role="list" className="stat-line">
         {stats.map((s) => (
-          <li key={s.kind} className="career-stat" data-kind={s.kind}>
-            <span className="career-stat-num">{s.n}</span> {s.label}
+          <li key={s.kind} className="stat-item" data-kind={s.kind}>
+            <span className="stat-num">{s.n}</span> {s.label}
           </li>
         ))}
       </ul>
