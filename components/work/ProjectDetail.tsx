@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Project, Work } from "@/lib/types";
 import { StarIcon } from "../hero/CardIcon";
+import { TechIcon } from "../TechIcon";
 import { ScrollHandle } from "./ScrollHandle";
 import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
 
@@ -157,6 +158,7 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
               <ul role="list" className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <li key={tech} className="holo-tag">
+                    <TechIcon name={tech} className="holo-tag-icon" />
                     {tech}
                   </li>
                 ))}

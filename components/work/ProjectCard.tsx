@@ -1,4 +1,5 @@
 import type { Project, Work } from "@/lib/types";
+import { TechIcon } from "../TechIcon";
 import { ProjectDetail } from "./ProjectDetail";
 
 interface ProjectCardProps {
@@ -43,6 +44,7 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
         <ul role="list" className="flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
             <li key={tech} className="stack-tag">
+              <TechIcon name={tech} className="stack-tag-icon" />
               {tech}
             </li>
           ))}
