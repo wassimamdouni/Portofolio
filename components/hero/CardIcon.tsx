@@ -1,4 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+/** Optional pixel size and inline style, for the Open Graph image (no CSS there). */
+interface IconProps {
+  className?: string;
+  size?: number;
+  style?: CSSProperties;
+}
 import type { CardId } from "@/lib/types";
 
 // Bold icons, one per lens card.
@@ -49,10 +56,13 @@ const PATHS: Partial<Record<CardId, ReactNode>> = {
   ),
 };
 
-export function CardIcon({ id, className }: { id: CardId; className?: string }) {
+export function CardIcon({ id, className, size, style }: IconProps & { id: CardId }) {
   return (
     <svg
       className={className}
+      width={size}
+      height={size}
+      style={style}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -85,10 +95,13 @@ const SUITS: ReactNode[] = [
   <path key="s" d="M12 2s-8.5 6.6-8.5 11.2A4.3 4.3 0 0 0 11 16l-1.2 5.5h4.4L13 16a4.3 4.3 0 0 0 7.5-2.8C20.5 8.6 12 2 12 2z" />,
 ];
 
-export function SuitIcon({ index, className }: { index: number; className?: string }) {
+export function SuitIcon({ index, className, size, style }: IconProps & { index: number }) {
   return (
     <svg
       className={className}
+      width={size}
+      height={size}
+      style={style}
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -100,9 +113,9 @@ export function SuitIcon({ index, className }: { index: number; className?: stri
 }
 
 /** Five-point star, printed above the Joker's name. */
-export function StarIcon({ className }: { className?: string }) {
+export function StarIcon({ className, size, style }: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg className={className} width={size} height={size} style={style} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
       <path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" />
     </svg>
   );

@@ -33,6 +33,17 @@ export interface Person {
   languages: Language[];
 }
 
+/** Site address and search / social metadata. */
+export interface Site {
+  _note?: string;
+  /** Final https:// address. Empty: see siteUrl() in lib/profile.ts. */
+  url: string;
+  title: string;
+  description: string;
+  /** Alt text of the Open Graph image. */
+  og_alt: string;
+}
+
 /** Site-wide UI copy. */
 export interface Ui {
   /** Label of the light/dark switch. */
@@ -212,6 +223,7 @@ export interface Club {
 /** The shape of content/profile.json as stored on disk. */
 export interface ProfileFile {
   _note: string;
+  site: Site;
   person: Person;
   ui: Ui;
   hero: Hero;

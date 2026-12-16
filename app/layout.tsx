@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
-import { getProfile } from "@/lib/profile";
+import { getProfile, siteUrl } from "@/lib/profile";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -21,8 +21,35 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const { site, person } = getProfile();
+
 export const metadata: Metadata = {
-  title: getProfile().person.name,
+  metadataBase: new URL(siteUrl()),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: person.name, url: person.linkedin }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: person.name,
+    title: site.title,
+    description: site.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+};
+
+// Browser UI color, matched to the page background in each theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f1e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1524" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

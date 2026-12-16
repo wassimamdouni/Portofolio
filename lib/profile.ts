@@ -71,6 +71,10 @@ function validate(data: ProfileFile): void {
   });
   if (!/^https:\/\//.test(data.person.linkedin)) errors.push("person.linkedin: must be an https:// URL");
 
+  if (data.site.url && !/^https:\/\/[^/]+$/.test(data.site.url)) {
+    errors.push("site.url: must be https://host, with no path or trailing slash");
+  }
+
   if (errors.length) {
     throw new Error(`content/profile.json is invalid:\n- ${errors.join("\n- ")}`);
   }
@@ -89,6 +93,16 @@ const profile: Profile = load();
 
 export function getProfile(): Profile {
   return profile;
+}
+
+/**
+ * Absolute site address for metadata, Open Graph and the sitemap:
+ * site.url from the JSON, else the Vercel production domain, else localhost.
+ */
+export function siteUrl(): string {
+  if (profile.site.url) return profile.site.url;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel}` : "http://localhost:3000";
 }
 
 export function getCard(id: CardId) {

@@ -1,5 +1,12 @@
 {
   "_note": "Single source of truth for the portfolio. Built from Wassim's Word file and the 'All Informations of Wassim Amdouni' PDF (updated 2026-12-15). Only confirmed facts. Items in 'unconfirmed' must NOT be shown on the site until Wassim confirms them. TODO: project screenshots are not added yet. Put the files in public/projects/<project id>/ and list them in that project's \"screenshots\" ({ \"src\", \"alt\" }). TODO: company logos are not added yet. Put the files in public/companies/ and set \"logo\" on each experience entry (e.g. \"/companies/neapolis-car.png\"); until then the timeline shows a placeholder tile with initials.",
+  "site": {
+    "_note": "TODO: set \"url\" to the final address of the site (e.g. https://wassim-amdouni.vercel.app) and confirm with Wassim. Empty: Vercel production URL, else http://localhost:3000.",
+    "url": "",
+    "title": "Wassim Amdouni: Data & AI, Mobile, IoT and Web Developer",
+    "description": "Wassim Amdouni, developer in Tunis. Data and AI, Flutter and Android apps, IoT devices and Django backends. Projects, experience, skills and contact.",
+    "og_alt": "Wassim Amdouni, a hand of playing cards: Data & AI, Mobile, The Joker, IoT and Web."
+  },
   "person": {
     "name": "Wassim Amdouni",
     "location": "Tunis, Tunisia",
