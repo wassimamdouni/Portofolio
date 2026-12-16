@@ -76,6 +76,9 @@ Hero (card hand) - Selected work - Experience - Skills - Education & certificati
 - **Also done:** Education & certifications (`#education`: degree cards with grades, then Certifications, Clubs, Languages with CEFR diamonds A1-C2; same for every lens). Contact (`#contact`: mailto + LinkedIn only, no phone, no form). Site footer (name, city, credit, back to top). Copy in `education_section`, `contact_section`, `footer`.
 - **Open TODO:** company logos for Experience (placeholder tiles with initials until `logo` is set; files go in `public/companies/`).
 - **Open TODO:** project screenshots. Every project has `"screenshots": []`, so the scroll shows placeholder frames. Wassim will supply the images (files go in `public/projects/<id>/`).
+- **Also done (metadata + speed):** title, description, Open Graph / Twitter tags (copy in `site` in the JSON), generated OG image (`app/opengraph-image.tsx`, fonts in `assets/fonts/`), favicon `app/icon.svg` + `app/apple-icon.tsx`, `sitemap.xml`, `robots.txt`. Lighthouse (local, production build): mobile Performance 93-100 (noisy on this PC), Accessibility, Best practices, SEO 100; desktop 100 in all four.
+- **Open TODO:** `site.url` in the JSON is empty until Wassim confirms the final address. Until then metadata uses the Vercel production URL (on Vercel) or localhost.
+- Speed rules: the lens is read with `useLens` (`useSyncExternalStore`, not `useSearchParams`), so sections prerender and only hydrate; a project scroll builds its content only while open; sections below the hero use `content-visibility: auto`.
 - **Next:** wait for Wassim. The hero Contact button still opens mailto directly (not `#contact`).
 - `skill_lenses` (which card each skill group or skill belongs to) is my categorization, not from the PDF: Wassim may adjust it.
 - Git repository on branch `main` (no remote yet).
