@@ -7,7 +7,6 @@ const PATHS = {
   results: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   stack: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
   screenshots: "M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6M15.5 8.5h.01",
-  links: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1",
 } as const;
 
 export type ScrollIconName = keyof typeof PATHS;

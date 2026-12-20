@@ -1925,15 +1925,23 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   color: var(--holo-cyan);
   fill: currentColor;
 }
-/* GitHub / live demo links of a project (only when set in the admin). */
+/* GitHub / live demo buttons under the title (only when set in the admin). */
+.holo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
 .holo-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--holo-glow) 60%, transparent);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border: 1.5px solid var(--holo-cyan);
   border-radius: 999px;
+  background: var(--holo-panel);
   color: var(--holo-bright);
-  font-size: 0.9375rem;
   font-weight: 500;
   transition: background-color 200ms ease;
 }

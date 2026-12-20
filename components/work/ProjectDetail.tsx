@@ -1,5 +1,6 @@
 "use client";
 
+import { Code, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { track } from "@/lib/track";
@@ -71,6 +72,10 @@ interface ScrollContentProps {
 /** The inside of the scroll: two handles around the glass screen. */
 function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
   const hasMetrics = Boolean(project.metrics?.length);
+  const links = [
+    { href: project.github_url, label: work.github_link, Icon: Code },
+    { href: project.live_url, label: work.live_link, Icon: ExternalLink },
+  ].filter((link) => link.href);
 
   return (
     <>
@@ -88,6 +93,20 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
             {project.title}
           </h2>
         </header>
+
+        {/* Only links that are set: nothing is invented. */}
+        {links.length > 0 && (
+          <ul role="list" aria-label={work.links_heading} className="holo-links">
+            {links.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="holo-link">
+                  <Icon size={18} aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="holo-rule" aria-hidden="true">
           <StarIcon className="holo-rule-star" />
@@ -166,30 +185,6 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
                 ))}
               </ul>
             </Panel>
-
-            {/* Only links that are set: nothing is invented. */}
-            {(project.github_url || project.live_url) && (
-              <Panel id={`${id}-links`} icon="links" title={work.links_heading}>
-                <ul role="list" className="flex flex-wrap gap-2">
-                  {project.github_url && (
-                    <li>
-                      <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="holo-link">
-                        {work.github_link}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    </li>
-                  )}
-                  {project.live_url && (
-                    <li>
-                      <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="holo-link">
-                        {work.live_link}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    </li>
-                  )}
-                </ul>
-              </Panel>
-            )}
           </div>
         </div>
       </div>

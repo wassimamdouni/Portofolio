@@ -118,7 +118,7 @@ export interface Work {
   screenshots_heading: string;
   /** The line shown while a project has no screenshots. */
   screenshot_placeholder: string;
-  /** Heading and labels of a project's GitHub / live demo links (shown only when set). */
+  /** Name (read aloud) and labels of a project's GitHub / live demo buttons, shown only when set. */
   links_heading: string;
   github_link: string;
   live_link: string;
