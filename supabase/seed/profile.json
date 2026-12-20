@@ -190,8 +190,8 @@
       "note": "Wild card. Hands-on.",
       "motto": "Versatility is my strongest card.",
       "tagline": "Data, AI, Mobile, IoT, Web, and real-world experience. Different disciplines, one adaptable mindset.",
-      "_story_todo": "TODO (Wassim): draft written by Claude on 2026-12-20 from facts on the site. The reason in the first sentence is a guess: confirm or reword, English and French.",
-      "story": "I studied embedded and mobile systems first, then data science, because a good idea rarely fits in one field. My Smart Room needs an app, an API and an ESP32 board; my chest X-ray models run behind a Django API, inside a Flutter app. Hands-on jobs in printing, calibration and telecom taught me to check quality and learn new tools fast. So I work across data, mobile, IoT and web for one reason: I build things end to end."
+      "_story_todo": "TODO (Wassim): draft written by Claude on 2026-12-20 from facts on the site. Wassim chose the first sentence on 2026-12-20; the rest may still be reworded, English and French.",
+      "story": "I studied embedded and mobile systems first, then data science, because I like to learn how every part works. My Smart Room needs an app, an API and an ESP32 board; my chest X-ray models run behind a Django API, inside a Flutter app. Hands-on jobs in printing, calibration and telecom taught me to check quality and learn new tools fast. So I work across data, mobile, IoT and web for one reason: I build things end to end."
     },
     {
       "id": "iot",
@@ -994,7 +994,7 @@
         "note": "Polyvalent. Pratique.",
         "motto": "La polyvalence est ma meilleure carte.",
         "tagline": "Data, IA, mobile, IoT, web et expérience de terrain. Des disciplines différentes, un même esprit d’adaptation.",
-        "story": "J’ai d’abord étudié les systèmes embarqués et mobiles, puis la data science, car une bonne idée tient rarement dans un seul domaine. Ma Smart Room a besoin d’une application, d’une API et d’une carte ESP32 ; mes modèles de radiographie thoracique tournent derrière une API Django, dans une application Flutter. Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité et à apprendre vite de nouveaux outils. Si je travaille à la fois sur la data, le mobile, l’IoT et le web, c’est pour une raison : je construis de bout en bout."
+        "story": "J’ai d’abord étudié les systèmes embarqués et mobiles, puis la data science, car j’aime comprendre comment chaque partie fonctionne. Ma Smart Room a besoin d’une application, d’une API et d’une carte ESP32 ; mes modèles de radiographie thoracique tournent derrière une API Django, dans une application Flutter. Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité et à apprendre vite de nouveaux outils. Si je travaille à la fois sur la data, le mobile, l’IoT et le web, c’est pour une raison : je construis de bout en bout."
       },
       {
         "id": "iot",
