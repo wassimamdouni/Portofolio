@@ -27,7 +27,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
   - Analytics: Vercel Web Analytics (turned on for the project 2026-12-20) on top of our own tracker, same rules (`lib/track.ts`). Vercel keeps custom events only on Pro, so card picks (`card_pick`) are also stored in `events` and shown in the admin ("Cards picked").
   - The contact form only stores messages for the admin inbox: no email is sent. Its spam trap (`extra_note`) has no label on purpose.
   - Link preview image: name + `hero.headline`.
-  - English CV missing: Wassim uploads it in the admin.
+  - No English CV: Wassim chose to skip it (2026-12-20), the English page offers the French file. Do not ask for it again; if he makes one, he uploads it in the admin.
 - **Migration 0006** (the copy of that polish) was applied to the production database on 2026-12-20.
 - **Migration 0005** (`featured` column and the new labels) was applied to the production database on 2026-12-20. `content-source.ts` still falls back to the seed file for a label the database does not have yet.
 
