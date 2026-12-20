@@ -5,7 +5,7 @@ import { CardIcon, StarIcon, SuitIcon } from "@/components/hero/CardIcon";
 import { getProfile } from "@/lib/profile";
 import type { Card, Locale } from "@/lib/types";
 
-// Social preview: the Joker's Table in the light theme. Name and intro on the
+// Social preview: the Joker's Table in the light theme. Name and headline on the
 // left, the hand of cards on the right with the Joker in the center (active).
 // Built once at build time. Colors are the tokens from app/globals.css
 // (this renderer cannot read CSS variables).
@@ -21,7 +21,6 @@ const C = {
   arc: "rgba(176, 140, 92, 0.22)",
   face: "#fbf7ee",
   edge: "rgba(27, 36, 51, 0.14)",
-  active: "#c62f22",
   jokerGold: "#b07a1e",
   jokerFace: "#f8eed8",
 };
@@ -91,12 +90,12 @@ export async function ogImage(locale: Locale) {
           />
         ))}
 
-        {/* Name and intro */}
+        {/* Name and headline */}
         <div
           style={{
             position: "absolute",
             left: 80,
-            top: 92,
+            top: 112,
             width: 470,
             display: "flex",
             flexDirection: "column",
@@ -120,7 +119,7 @@ export async function ogImage(locale: Locale) {
               <span key={word}>{word}</span>
             ))}
           </div>
-          <div style={{ marginTop: 28, fontSize: 25, lineHeight: 1.4, color: C.muted }}>{hero.intro}</div>
+          <div style={{ marginTop: 28, fontFamily: "Space Grotesk", fontSize: 34, lineHeight: 1.25 }}>{hero.headline}</div>
           <div style={{ marginTop: 36, display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ width: 90, height: 2, background: C.gold }} />
             <StarIcon size={22} style={{ color: C.gold }} />
@@ -181,7 +180,7 @@ function PlayingCard({ card, rank, active }: { card: Card; rank: number; active:
         background: joker ? C.jokerFace : C.face,
         border: joker ? `4px solid ${C.jokerGold}` : `1.5px solid ${C.edge}`,
         boxShadow: active
-          ? `0 0 0 4px ${C.active}, 0 18px 40px rgba(198, 47, 34, 0.35)`
+          ? "0 0 36px rgba(176, 122, 30, 0.55), 0 18px 40px rgba(27, 36, 51, 0.25)"
           : "0 12px 26px rgba(27, 36, 51, 0.22)",
       }}
     >
