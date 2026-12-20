@@ -1,6 +1,6 @@
 "use client";
 
-import { Code, ExternalLink } from "lucide-react";
+import { Code, ExternalLink, ScrollText } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { track } from "@/lib/track";
@@ -45,6 +45,7 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
           track({ type: "project_open", project: project.id });
         }}
       >
+        <ScrollText size={18} aria-hidden="true" />
         {work.details_button}
         <span className="sr-only">: {project.title}</span>
       </button>

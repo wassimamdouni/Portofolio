@@ -9,7 +9,11 @@ interface ProjectCardProps {
   matchLabel?: string;
 }
 
-/** A featured project: large card. The whole card opens the project scroll. */
+/**
+ * A featured project: large card. The whole card opens the project scroll.
+ * Each part has its own class: cards side by side share their rows (subgrid,
+ * see .featured-grid), so titles, texts, tags and buttons line up.
+ */
 export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
   const titleId = `project-${project.id}-title`;
 
@@ -21,20 +25,20 @@ export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
       data-match={matchLabel ? true : undefined}
     >
       {(project.date || matchLabel) && (
-        <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-sm tracking-wider text-muted">
+        <p className="project-card-meta mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-sm tracking-wider text-muted">
           {project.date && <span className="uppercase">{project.date}</span>}
           {matchLabel && <span className="lens-chip">{matchLabel}</span>}
         </p>
       )}
-      <h4 id={titleId} className="font-display text-2xl leading-snug font-bold text-balance">
+      <h4 id={titleId} className="project-card-title font-display text-2xl leading-snug font-bold text-balance">
         {project.title}
       </h4>
-      {project.context && <p className="mt-2 text-base text-muted">{project.context}</p>}
+      {project.context && <p className="project-card-context mt-2 text-base text-muted">{project.context}</p>}
 
       <p className="project-summary mt-4 text-lg">{project.summary}</p>
 
       {project.status && (
-        <p className="mt-4 text-base">
+        <p className="project-card-status mt-4 text-base">
           <span className="font-mono text-sm tracking-wider text-muted uppercase">
             {work.status_label}:
           </span>{" "}
@@ -42,8 +46,7 @@ export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
         </p>
       )}
 
-      {/* mt-auto keeps the stack tags at the bottom of cards in the same row. */}
-      <div className="mt-auto pt-5">
+      <div className="project-card-foot pt-5">
         <StackTags stack={project.stack} label={work.stack_label} />
         <ProjectDetail project={project} work={work} />
       </div>

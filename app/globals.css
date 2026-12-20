@@ -966,6 +966,24 @@ html { scroll-padding-top: 4rem; }
 @media (min-width: 48rem) {
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featured-grid > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  /* Cards side by side share six rows, so each part lines up with the same
+     part of its neighbor, also when one card has no date or a shorter text.
+     No row gap: it would also open up inside the cards. */
+  .featured-grid { row-gap: 0; }
+  .featured-grid > li:first-child:nth-last-child(odd) ~ li { margin-top: 1.25rem; }
+  .featured-grid > li,
+  .featured-grid .project-card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card-meta { grid-row: 1; }
+  .project-card-title { grid-row: 2; }
+  .project-card-context { grid-row: 3; }
+  .project-card .project-summary { grid-row: 4; }
+  .project-card-status { grid-row: 5; }
+  .project-card-foot { grid-row: 6; align-self: end; }
   .project-card { padding: 2.25rem 2rem 2rem; }
 }
 /* The band wears the lens color only on a project of the active card. */
@@ -1034,6 +1052,7 @@ html { scroll-padding-top: 4rem; }
 .details-button {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 2.5rem;
   padding-inline: 1rem;
   border: 2px solid var(--ink);
