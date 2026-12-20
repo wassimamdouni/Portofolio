@@ -317,7 +317,7 @@
 .admin-segments a[aria-current="true"] { background: var(--ink); color: var(--bg); }
 
 /* Lists (content rows, messages) */
-/* minmax(0, 1fr): a long one-line title is cut with "...", it must not stretch the rows. */
+/* minmax(0, 1fr): long one-line text must not stretch the rows past the card. */
 .admin-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .admin-row {
   display: flex;
@@ -328,7 +328,7 @@
 }
 .admin-row:first-child { border-top: 0; }
 .admin-row-main { min-width: 0; flex: 1; }
-.admin-row-title { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.admin-row-title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .admin-row-title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .admin-row-sub { overflow: hidden; color: var(--muted); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
 .admin-row-actions { display: flex; flex: none; align-items: center; gap: 0.125rem; }
