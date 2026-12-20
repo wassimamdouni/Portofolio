@@ -420,7 +420,7 @@
     },
     {
       "id": "body-gym",
-      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what did the gym owner, staff or members gain? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
+      "impact": "The owner, staff and clients accepted the working prototype.",
       "title": "BODY GYM BOUMHEL - Gym Management App",
       "cards": [
         "mobile"
@@ -446,7 +446,7 @@
     },
     {
       "id": "neapolis-car",
-      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what changed for the owner and staff once they used the apps? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
+      "impact": "The customer app is on Google Play, and the owner and staff use the admin app to manage reservations.",
       "title": "Neapolis Car - Reservation Apps",
       "featured": true,
       "cards": [
@@ -473,7 +473,7 @@
     },
     {
       "id": "sbc-conferences",
-      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: was it used for a real conference, and what did it make easier? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
+      "impact": "Both apps were completed and demonstrated to the company and the conference organizers.",
       "title": "Conference Management Apps",
       "cards": [
         "mobile",
@@ -1075,6 +1075,7 @@
       },
       {
         "id": "body-gym",
+        "impact": "Le propriétaire, l’équipe et les clients ont accepté le prototype fonctionnel.",
         "title": "BODY GYM BOUMHEL - Application de gestion de salle de sport",
         "date": "févr. - juin 2025",
         "context": "Freelance, seul",
@@ -1090,6 +1091,7 @@
       },
       {
         "id": "neapolis-car",
+        "impact": "L’application client est sur Google Play, et le propriétaire et l’équipe utilisent l’application administrateur pour gérer les réservations.",
         "title": "Neapolis Car - Applications de réservation",
         "date": "juil. - sept. 2023",
         "context": "Équipe de deux personnes",
@@ -1103,6 +1105,7 @@
       },
       {
         "id": "sbc-conferences",
+        "impact": "Les deux applications ont été terminées et présentées à l’entreprise et aux organisateurs des conférences.",
         "title": "Applications de gestion de conférences",
         "date": "févr. - juin 2022",
         "context": "Stage chez Slama Best Choice (SBC Agency). Équipe de deux personnes, Agile Scrum.",
