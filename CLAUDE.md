@@ -23,7 +23,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
 - **Improvements (branch `portfolio-improvements`, asked by Wassim 2026-12-20; where an older note disagrees, this wins):**
   - Projects outside the picked card are behind "More projects", hands-on jobs behind "Other experience" (name chosen by Wassim: the print job is the most recent one). Both use `components/MoreSection.tsx` (native `<details>`), closed by default; the Joker lens opens "Other experience". A job's project link opens "More projects".
   - New optional fields: project `disclaimer` (under the results) and `impact` (its own panel, hidden while empty), card `story` (instead of the tagline; the Joker's is a draft by Claude, Wassim reviews it). Never write an `impact` for Wassim: the questions are in `_impact_todo` in the seed.
-  - **Migrations 0007 and 0008 must be applied before this goes live** (`node scripts/db.mjs migrate`; additive, safe for the version online). Until then the site reads the new texts from the seed file, but saving a project or a card in this version's admin fails.
+  - **Migrations 0007 and 0008** (new text columns and labels; `card_pick` events) were applied to the production database on 2026-12-20.
   - Analytics: Vercel Web Analytics (turned on for the project 2026-12-20) on top of our own tracker, same rules (`lib/track.ts`). Vercel keeps custom events only on Pro, so card picks (`card_pick`) are also stored in `events` and shown in the admin ("Cards picked").
   - The contact form only stores messages for the admin inbox: no email is sent. Its spam trap (`extra_note`) has no label on purpose.
   - Link preview image: name + `hero.headline`.
