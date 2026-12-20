@@ -706,6 +706,7 @@ html { scroll-padding-top: 4rem; }
 /* Phones: a long label ("compétences") needs the room of the suits. */
 @container (max-width: 7rem) {
   .back-suits { display: none; }
+  .back-label { font-size: 0.625rem; }
 }
 
 /* ---------- States ---------- */
