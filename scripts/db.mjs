@@ -35,7 +35,8 @@ async function migrate(db) {
   const dir = path.join(root, "supabase", "migrations");
   const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
   for (const file of files) {
-    const sql = readFileSync(path.join(dir, file), "utf8");
+    // Git on Windows may rewrite the line endings: that is not a change.
+    const sql = readFileSync(path.join(dir, file), "utf8").replace(/\r\n/g, "\n");
     const checksum = createHash("sha256").update(sql).digest("hex");
     if (done.has(file)) {
       if (done.get(file) !== checksum) throw new Error(`${file} changed after it was applied: add a new migration instead.`);
