@@ -216,7 +216,7 @@ export function CardHand({ cards, backs, copy, active, onSelect, labelledBy }: C
           {activeCard.label}
           {activeCard.motto && <span className="font-normal"> — {activeCard.motto}</span>}
         </p>
-        <p className="mt-2 text-pretty text-muted">{activeCard.tagline}</p>
+        <p className="mt-2 text-pretty text-muted">{activeCard.story ?? activeCard.tagline}</p>
       </div>
     </div>
   );

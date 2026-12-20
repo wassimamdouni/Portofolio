@@ -93,8 +93,8 @@ async function seed(db, force) {
       const t = { ...fr.cards?.[i] };
       delete t.id;
       await db.query(
-        "insert into public.cards (id, position, short, label, note, motto, tagline, fr) values ($1,$2,$3,$4,$5,$6,$7,$8)",
-        [c.id, i, c.short, c.label, c.note ?? null, c.motto ?? null, c.tagline, clean(t)],
+        "insert into public.cards (id, position, short, label, note, motto, tagline, fr, story) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+        [c.id, i, c.short, c.label, c.note ?? null, c.motto ?? null, c.tagline, clean(t), c.story ?? null],
       );
     }
 

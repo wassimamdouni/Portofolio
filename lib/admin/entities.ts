@@ -245,6 +245,7 @@ export const ENTITIES: Record<string, EntitySpec> = {
       { name: "label", label: "Name", type: "text", required: true, translate: true },
       { name: "short", label: "Short name (printed on the card)", type: "text", required: true, translate: true, max: 16 },
       { name: "tagline", label: "Tagline (under the hand)", type: "textarea", required: true, translate: true, rows: 3 },
+      { name: "story", label: "Story (instead of the tagline)", type: "textarea", translate: true, rows: 6, help: "Optional, 3 or 4 sentences. Only the Joker uses it today. Empty: the tagline shows." },
       { name: "note", label: "Note on the card face", type: "text", translate: true, help: "Only the Joker uses it today." },
       { name: "motto", label: "Motto (after the name)", type: "text", translate: true, help: "Only the Joker uses it today." },
     ],

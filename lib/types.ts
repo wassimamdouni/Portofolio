@@ -269,6 +269,8 @@ export interface Card {
   /** Optional statement shown after the label under the hand, e.g. the Joker's. */
   motto?: string;
   tagline: string;
+  /** Optional short text shown instead of the tagline, e.g. the Joker's personal story. */
+  story?: string;
 }
 
 /** Facts printed on the back of a hero card, counted from the JSON. */
