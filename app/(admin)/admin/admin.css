@@ -318,7 +318,7 @@
 
 /* Lists (content rows, messages) */
 /* minmax(0, 1fr): long one-line text must not stretch the rows past the card. */
-.admin-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.admin-list { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
 .admin-row {
   display: flex;
   align-items: center;
@@ -332,6 +332,12 @@
 .admin-row-title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .admin-row-sub { overflow: hidden; color: var(--muted); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
 .admin-row-actions { display: flex; flex: none; align-items: center; gap: 0.125rem; }
+/* Narrow lists (phones): the buttons go on their own line, so the title gets the room.
+   The padding lines their icons up with the title, past the reorder arrows. */
+@container (max-width: 30rem) {
+  .admin-row:has(> .admin-row-actions) { flex-wrap: wrap; row-gap: 0.25rem; }
+  .admin-row > .admin-row-actions { flex-basis: 100%; padding-left: 2.25rem; }
+}
 .admin-subhead {
   padding: 0.625rem 1.25rem;
   border-top: 1px solid var(--line);
