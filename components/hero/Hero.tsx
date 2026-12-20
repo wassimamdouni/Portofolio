@@ -1,4 +1,4 @@
-import { CV_URL } from "@/lib/cv";
+import { cvLink } from "@/lib/cv";
 import { splitByLens } from "@/lib/lens-match";
 import { getProfile } from "@/lib/profile";
 import type { CardBack, CardId, Locale, Profile } from "@/lib/types";
@@ -36,6 +36,7 @@ function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profil
 export async function Hero({ locale }: { locale: Locale }) {
   const profile = await getProfile(locale);
   const { person, hero, ui, cards, visibility: show } = profile;
+  const cv = cvLink(profile.cv, locale, person.name);
   const handProps = {
     cards,
     backs: cardBacks(profile),
@@ -67,8 +68,8 @@ export async function Hero({ locale }: { locale: Locale }) {
             </a>
           )}
           {/* The CV once its file exists; the projects until then. */}
-          {CV_URL ? (
-            <a href={CV_URL} download className={outlineButton}>
+          {cv ? (
+            <a href={cv.href} hrefLang={cv.lang} download className={outlineButton}>
               {ui.cv_button}
             </a>
           ) : (

@@ -8,6 +8,8 @@
 // 4. expires the "content" cache tag so both pages rebuild with it.
 
 import { updateTag } from "next/cache";
+import { BUNDLED_CV, isCvPath, mediaPath, type CvFiles } from "@/lib/cv";
+import { LOCALES, type Locale } from "@/lib/types";
 import { buildFile, type Row, type Rows, type RowTable, type SectionRow } from "@/lib/content-source";
 import { fetchRows } from "@/lib/content-source";
 import { buildProfiles, CONTENT_TAG } from "@/lib/profile";
@@ -40,7 +42,10 @@ const nextPosition = (rows: Row[]) => rows.reduce((max, r) => Math.max(max, (r.p
 function simulate(rows: Rows, m: Mutation): Rows {
   const next = { ...rows } as Rows;
   if (m.kind === "section") {
-    next.sections = rows.sections.map((s): SectionRow => (s.key === m.key ? { ...s, en: m.en, fr: m.fr } : s));
+    const row: SectionRow = { key: m.key, en: m.en, fr: m.fr };
+    next.sections = rows.sections.some((s) => s.key === m.key)
+      ? rows.sections.map((s) => (s.key === m.key ? { ...s, ...row } : s))
+      : [...rows.sections, row];
     return next;
   }
   const list = rows[m.table];
@@ -226,4 +231,39 @@ export async function saveSection(key: string, _prev: SaveState, form: FormData)
   const { error } = await db.from("sections").update({ en, fr }).eq("key", key);
   if (error) return dbError(error);
   return done("Saved. The site is updated.");
+}
+
+/**
+ * The CV of one language: a PDF the browser just uploaded to the media
+ * bucket, or null to remove it. The file it replaces is deleted (only files
+ * uploaded from Settings): a CV holds personal details, so no old copy stays.
+ */
+export async function saveCv(lang: Locale, path: string | null): Promise<SaveState> {
+  const { db } = await requireAdmin();
+  if (!LOCALES.includes(lang) || (path !== null && !isCvPath(path, lang))) return { message: "Unknown file." };
+  const bucket = db.storage.from("media");
+  // A refused upload must not stay online either.
+  const refused = async (state: SaveState) => {
+    if (path) await bucket.remove([path]);
+    return state;
+  };
+
+  if (path) {
+    const { data, error } = await bucket.info(path);
+    if (error || !data) return { message: "The file did not arrive. Please try again." };
+    if (data.contentType !== "application/pdf") return refused({ message: "The CV must be a PDF." });
+  }
+
+  const row = (await fetchRows(db)).sections.find((s) => s.key === "cv");
+  const current: CvFiles = { ...BUNDLED_CV, ...(row?.en as Partial<CvFiles> | undefined) };
+  const en = { ...current, [lang]: path ? bucket.getPublicUrl(path).data.publicUrl : "" };
+  const problems = await refuse(db, { kind: "section", key: "cv", en, fr: {} });
+  if (problems) return refused({ message: "Not saved: the site would break with this change.", problems });
+  const { error } = await db.from("sections").upsert({ key: "cv", en, fr: {} });
+  if (error) return refused(dbError(error));
+
+  const old = mediaPath(current[lang]);
+  const kept = old && old !== path && isCvPath(old, lang) ? (await bucket.remove([old])).error : null;
+  const saved = path ? "CV saved. The site is updated." : "CV removed from the site.";
+  return done(kept ? `${saved} The old file could not be deleted: delete it in Media, folder "documents".` : saved);
 }

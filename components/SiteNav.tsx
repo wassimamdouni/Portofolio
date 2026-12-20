@@ -7,8 +7,8 @@ interface SiteNavProps {
   links: { href: string; label: string }[];
   label: string;
   menuLabel: string;
-  /** Missing while there is no CV file. */
-  cv: { href: string; label: string } | null;
+  /** Missing while there is no CV file. `lang`: the language of the file. */
+  cv: { href: string; lang: string; label: string } | null;
 }
 
 /**
@@ -71,7 +71,7 @@ export function SiteNav({ links, label, menuLabel, cv }: SiteNavProps) {
         ))}
         {cv && (
           <li>
-            <a href={cv.href} download className="cv-button" onClick={() => setOpen(false)}>
+            <a href={cv.href} hrefLang={cv.lang} download className="cv-button" onClick={() => setOpen(false)}>
               <Download size={18} aria-hidden="true" />
               {cv.label}
             </a>

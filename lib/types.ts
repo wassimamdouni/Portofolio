@@ -364,6 +364,8 @@ export interface ProfileFile {
   footer: Footer;
   not_found: NotFound;
   visibility: Visibility;
+  /** CV address per language, "" when there is none (lib/cv.ts). */
+  cv: Record<Locale, string>;
   cards: Card[];
   skills: Skills;
   soft_skills: string[];
@@ -393,7 +395,7 @@ type DeepPartial<T> = T extends (infer U)[]
  * renamed with the two maps instead.
  */
 export type Translation = DeepPartial<
-  Omit<ProfileFile, "_note" | "unconfirmed" | "fr" | "skills" | "skill_lenses" | "icons" | "visibility">
+  Omit<ProfileFile, "_note" | "unconfirmed" | "fr" | "skills" | "skill_lenses" | "icons" | "visibility" | "cv">
 > & {
   _note?: string;
   /** English group name -> translated name, e.g. "Databases": "Bases de données". */

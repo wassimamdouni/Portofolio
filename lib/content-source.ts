@@ -9,6 +9,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import seed from "@/supabase/seed/profile.json";
+import { BUNDLED_CV, type CvFiles } from "./cv";
 import type { Card, CardId, ProfileFile, Translation } from "./types";
 
 export type Fr = Record<string, unknown>;
@@ -125,6 +126,8 @@ export function buildFile(rows: Rows): ProfileFile {
       languages: languages.map((l) => ({ name: l.name as string, level: l.level as string })),
     },
     visibility: en("visibility") as unknown as ProfileFile["visibility"],
+    // No row until the first CV is saved in the admin.
+    cv: { ...BUNDLED_CV, ...(sections.get("cv")?.en as Partial<CvFiles> | undefined) },
     cards: cards.map((c) =>
       compact({ id: c.id, short: c.short, label: c.label, note: c.note, motto: c.motto, tagline: c.tagline }) as unknown as Card,
     ),

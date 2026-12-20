@@ -98,6 +98,10 @@ function check(data: ProfileFile): string[] {
     checkCards(`skill_lenses.skills.${skill}`, cards);
   });
 
+  Object.entries(data.cv).forEach(([lang, url]) => {
+    if (url && !(isMedia(url) && url.endsWith(".pdf"))) errors.push(`cv.${lang}: needs a PDF from the media library`);
+  });
+
   data.person.languages.forEach((lang) => {
     if (!(CEFR_LEVELS as readonly string[]).includes(lang.level)) {
       errors.push(`languages.${lang.name}: level must be one of ${CEFR_LEVELS.join(", ")}`);

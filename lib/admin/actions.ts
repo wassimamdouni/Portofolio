@@ -4,6 +4,7 @@
 // (except sign-in), and the database checks again (RLS / Storage policies).
 
 import { redirect } from "next/navigation";
+import { mediaPath } from "@/lib/cv";
 import { sessionClient } from "@/lib/supabase/server";
 import { requireAdmin } from "./auth";
 import { MEDIA_FOLDERS } from "./media";
@@ -125,6 +126,10 @@ export async function listMedia(): Promise<MediaFile[]> {
 export async function deleteMedia(path: string): Promise<ActionState> {
   const { db } = await requireAdmin();
   if (!MEDIA_FOLDERS.some((f) => path.startsWith(`${f}/`)) || path.includes("..")) return { message: "Unknown file." };
+  const { data: cv } = await db.from("sections").select("en").eq("key", "cv").maybeSingle();
+  if (Object.values((cv?.en ?? {}) as Record<string, string>).some((url) => mediaPath(url) === path)) {
+    return { message: "This file is your CV on the site. Remove it in Settings instead." };
+  }
   const { error } = await db.storage.from("media").remove([path]);
   if (error) return { message: `Not deleted: ${error.message}` };
   return { ok: true, message: "File deleted. Pages that used it now show an empty frame." };

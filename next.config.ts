@@ -6,8 +6,8 @@ import type { NextConfig } from "next";
 // (public "media" bucket); next/image may load them from there only.
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : undefined;
 
-// The CV buttons show only when the file is there (lib/cv.ts). Checked here,
-// at build time: on Vercel the public folder is not next to the server code.
+// The CV shipped with the code, used until one is uploaded in the admin
+// (lib/cv.ts). Checked here, at build time: on Vercel the public folder is not next to the server code.
 const CV_FILE = "wassim-amdouni-cv.pdf";
 const hasCv = existsSync(path.join(process.cwd(), "public", CV_FILE));
 
