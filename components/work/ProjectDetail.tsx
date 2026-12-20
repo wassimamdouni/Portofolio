@@ -80,16 +80,16 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
       <ScrollHandle />
 
       <div className="holo-screen">
+        {/* First in the scroll: it gets the focus on open, and stays in the
+            corner while the content scrolls under it. */}
+        <button type="button" className="holo-close" onClick={onClose}>
+          {work.close_button}
+        </button>
         <header className="holo-header">
-          <div className="min-w-0">
-            {project.date && <p className="holo-label">{project.date}</p>}
-            <h2 id={`${id}-title`} className="holo-title">
-              {project.title}
-            </h2>
-          </div>
-          <button type="button" className="holo-close" onClick={onClose}>
-            {work.close_button}
-          </button>
+          {project.date && <p className="holo-label">{project.date}</p>}
+          <h2 id={`${id}-title`} className="holo-title">
+            {project.title}
+          </h2>
         </header>
 
         <div className="holo-rule" aria-hidden="true">

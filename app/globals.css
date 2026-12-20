@@ -1660,8 +1660,9 @@ html { scroll-padding-top: 4rem; }
   border: 0;
   background: transparent;
   color: var(--holo-ink);
-  /* Handle width, also used by the opening sequence (right handle travel). */
-  --holo-handle-w: 1.75rem;
+  /* Handle width, also used by the opening sequence (right handle travel).
+     Small screens: no handles, the page gets the whole width. */
+  --holo-handle-w: 0rem;
   container-type: inline-size;
 }
 /* display only when open: a closed <dialog> must stay hidden. */
@@ -1671,8 +1672,9 @@ html { scroll-padding-top: 4rem; }
 }
 .holo-scroll::backdrop {
   background:
-    radial-gradient(ellipse at 50% 40%, rgb(30 120 200 / 0.25), transparent 65%),
-    rgb(4 9 20 / 0.82);
+    radial-gradient(ellipse at 50% 40%, rgb(30 120 200 / 0.2), transparent 65%),
+    rgb(4 9 20 / 0.9);
+  backdrop-filter: blur(12px);
 }
 /* No page scroll behind an open scroll. */
 html:has(.holo-scroll[open]) { overflow: hidden; }
@@ -1682,7 +1684,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 .holo-handle {
   position: relative;
   z-index: 1;
-  display: flex;
+  display: none;
   flex: none;
   flex-direction: column;
   width: var(--holo-handle-w);
@@ -1699,10 +1701,8 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 .holo-screen {
   flex: 1;
   min-width: 0;
-  margin-block: 1.25rem;
-  margin-inline: -0.25rem;
   padding: 1.25rem 1rem 1.5rem;
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   border: 1px solid color-mix(in srgb, var(--holo-cyan) 70%, transparent);
   border-radius: 0.375rem;
@@ -1721,12 +1721,8 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   scrollbar-width: thin;
 }
 
-.holo-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
+/* Leaves the corner to the Close button. */
+.holo-header { padding-right: 6.5rem; }
 .holo-label {
   color: var(--holo-muted);
   font-family: var(--font-mono);
@@ -1745,12 +1741,15 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   text-shadow: 0 0 18px var(--holo-text-glow);
 }
 .holo-close {
-  flex: none;
-  min-height: 2.5rem;
+  position: sticky;
+  z-index: 2;
+  top: 0.75rem;
+  float: right;
+  min-height: 2.75rem;
   padding-inline: 1rem;
   border: 1.5px solid var(--holo-cyan);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--holo-glow) 8%, transparent);
+  background: color-mix(in srgb, var(--holo-glow) 8%, var(--holo-bg));
   color: var(--holo-bright);
   font-weight: 500;
   cursor: pointer;
@@ -1758,7 +1757,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 .holo-close:hover {
-  background: color-mix(in srgb, var(--holo-glow) 20%, transparent);
+  background: color-mix(in srgb, var(--holo-glow) 20%, var(--holo-bg));
   box-shadow: 0 0 20px color-mix(in srgb, var(--holo-glow) 60%, transparent);
 }
 .holo-scroll :focus-visible { outline-color: var(--holo-bright); }
@@ -1947,18 +1946,24 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 }
 
 @media (min-width: 48rem) {
-  .holo-scroll { --holo-handle-w: 3.5rem; }
-  .holo-screen {
-    margin-block: 2rem;
-    padding: 1.75rem 2rem 2rem;
-  }
+  .holo-screen { padding: 1.75rem 2rem 2rem; }
   .holo-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .holo-panel[data-wide] { grid-column: 1 / -1; }
   .holo-panel { padding: 1.125rem 1.25rem 1.25rem; }
 }
 
+/* Handles from 64rem: slim on laptops, a little wider on large screens. */
 @media (min-width: 64rem) {
-  .holo-scroll { --holo-handle-w: 4.5rem; }
+  .holo-scroll { --holo-handle-w: 2.5rem; }
+  .holo-handle { display: flex; }
+  .holo-screen {
+    margin-block: 1.25rem;
+    margin-inline: -0.25rem;
+    padding: 2rem 2.75rem 2.25rem;
+  }
+}
+@media (min-width: 96rem) {
+  .holo-scroll { --holo-handle-w: 3.5rem; }
 }
 
 /* Opening sequence (1 s): the right handle starts next to the left one and
@@ -1967,12 +1972,16 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
    behind it (same timing and curve), so the handle seems to pull the
    hologram open. A cyan light trail with a few sparks follows the handle;
    the page glow settles with one soft pulse. Content never scales or
-   distorts. With prefers-reduced-motion the scroll just appears, open. */
+   distorts. With prefers-reduced-motion the scroll just appears, open.
+   Under 64rem there is no handle to follow: the page opens faster. */
 @media (prefers-reduced-motion: no-preference) {
   .holo-scroll[open] {
-    --holo-open: 1000ms;
+    --holo-open: 450ms;
     --holo-ease: cubic-bezier(0.65, 0, 0.25, 1);
     perspective: 1200px;
+  }
+  @media (min-width: 64rem) {
+    .holo-scroll[open] { --holo-open: 1000ms; }
   }
   .holo-scroll[open] .holo-screen {
     /* backwards, not both: once open, the clip goes away so the full glow shows. */
