@@ -42,3 +42,8 @@ next-env.d.ts
 
 # claude code (personal settings; shared skills stay tracked)
 .claude/settings.local.json
+# Added by code-review-graph
+.code-review-graph/
+# Paths for this PC only (made by code-review-graph install)
+.mcp.json
+.claude/settings.json
