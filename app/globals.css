@@ -297,6 +297,12 @@ html { scroll-padding-top: 4rem; }
   .site-link { font-size: 1rem; }
   .cv-button { margin-top: 0; }
 }
+/* Small laptops: tighter, so the longer French menu stays on one line. */
+@media (min-width: 64rem) and (max-width: 71.99rem) {
+  .site-menu,
+  .site-nav[data-open] .site-menu { gap: 1rem; }
+  .cv-button svg { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cv-button { transition: none; }
 }
