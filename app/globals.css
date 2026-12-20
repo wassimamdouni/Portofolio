@@ -703,6 +703,10 @@ html { scroll-padding-top: 4rem; }
   width: 9cqi;
   height: 9cqi;
 }
+/* Phones: a long label ("compétences") needs the room of the suits. */
+@container (max-width: 7rem) {
+  .back-suits { display: none; }
+}
 
 /* ---------- States ---------- */
 
@@ -719,7 +723,8 @@ html { scroll-padding-top: 4rem; }
     0 0 30px 3px light-dark(color-mix(in srgb, var(--own) 40%, transparent), color-mix(in srgb, var(--own) 75%, transparent)),
     0 18px 36px -16px rgb(0 0 0 / 0.45);
 }
-.playing-card[aria-pressed="true"] .card-index { color: var(--own); }
+/* A little darker than the card's color: the teal alone is under 4.5:1 here. */
+.playing-card[aria-pressed="true"] .card-index { color: color-mix(in srgb, var(--own) 82%, var(--card-ink)); }
 
 .playing-card:focus-visible {
   z-index: 11;
