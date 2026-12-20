@@ -1,5 +1,6 @@
 "use client";
 
+import { MoreSection } from "@/components/MoreSection";
 import { splitByLens } from "@/lib/lens-match";
 import type { Card, CardId, Project, Work } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
@@ -15,8 +16,8 @@ interface ProjectListProps {
 /**
  * The featured projects (`featured` in the content) as large cards, always in
  * the content order; the ones that match the active lens are marked. Then
- * every other project as a short list: matching ones first, the rest dimmed
- * but never hidden. The Joker lens shows everything as a match.
+ * every other project as a short list: the matching ones, and the rest behind
+ * "More projects" (closed by default). The Joker lens shows everything as a match.
  */
 export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
   const featured = projects.filter((project) => project.featured);
@@ -54,14 +55,13 @@ export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
       )}
 
       {others.length > 0 && (
-        <>
-          <h3 className="list-heading mt-12">{work.other_heading}</h3>
+        <MoreSection label={work.more_heading} count={others.length}>
           <ul role="list" className="project-rows">
             {others.map((project) => (
               <ProjectRow key={project.id} project={project} work={work} dimmed />
             ))}
           </ul>
-        </>
+        </MoreSection>
       )}
     </div>
   );

@@ -74,7 +74,8 @@
     "links_heading": "Links",
     "github_link": "Code on GitHub",
     "live_link": "Live demo",
-    "featured_heading": "Featured projects"
+    "featured_heading": "Featured projects",
+    "more_heading": "More projects"
   },
   "how_i_work": {
     "title": "How I work",
@@ -874,7 +875,8 @@
       "links_heading": "Liens",
       "github_link": "Code sur GitHub",
       "live_link": "Démo en ligne",
-      "featured_heading": "Projets phares"
+      "featured_heading": "Projets phares",
+      "more_heading": "Plus de projets"
     },
     "how_i_work": {
       "title": "Ma façon de travailler",

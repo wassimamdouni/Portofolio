@@ -107,8 +107,10 @@ export interface Work {
   featured_heading: string;
   /** Heading above the projects that match the active lens. */
   match_heading: string;
-  /** Heading above the other projects (shown dimmed). */
+  /** Not shown any more: the other projects are under `more_heading`. */
   other_heading: string;
+  /** Button that opens the projects outside the active lens. */
+  more_heading: string;
   stack_label: string;
   status_label: string;
   details_button: string;
