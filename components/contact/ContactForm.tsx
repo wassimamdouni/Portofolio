@@ -6,8 +6,9 @@ import type { ContactSection, Locale } from "@/lib/types";
 
 /**
  * The contact form. Works without JavaScript (a plain form post to the
- * Server Action); with it, the result shows in place. The hidden "website"
- * field and the start time catch most bots.
+ * Server Action); with it, the result shows in place. A hidden field and the
+ * start time catch most bots. The hidden field has no label on purpose: text
+ * readers took the old one ("Website") for a real field.
  */
 export function ContactForm({ copy, locale }: { copy: ContactSection; locale: Locale }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, { status: "idle" });
@@ -38,28 +39,25 @@ export function ContactForm({ copy, locale }: { copy: ContactSection; locale: Lo
     : null;
 
   return (
-    <form action={action} className="contact-form">
+    <form action={action} className="contact-form" aria-busy={pending || undefined}>
       <h3 className="font-display text-xl font-bold">{copy.form_heading}</h3>
       <input type="hidden" name="locale" value={locale} />
       <input ref={started} type="hidden" name="started" defaultValue="" />
       {/* Hidden from people (and screen readers); bots fill it in. */}
       <div className="contact-trap" aria-hidden="true">
-        <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </label>
+        <input type="text" name="extra_note" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={copy.form_name} invalid={bad("name")}>
-          <input name="name" required maxLength={120} autoComplete="name" defaultValue={state.values?.name} aria-invalid={bad("name") || undefined} />
+        <Field id="contact-name" label={copy.form_name} error={bad("name") ? copy.form_error_name : undefined}>
+          <input name="name" required maxLength={120} autoComplete="name" defaultValue={state.values?.name} aria-invalid={bad("name") || undefined} aria-describedby={bad("name") ? "contact-name-error" : undefined} />
         </Field>
-        <Field label={copy.form_email} invalid={bad("email")}>
-          <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={state.values?.email} aria-invalid={bad("email") || undefined} />
+        <Field id="contact-email" label={copy.form_email} error={bad("email") ? copy.form_error_email : undefined}>
+          <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={state.values?.email} aria-invalid={bad("email") || undefined} aria-describedby={bad("email") ? "contact-email-error" : undefined} />
         </Field>
       </div>
-      <Field label={copy.form_message} invalid={bad("message")}>
-        <textarea name="message" required minLength={2} maxLength={5000} rows={5} defaultValue={state.values?.message} aria-invalid={bad("message") || undefined} />
+      <Field id="contact-message" label={copy.form_message} error={bad("message") ? copy.form_error_message : undefined}>
+        <textarea name="message" required minLength={2} maxLength={5000} rows={5} defaultValue={state.values?.message} aria-invalid={bad("message") || undefined} aria-describedby={bad("message") ? "contact-message-error" : undefined} />
       </Field>
 
       {message && (
@@ -78,11 +76,19 @@ export function ContactForm({ copy, locale }: { copy: ContactSection; locale: Lo
   );
 }
 
-function Field({ label, invalid, children }: { label: string; invalid: boolean; children: React.ReactNode }) {
+/** A labelled field. `error` says what to fix, right under it. */
+function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
-    <label className="contact-field" data-invalid={invalid || undefined}>
-      <span className="font-mono text-sm tracking-wider text-muted uppercase">{label}</span>
-      {children}
-    </label>
+    <div>
+      <label className="contact-field" data-invalid={error ? true : undefined}>
+        <span className="font-mono text-sm tracking-wider text-muted uppercase">{label}</span>
+        {children}
+      </label>
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-accent">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

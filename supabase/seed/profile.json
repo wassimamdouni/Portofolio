@@ -142,6 +142,9 @@
     "form_sending": "Sending…",
     "form_sent": "Thank you! Your message is sent. I will reply by email.",
     "form_invalid": "Please check the fields in red.",
+    "form_error_name": "Please write your name.",
+    "form_error_email": "Please write a full email address, like name@example.com.",
+    "form_error_message": "Please write a message (5,000 characters at most).",
     "form_error": "Something went wrong. Please try again, or send me an email.",
     "form_too_many": "You already sent several messages. Please try again later.",
     "form_privacy": "I use your name and email only to reply to you."
@@ -939,6 +942,9 @@
       "form_sending": "Envoi…",
       "form_sent": "Merci ! Votre message est envoyé. Je vous répondrai par e-mail.",
       "form_invalid": "Vérifiez les champs en rouge.",
+      "form_error_name": "Écrivez votre nom.",
+      "form_error_email": "Écrivez une adresse e-mail complète, comme nom@exemple.com.",
+      "form_error_message": "Écrivez un message (5 000 caractères au maximum).",
       "form_error": "Une erreur est survenue. Réessayez, ou envoyez-moi un e-mail.",
       "form_too_many": "Vous avez déjà envoyé plusieurs messages. Réessayez plus tard.",
       "form_privacy": "J’utilise votre nom et votre e-mail uniquement pour vous répondre."

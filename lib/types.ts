@@ -211,6 +211,10 @@ export interface ContactSection {
   form_sending: string;
   form_sent: string;
   form_invalid: string;
+  /** What to fix, under each field. */
+  form_error_name: string;
+  form_error_email: string;
+  form_error_message: string;
   form_error: string;
   form_too_many: string;
   /** Short note under the form: what the name and email are used for. */

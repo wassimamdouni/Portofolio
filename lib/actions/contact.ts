@@ -28,7 +28,7 @@ export async function sendMessage(_prev: ContactState, form: FormData): Promise<
   // Bots fill the hidden field, or post faster than a person can type.
   // Pretend it worked so they learn nothing.
   const startedAt = Number(read("started"));
-  if (read("website") || (startedAt && Date.now() - startedAt < 2500)) return { status: "sent" };
+  if (read("extra_note") || (startedAt && Date.now() - startedAt < 2500)) return { status: "sent" };
 
   const fields: ContactField[] = [];
   if (!values.name || values.name.length > 120) fields.push("name");
