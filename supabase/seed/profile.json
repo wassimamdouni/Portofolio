@@ -75,7 +75,8 @@
     "github_link": "Code on GitHub",
     "live_link": "Live demo",
     "featured_heading": "Featured projects",
-    "more_heading": "More projects"
+    "more_heading": "More projects",
+    "impact_heading": "Impact"
   },
   "how_i_work": {
     "title": "How I work",
@@ -400,6 +401,7 @@
         }
       ],
       "metrics_caveat": "Results as reported in the thesis.",
+      "disclaimer": "Academic research prototype, not a certified medical device.",
       "_metrics_todo": "TODO (internal, never shown): Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
       "stack": [
         "Python",
@@ -415,6 +417,7 @@
     },
     {
       "id": "body-gym",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what did the gym owner, staff or members gain? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "BODY GYM BOUMHEL - Gym Management App",
       "cards": [
         "mobile"
@@ -440,6 +443,7 @@
     },
     {
       "id": "neapolis-car",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what changed for the owner and staff once they used the apps? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Neapolis Car - Reservation Apps",
       "featured": true,
       "cards": [
@@ -466,6 +470,7 @@
     },
     {
       "id": "sbc-conferences",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: was it used for a real conference, and what did it make easier? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Conference Management Apps",
       "cards": [
         "mobile",
@@ -494,6 +499,7 @@
     },
     {
       "id": "smart-room",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: who used it, and what did it make easier? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Smart Room",
       "featured": true,
       "cards": [
@@ -519,6 +525,7 @@
     },
     {
       "id": "flow-controller",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: did the team get a prize or useful feedback at the hackathon? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Flow Controller",
       "cards": [
         "iot"
@@ -542,6 +549,7 @@
     },
     {
       "id": "resto-reservation",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what did the project prove, or what feedback did you get? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Resto Reservation",
       "cards": [
         "web",
@@ -566,6 +574,7 @@
     },
     {
       "id": "control-the-class",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what did the project prove, or what feedback did you get? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "Control the Class",
       "cards": [
         "iot",
@@ -588,6 +597,7 @@
     },
     {
       "id": "ocr-identity",
+      "_impact_todo": "TODO (Wassim): one real outcome for the Impact line: what did the bank get from the demo? Fill it in the admin (Projects, Impact), English and French. Until then the site shows nothing.",
       "title": "ID Card Check with OCR",
       "cards": [
         "mobile",
@@ -877,7 +887,8 @@
       "github_link": "Code sur GitHub",
       "live_link": "Démo en ligne",
       "featured_heading": "Projets phares",
-      "more_heading": "Plus de projets"
+      "more_heading": "Plus de projets",
+      "impact_heading": "Impact"
     },
     "how_i_work": {
       "title": "Ma façon de travailler",
@@ -1055,7 +1066,8 @@
             "value": "94,37 %"
           }
         ],
-        "metrics_caveat": "Résultats tels que présentés dans le mémoire."
+        "metrics_caveat": "Résultats tels que présentés dans le mémoire.",
+        "disclaimer": "Prototype de recherche universitaire, pas un dispositif médical certifié."
       },
       {
         "id": "body-gym",

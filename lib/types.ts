@@ -117,6 +117,7 @@ export interface Work {
   close_button: string;
   highlights_heading: string;
   metrics_heading: string;
+  impact_heading: string;
   overview_heading: string;
   timeline_heading: string;
   screenshots_heading: string;
@@ -317,6 +318,10 @@ export interface Project {
   metrics?: Metric[];
   /** Required whenever `metrics` is present; must be shown next to them. */
   metrics_caveat?: string;
+  /** What the project is not, shown under the results, e.g. "... not a certified medical device." */
+  disclaimer?: string;
+  /** One real outcome for the people who used it. Left out until Wassim writes it. */
+  impact?: string;
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];

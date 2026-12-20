@@ -91,6 +91,8 @@ export const ENTITIES: Record<string, EntitySpec> = {
       { name: "highlights", label: "What I did", type: "list", translate: true, help: "One point per line. French: the same number of lines, in the same order." },
       { name: "metrics", label: "Results", type: "metrics", translate: true, help: "One per line: label | value, e.g. “Accuracy | 92.57%”. Never invent numbers." },
       { name: "metrics_caveat", label: "Results caveat", type: "textarea", translate: true, rows: 2, help: "Required when there are results. Shown right under the numbers." },
+      { name: "disclaimer", label: "Disclaimer", type: "textarea", translate: true, rows: 2, help: "Optional. Shown under the results, e.g. “not a certified medical device”." },
+      { name: "impact", label: "Impact", type: "textarea", translate: true, rows: 2, help: "Optional. One real outcome, e.g. what changed for the people who used it. Never invent numbers. Empty: the scroll shows nothing." },
       { name: "status", label: "Status", type: "textarea", translate: true, rows: 2, help: "Be honest, e.g. “Prototype. Not published.”" },
       { name: "stack", label: "Stack", type: "list", help: "One per line. Tech names stay the same in French." },
       { name: "screenshots", label: "Screenshots", type: "screenshots", help: "Pick images from the media library. Each needs alt text." },

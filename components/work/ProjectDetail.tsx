@@ -122,7 +122,15 @@ function ScrollContent({ project, work, id, closeButton, onClose }: ScrollConten
           <Panel id={`${id}-overview`} icon="overview" title={work.overview_heading} wide>
             <p className="max-w-[68ch]">{project.summary}</p>
             {project.context && <p className="holo-muted mt-3 max-w-[68ch]">{project.context}</p>}
+            {/* Without results there is no results panel: the disclaimer must still show. */}
+            {!hasMetrics && project.disclaimer && <p className="holo-caveat">{project.disclaimer}</p>}
           </Panel>
+
+          {project.impact && (
+            <Panel id={`${id}-impact`} icon="impact" title={work.impact_heading} wide>
+              <p className="max-w-[68ch]">{project.impact}</p>
+            </Panel>
+          )}
 
           {/* The gallery once the content has screenshots; one slim line until then. */}
           {project.screenshots.length > 0 ? (
@@ -167,6 +175,7 @@ function ScrollContent({ project, work, id, closeButton, onClose }: ScrollConten
                 <p id={`${id}-caveat`} className="holo-caveat">
                   {project.metrics_caveat}
                 </p>
+                {project.disclaimer && <p className="mt-2 text-[0.9375rem] font-medium">{project.disclaimer}</p>}
               </Panel>
             )}
 

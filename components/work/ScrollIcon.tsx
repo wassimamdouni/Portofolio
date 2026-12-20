@@ -5,6 +5,7 @@ const PATHS = {
   timeline: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 3",
   highlights: "M4 6l2 2 3-3M4 13l2 2 3-3M4 20l2 2 3-3M12 7h8M12 14h8M12 21h8",
   results: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  impact: "M5 21V4h13l-3 4.5 3 4.5H5",
   stack: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
   screenshots: "M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6M15.5 8.5h.01",
 } as const;

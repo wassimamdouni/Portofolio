@@ -66,6 +66,18 @@ function withNewKeys(key: string, row: { en: Fr; fr: Fr }): { en: Fr; fr: Fr } {
 const SEED_FEATURED = new Set(seed.projects.filter((p) => "featured" in p).map((p) => p.id));
 const isFeatured = (row: Row) => (row.featured as boolean | undefined) ?? SEED_FEATURED.has(row.id as string);
 
+/**
+ * Same for the text columns of migration 0007: until it runs, the rows have
+ * no such column and the seed file fills in, in both languages.
+ */
+function withNewColumns(row: Row, table: "projects" | "cards", columns: string[]): Row {
+  const find = (list: { id: string }[]) => (list.find((item) => item.id === row.id) ?? {}) as Fr;
+  const missing = columns.filter((c) => !(c in row));
+  if (!missing.length) return row;
+  const pick = (from: Fr) => Object.fromEntries(missing.filter((c) => c in from).map((c) => [c, from[c]]));
+  return { ...row, ...pick(find(seed[table])), fr: { ...row.fr, ...pick(find(seed.fr[table])) } };
+}
+
 /** Drops null and undefined values, so optional fields stay absent. */
 function compact<T extends Record<string, unknown>>(obj: T): T {
   return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined)) as T;
@@ -80,7 +92,9 @@ export function buildFile(rows: Rows): ProfileFile {
   const [cards, groups, skills, soft, education, certifications, clubs, languages] = (
     ["cards", "skill_groups", "skills", "soft_skills", "education", "certifications", "clubs", "languages"] as const
   ).map((t) => byPosition(rows[t]));
-  const projects = byPosition(rows.projects).filter((p) => p.published);
+  const projects = byPosition(rows.projects)
+    .filter((p) => p.published)
+    .map((p) => withNewColumns(p, "projects", ["disclaimer", "impact"]));
   const experience = byPosition(rows.experience).filter((e) => e.published);
 
   const sectionKeys = ["site", "ui", "hero", "work", "how_i_work", "experience_section", "skills_section",
@@ -147,6 +161,8 @@ export function buildFile(rows: Rows): ProfileFile {
         highlights: listOrNothing(p.highlights as string[]),
         metrics: listOrNothing(p.metrics as { label: string; value: string }[]),
         metrics_caveat: p.metrics_caveat as string | undefined,
+        disclaimer: p.disclaimer as string | undefined,
+        impact: p.impact as string | undefined,
         status: p.status as string | undefined,
         stack: p.stack as string[],
         screenshots: (p.screenshots ?? []) as { src: string; alt: string }[],
