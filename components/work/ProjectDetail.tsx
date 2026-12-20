@@ -2,7 +2,7 @@
 
 import { Code, ExternalLink, ScrollText } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { track } from "@/lib/track";
 import type { Project, Work } from "@/lib/types";
 import { StarIcon } from "../hero/CardIcon";
@@ -24,9 +24,14 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
   const [open, setOpen] = useState(false);
   const id = `scroll-${project.id}`;
 
-  // Open the modal once its content has rendered.
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  // Open the modal once its content has rendered. Focus goes to Close: left
+  // alone, the browser picks the scrolling page and draws a ring around it.
   useEffect(() => {
-    if (open && !dialog.current?.open) dialog.current?.showModal();
+    if (!open || dialog.current?.open) return;
+    dialog.current?.showModal();
+    closeButton.current?.focus();
   }, [open]);
 
   // A click on the backdrop lands on the <dialog> itself: close it.
@@ -57,7 +62,7 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
         onClick={onDialogClick}
         onClose={() => setOpen(false)}
       >
-        {open && <ScrollContent project={project} work={work} id={id} onClose={() => dialog.current?.close()} />}
+        {open && <ScrollContent project={project} work={work} id={id} closeButton={closeButton} onClose={() => dialog.current?.close()} />}
       </dialog>
     </>
   );
@@ -67,11 +72,12 @@ interface ScrollContentProps {
   project: Project;
   work: Work;
   id: string;
+  closeButton: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
 }
 
 /** The inside of the scroll: two handles around the glass screen. */
-function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
+function ScrollContent({ project, work, id, closeButton, onClose }: ScrollContentProps) {
   const hasMetrics = Boolean(project.metrics?.length);
   const links = [
     { href: project.github_url, label: work.github_link, Icon: Code },
@@ -83,9 +89,8 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
       <ScrollHandle />
 
       <div className="holo-screen">
-        {/* First in the scroll: it gets the focus on open, and stays in the
-            corner while the content scrolls under it. */}
-        <button type="button" className="holo-close" onClick={onClose}>
+        {/* Stays in the corner while the content scrolls under it. */}
+        <button ref={closeButton} type="button" className="holo-close" onClick={onClose}>
           {work.close_button}
         </button>
         <header className="holo-header">
