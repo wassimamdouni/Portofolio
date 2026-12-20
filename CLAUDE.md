@@ -19,7 +19,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
 - **Experience:** one column of short entries (summary cut to 2 lines, "Show more"). No alternating timeline, year pills or initials tiles; a logo shows once it is set.
 - **Skills:** up to 12 main skills per card, the ones used in the most projects of that card first (`mainSkills` in `Skills.tsx`); "Show all skills" opens the old groups.
 - **Small text:** 14px or more, except the words printed on the hero cards and the diploma seal.
-- **Migration 0005** (`featured` column and the new labels) must run before this branch is merged: `node scripts/db.mjs migrate`. Until it runs the site takes those values from the seed file, but saving a project in this branch's admin fails.
+- **Migration 0005** (`featured` column and the new labels) was applied to the production database on 2026-12-20. `content-source.ts` still falls back to the seed file for a label the database does not have yet.
 
 ## Design direction: "The Joker's Table"
 Reference image: `docs/design/joker-table-reference.png` (approved by Wassim 2026-12-15). Follow its **style**, not its content: its headline and subtitle are placeholder marketing copy and do not go on the site. Card order differs too: on the site the Joker is in the center.
