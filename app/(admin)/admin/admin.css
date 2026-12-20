@@ -317,7 +317,8 @@
 .admin-segments a[aria-current="true"] { background: var(--ink); color: var(--bg); }
 
 /* Lists (content rows, messages) */
-.admin-list { display: grid; }
+/* minmax(0, 1fr): a long one-line title is cut with "...", it must not stretch the rows. */
+.admin-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .admin-row {
   display: flex;
   align-items: center;
