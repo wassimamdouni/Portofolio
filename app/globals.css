@@ -2574,3 +2574,21 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .lang-switch a { transition: none; }
 }
+
+/* ---------- Reduced motion ----------
+   Safety net for the whole site, on top of the rules next to each component:
+   with "reduce motion" on, nothing glides, fades or loops, whatever is added
+   later. 0.01ms, not 0: the end events still fire. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
