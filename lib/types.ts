@@ -66,6 +66,8 @@ export interface Ui {
   nav_label: string;
   /** Menu name of the projects section (the others use their section title). */
   nav_work: string;
+  /** Same for the education section: its full title is too long for the menu. */
+  nav_education: string;
   /** Button that opens the menu on small screens. */
   menu_button: string;
   cv_button: string;

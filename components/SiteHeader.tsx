@@ -15,6 +15,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     { href: "#work", label: ui.nav_work, show: show.work },
     { href: "#experience", label: experience_section.title, show: show.experience },
     { href: "#skills", label: skills_section.title, show: show.skills },
+    { href: "#education", label: ui.nav_education, show: show.education },
     { href: "#contact", label: contact_section.title, show: show.contact },
   ].filter((link) => link.show);
 
