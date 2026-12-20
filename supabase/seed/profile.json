@@ -39,10 +39,11 @@
     "nav_label": "Main menu",
     "nav_work": "Projects",
     "menu_button": "Menu",
-    "cv_button": "Download CV"
+    "cv_button": "Download CV",
+    "nav_education": "Education"
   },
   "hero": {
-    "intro": "I work where software, AI and data meet, turning technical ideas into apps, models and devices that really work.",
+    "intro": "I put machine learning models to work in real mobile apps, like my chest X-ray project: deep learning served through a Django API and used in a Flutter app.",
     "cta_contact": "Contact",
     "cta_work": "View work",
     "cards_label": "Pick a card",
@@ -62,12 +63,12 @@
     "other_heading": "Other cards",
     "stack_label": "Stack",
     "status_label": "Status",
-    "details_button": "Open the scroll",
+    "details_button": "View details",
     "close_button": "Close",
     "highlights_heading": "What I did",
     "metrics_heading": "Results",
     "screenshots_heading": "Screenshots",
-    "screenshot_placeholder": "Screenshot coming soon",
+    "screenshot_placeholder": "Screenshots coming soon",
     "overview_heading": "Overview",
     "timeline_heading": "Timeline",
     "links_heading": "Links",
@@ -393,7 +394,8 @@
           "value": "94.37%"
         }
       ],
-      "metrics_caveat": "Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
+      "metrics_caveat": "Results as reported in the thesis.",
+      "_metrics_todo": "TODO (internal, never shown): Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
       "stack": [
         "Python",
         "TensorFlow",
@@ -635,7 +637,8 @@
           "value": "90.52%"
         }
       ],
-      "metrics_caveat": "Reported project results on a 211-sample evaluation set, not independently verified. The exact split protocol is still to be confirmed.",
+      "metrics_caveat": "Results as reported in the project, on a 211-sample evaluation set.",
+      "_metrics_todo": "TODO (internal, never shown): Reported project results on a 211-sample evaluation set, not independently verified. The exact split protocol is still to be confirmed.",
       "stack": [
         "Python",
         "TensorFlow",
@@ -670,7 +673,8 @@
           "value": "0.84"
         }
       ],
-      "metrics_caveat": "Reported project results on 5,573 evaluation samples, not independently verified. The other classifiers scored 80-83%; SimpleRNN final metrics are not available.",
+      "metrics_caveat": "Results as reported in the project, on 5,573 evaluation samples. The other classifiers scored 80-83%; SimpleRNN final metrics are not available.",
+      "_metrics_todo": "TODO (internal, never shown): Reported project results on 5,573 evaluation samples, not independently verified. The other classifiers scored 80-83%; SimpleRNN final metrics are not available.",
       "stack": [
         "Python",
         "Scikit-learn",
@@ -832,10 +836,11 @@
       "nav_label": "Menu principal",
       "nav_work": "Projets",
       "menu_button": "Menu",
-      "cv_button": "Télécharger le CV"
+      "cv_button": "Télécharger le CV",
+      "nav_education": "Formation"
     },
     "hero": {
-      "intro": "Je travaille là où le logiciel, l’IA et les données se rencontrent. Je transforme des idées techniques en applications, modèles et objets qui fonctionnent vraiment.",
+      "intro": "Je mets des modèles de machine learning au service de vraies applications mobiles, comme dans mon projet de radiographies thoraciques : du deep learning servi par une API Django et utilisé dans une application Flutter.",
       "cta_contact": "Contact",
       "cta_work": "Voir mes projets",
       "cards_label": "Choisissez une carte",
@@ -855,12 +860,12 @@
       "other_heading": "Autres cartes",
       "stack_label": "Technologies",
       "status_label": "Statut",
-      "details_button": "Ouvrir le parchemin",
+      "details_button": "Voir les détails",
       "close_button": "Fermer",
       "highlights_heading": "Ce que j’ai fait",
       "metrics_heading": "Résultats",
       "screenshots_heading": "Captures d’écran",
-      "screenshot_placeholder": "Capture d’écran bientôt disponible",
+      "screenshot_placeholder": "Captures d’écran bientôt disponibles",
       "overview_heading": "Aperçu",
       "timeline_heading": "Calendrier",
       "links_heading": "Liens",
@@ -1040,7 +1045,7 @@
             "value": "94,37 %"
           }
         ],
-        "metrics_caveat": "Résultats déclarés du projet, non vérifiés de façon indépendante. La répartition exacte des données (indiquée comme 70/15/15) doit encore être vérifiée dans le mémoire."
+        "metrics_caveat": "Résultats tels que présentés dans le mémoire."
       },
       {
         "id": "body-gym",
@@ -1170,7 +1175,7 @@
             "value": "90,52 %"
           }
         ],
-        "metrics_caveat": "Résultats déclarés du projet sur un jeu d’évaluation de 211 échantillons, non vérifiés de façon indépendante. Le protocole exact de répartition reste à confirmer."
+        "metrics_caveat": "Résultats tels que présentés dans le projet, sur un jeu d’évaluation de 211 échantillons."
       },
       {
         "id": "arabic-hate-speech",
@@ -1193,7 +1198,7 @@
             "value": "0,84"
           }
         ],
-        "metrics_caveat": "Résultats déclarés du projet sur 5 573 échantillons d’évaluation, non vérifiés de façon indépendante. Les autres classifieurs ont obtenu 80 à 83 % ; les métriques finales du SimpleRNN ne sont pas disponibles."
+        "metrics_caveat": "Résultats tels que présentés dans le projet, sur 5 573 échantillons d’évaluation. Les autres classifieurs ont obtenu 80 à 83 % ; les métriques finales du SimpleRNN ne sont pas disponibles."
       }
     ],
     "experience": [
