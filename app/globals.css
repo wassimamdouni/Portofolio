@@ -1846,21 +1846,18 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border-radius: 0.375rem;
   background: var(--holo-shot);
 }
-.holo-shot-empty {
+/* No screenshots yet: one slim line instead of the gallery. */
+.holo-shots-empty {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
-  border-style: dashed;
+  padding: 0.375rem 0.75rem;
+  border: 1px dashed color-mix(in srgb, var(--holo-glow) 45%, transparent);
+  border-radius: 0.375rem;
   color: var(--holo-muted);
-  font-family: var(--font-mono);
   font-size: 0.875rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
 }
-.holo-shot-empty svg { color: var(--holo-cyan); opacity: 0.8; }
+.holo-shots-empty svg { color: var(--holo-cyan); }
 
 .holo-list {
   max-width: 68ch;
@@ -1948,7 +1945,8 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 @media (min-width: 48rem) {
   .holo-screen { padding: 1.75rem 2rem 2rem; }
   .holo-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .holo-panel[data-wide] { grid-column: 1 / -1; }
+  .holo-panel[data-wide],
+  .holo-shots-empty { grid-column: 1 / -1; }
   .holo-panel { padding: 1.125rem 1.25rem 1.25rem; }
 }
 

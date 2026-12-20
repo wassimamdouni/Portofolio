@@ -253,7 +253,7 @@ export function ScreenshotsField({ name, value, onChange }: { name: string; valu
   return (
     <div className="admin-shots">
       <input type="hidden" name={name} value={JSON.stringify(shots)} />
-      {shots.length === 0 && <p className="admin-help">No screenshots: the scroll shows placeholder frames.</p>}
+      {shots.length === 0 && <p className="admin-help">No screenshots: the scroll shows a short “coming soon” line.</p>}
       {shots.map((shot, i) => (
         <div key={`${shot.src}-${i}`} className="admin-shot">
           <Thumb url={shot.src} />

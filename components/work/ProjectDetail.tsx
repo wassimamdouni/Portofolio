@@ -9,9 +9,6 @@ import { TechIcon } from "../TechIcon";
 import { ScrollHandle } from "./ScrollHandle";
 import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
 
-/** Placeholder frames shown while a project has no screenshots yet. */
-const PLACEHOLDER_FRAMES = 2;
-
 /**
  * Opens the project as a holographic papyrus scroll: a glowing glass screen
  * between two gold handles. Native modal <dialog>: focus trap, Esc to close
@@ -102,22 +99,23 @@ function ScrollContent({ project, work, id, onClose }: ScrollContentProps) {
             {project.context && <p className="holo-muted mt-3 max-w-[68ch]">{project.context}</p>}
           </Panel>
 
-          <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>
-            <ul role="list" className="holo-shots">
-              {project.screenshots.length > 0
-                ? project.screenshots.map((shot) => (
-                    <li key={shot.src} className="holo-shot">
-                      <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 48rem) 22rem, 80vw" className="object-cover" />
-                    </li>
-                  ))
-                : Array.from({ length: PLACEHOLDER_FRAMES }, (_, i) => (
-                    <li key={i} className="holo-shot holo-shot-empty">
-                      <ScrollIcon name="screenshots" className="size-8" />
-                      <span>{work.screenshot_placeholder}</span>
-                    </li>
-                  ))}
-            </ul>
-          </Panel>
+          {/* The gallery once the content has screenshots; one slim line until then. */}
+          {project.screenshots.length > 0 ? (
+            <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>
+              <ul role="list" className="holo-shots">
+                {project.screenshots.map((shot) => (
+                  <li key={shot.src} className="holo-shot">
+                    <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 48rem) 30rem, 90vw" className="object-cover" />
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          ) : (
+            <p className="holo-shots-empty">
+              <ScrollIcon name="screenshots" className="size-4 flex-none" />
+              {work.screenshot_placeholder}
+            </p>
+          )}
 
           {project.highlights && project.highlights.length > 0 && (
             <Panel id={`${id}-highlights`} icon="highlights" title={work.highlights_heading}>

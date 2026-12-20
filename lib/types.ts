@@ -116,7 +116,7 @@ export interface Work {
   overview_heading: string;
   timeline_heading: string;
   screenshots_heading: string;
-  /** Text in an empty screenshot frame. */
+  /** The line shown while a project has no screenshots. */
   screenshot_placeholder: string;
   /** Heading and labels of a project's GitHub / live demo links (shown only when set). */
   links_heading: string;
@@ -310,7 +310,7 @@ export interface Project {
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];
-  /** Empty until real screenshots exist; the scroll then shows placeholder frames. */
+  /** Empty until real screenshots exist; the scroll then shows one placeholder line. */
   screenshots: Screenshot[];
   github_url?: string;
   live_url?: string;
