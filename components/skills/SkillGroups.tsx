@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { StarIcon, SuitIcon } from "@/components/hero/CardIcon";
 import { TechIcon } from "@/components/TechIcon";
-import { skillMatchesLens } from "@/lib/lens";
+import { skillMatchesLens } from "@/lib/lens-match";
 import type { GroupIcon } from "@/lib/skill-icons";
 import type { Card, CardId, SkillLenses, Skills, SkillsSection } from "@/lib/types";
 
@@ -48,7 +48,6 @@ interface SkillGroupsProps {
  * lens marks every skill.
  */
 export function SkillGroups({ copy, cards, skills, skillLenses, meta, lens }: SkillGroupsProps) {
-  const activeCard = cards.find((card) => card.id === lens);
   // The Joker matches everything, so the screen-reader note would only be noise.
   const announce = lens !== "joker";
   // Same suits as the hero: ranked among the lens cards only.
@@ -62,13 +61,8 @@ export function SkillGroups({ copy, cards, skills, skillLenses, meta, lens }: Sk
   const lastFull = groups.length % 2 === 1 ? groups.length - 1 : -1;
 
   return (
-    <div className="skill-groups mt-12 md:mt-16" data-lens={lens}>
-      {activeCard && (
-        <p className="flex items-center gap-3 font-mono text-sm tracking-wider text-muted uppercase">
-          <span className="lens-chip">{activeCard.short}</span>
-        </p>
-      )}
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="skill-groups mt-8" data-lens={lens}>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map(([group, items], g) => {
           const owner = skillLenses.groups[group]?.[0] ?? "joker";
           const Icon = ICONS[meta[g]?.icon ?? "code"];

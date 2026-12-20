@@ -9,7 +9,7 @@ export const TEXT_SECTIONS: { key: string; title: string; description: string }[
   { key: "education_section", title: "Education", description: "Titles, labels and the summary line." },
   { key: "contact_section", title: "Contact", description: "Heading, links and every text of the contact form." },
   { key: "footer", title: "Footer", description: "Credit line and “back to top”." },
-  { key: "ui", title: "Header", description: "The theme and language switches." },
+  { key: "ui", title: "Header", description: "The menu, the CV button, and the theme and language switches." },
   { key: "not_found", title: "404 page", description: "Shown for an unknown address." },
 ];
 
@@ -19,7 +19,8 @@ export const SAME_IN_EVERY_LANGUAGE = ["email", "linkedin", "url"];
 /** "cta_contact" -> "Cta contact"; a few clearer names. */
 const NAMES: Record<string, string> = {
   cta_contact: "Contact button",
-  cta_work: "Work button",
+  cta_work: "Work button (shown while there is no CV)",
+  cv_button: "CV button",
   og_alt: "Social image alt text",
   title: "Title",
   description: "Description",

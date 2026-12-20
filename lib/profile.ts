@@ -15,6 +15,7 @@ import {
   CEFR_LEVELS,
   DEFAULT_CARD,
   isCardId,
+  MAX_FEATURED,
   type Locale,
   type Profile,
   type ProfileFile,
@@ -60,6 +61,11 @@ function check(data: ProfileFile): string[] {
       if (!shot.alt.trim()) errors.push(`projects.${p.id}: screenshot ${i + 1} needs alt text`);
     });
   });
+
+  const featured = data.projects.filter((p) => p.featured).length;
+  if (featured > MAX_FEATURED) {
+    errors.push(`projects: at most ${MAX_FEATURED} can be featured, got ${featured}. Turn one off first.`);
+  }
 
   data.experience.forEach((e) => {
     checkCards(`experience.${e.org}`, e.cards);
@@ -110,7 +116,7 @@ function check(data: ProfileFile): string[] {
  * not set them. (Top-level "cards" is the hand itself and is translated.)
  */
 const NOT_TRANSLATED = new Set([
-  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon",
+  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon", "featured",
 ]);
 
 /**

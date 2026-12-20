@@ -130,7 +130,7 @@ body {
   background: light-dark(#b3261e, transparent);
   color: light-dark(#fffdf8, #edeef3);
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -156,6 +156,169 @@ body {
   width: 1.25rem;
   height: 1.25rem;
   color: var(--gold);
+}
+
+/* ---------- Header ----------
+   Stays at the top. Small screens: the links are a panel under the bar,
+   opened by the menu button. From 64rem: one row. */
+
+/* Anchors stop below the bar. */
+html { scroll-padding-top: 4rem; }
+
+.site-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.site-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 72rem;
+  height: 4rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.625rem;
+  left: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-brand-star {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--gold);
+}
+.site-nav { margin-left: auto; }
+.site-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.site-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: none;
+  padding: 0.5rem 1.5rem 1.25rem;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 18px 28px -18px rgb(0 0 0 / 0.4);
+}
+.site-nav[data-open] .site-menu { display: block; }
+.site-link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.site-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.375em;
+}
+.cv-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.cv-button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* Narrow phones: the star alone; the name is right below in the hero. */
+@media (max-width: 29.99rem) {
+  .site-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 64rem) {
+  .site-header-tools { margin-left: 0.75rem; }
+  .menu-button { display: none; }
+  .site-menu,
+  .site-nav[data-open] .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .site-link { font-size: 1rem; }
+  .cv-button { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-button { transition: none; }
+}
+
+/* ---------- Hero ----------
+   Text, then the card hand; side by side from 64rem. */
+
+.hero {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 3rem;
+    padding-block: 4rem;
+  }
 }
 
 /* ---------- Theme switch ----------
@@ -292,7 +455,7 @@ body {
      container) minus --room on each side, kept for the tilt of the outer
      cards (with the page padding). Not 100vw: it grew with any overflow.
      --n (card count) is set on .card-hand by CardHand. */
-  --overlap: 2rem;
+  --overlap: 0.75rem;
   --w-max: 6.75rem;
   --room: 0.5rem;
   --w: min(var(--w-max), calc((100% - 2 * var(--room) + (var(--n, 5) - 1) * var(--overlap)) / (var(--n, 5) - 1 + var(--k))));
@@ -380,9 +543,9 @@ body {
 .card-name {
   position: absolute;
   top: 17cqi;
-  inset-inline: 6cqi;
+  inset-inline: 3cqi;
   font-family: var(--font-display);
-  font-size: 11.5cqi;
+  font-size: max(11.5cqi, 0.6875rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -417,7 +580,7 @@ body {
   left: 9cqi;
   bottom: 8cqi;
   font-family: var(--font-mono);
-  font-size: 11cqi;
+  font-size: max(11cqi, 0.6875rem);
   font-weight: 500;
   line-height: 1;
 }
@@ -443,7 +606,7 @@ body {
 
 /* ---------- Back of a card ----------
    A lattice in the card's own color around a cream panel with the facts:
-   projects, jobs and (on big cards) some skills. */
+   projects and jobs. */
 
 .card-back {
   border-color: color-mix(in srgb, var(--own), #000 25%);
@@ -482,7 +645,7 @@ body {
 }
 .back-name {
   font-family: var(--font-display);
-  font-size: max(9.5cqi, 0.625rem);
+  font-size: max(9.5cqi, 0.6875rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -511,34 +674,10 @@ body {
   line-height: 1.05;
 }
 .back-label {
-  font-family: var(--font-mono);
-  font-size: max(6.5cqi, 0.5rem);
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: max(8.5cqi, 0.6875rem);
   line-height: 1.2;
-  text-transform: uppercase;
   color: color-mix(in srgb, var(--card-ink) 80%, transparent);
-}
-
-.back-skills {
-  display: none;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5cqi;
-}
-.back-chip {
-  max-width: 100%;
-  overflow: hidden;
-  padding: 1cqi 3cqi;
-  border: 1px solid color-mix(in srgb, var(--own) 45%, transparent);
-  border-radius: 999px;
-  font-size: 6cqi;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.back-more {
-  border-style: dashed;
-  font-family: var(--font-mono);
 }
 
 .back-big-suit {
@@ -557,15 +696,6 @@ body {
 .back-suit {
   width: 9cqi;
   height: 9cqi;
-}
-
-/* Big cards (desktop): numbers side by side, skills instead of the big suit. */
-@container (min-width: 10.5rem) {
-  .playing-card:not([data-lens="joker"]) .back-stats { flex-direction: row; justify-content: center; gap: 8cqi; }
-  .playing-card:not([data-lens="joker"]) .back-stat { flex-direction: column; align-items: center; }
-  .playing-card:not([data-lens="joker"]) .back-num { font-size: 19cqi; }
-  .back-skills { display: flex; }
-  .back-big-suit { width: 13cqi; height: 13cqi; }
 }
 
 /* ---------- States ---------- */
@@ -607,6 +737,13 @@ body {
   .playing-card:hover .card-glare { opacity: 0.45; }
 }
 
+/* The narrowest phones: the longest name ("Data & AI") stays on one line. */
+@media (max-width: 22.49rem) {
+  .playing-card { --overlap: 1.25rem; }
+  .playing-card .card-name { font-size: 0.625rem; letter-spacing: 0; }
+  .eyebrow-pill { font-size: 0.9375rem; text-align: center; white-space: normal; }
+}
+
 /* Phones: the turned card grows a little so its back can be read. */
 @media (max-width: 29.99rem) {
   .playing-card[data-turned] { transform: translateY(-1.25rem) scale(1.15); }
@@ -621,19 +758,11 @@ body {
 }
 
 @media (min-width: 48rem) {
-  .card-hand { padding-block: 3.75rem 2.75rem; }
+  .card-hand { padding-block: 3rem 2.25rem; }
   .playing-card {
-    --w-max: 10rem;
-    --overlap: 1.5rem;
-    --radius: 0.875rem;
-  }
-  .playing-card[aria-pressed="true"] { transform: translateY(-1.75rem) rotate(0deg); }
-}
-
-@media (min-width: 64rem) {
-  .playing-card {
-    --w-max: 11.5rem;
-    --tilt: 6deg;
+    --w-max: 8.5rem;
+    --overlap: 0.875rem;
+    --tilt: 4deg;
   }
 }
 
@@ -680,7 +809,7 @@ body {
   color: var(--card-gold);
 }
 
-.playing-card[data-lens="joker"] .card-name { top: 22cqi; font-size: 13cqi; }
+.playing-card[data-lens="joker"] .card-name { top: 22cqi; font-size: max(13cqi, 0.75rem); }
 .playing-card[data-lens="joker"] .card-halo { top: 30cqi; }
 .playing-card[data-lens="joker"] .card-icon {
   top: 37cqi;
@@ -688,17 +817,22 @@ body {
   height: 42cqi;
 }
 
+/* Only where it can be read: wide enough cards. */
 .joker-note {
+  display: none;
   position: absolute;
   top: 84cqi;
   inset-inline: 9cqi;
   padding-top: 4cqi;
   border-top: 1px solid color-mix(in srgb, var(--card-gold) 60%, transparent);
-  font-size: 8cqi;
+  font-size: max(8cqi, 0.6875rem);
   text-wrap: balance;
   font-style: italic;
   line-height: 1.2;
   text-align: center;
+}
+@container (min-width: 8rem) {
+  .joker-note { display: block; }
 }
 
 .joker-corner-star {
@@ -754,8 +888,9 @@ body {
 }
 
 /* ---------- Selected work ----------
-   Matching projects: surface card with a band in the active lens color.
-   Other projects: dimmed (no fill, no band, muted text) but never hidden.
+   Featured projects: large surface cards; those of the active card get its
+   color on the band. Other projects: short rows; the ones outside the lens
+   are dimmed (muted text) but never hidden.
    Dimming uses the muted token, not opacity, so text keeps AA contrast. */
 
 /* --lens: the active lens color, shared by every lens-sorted section. */
@@ -765,6 +900,19 @@ body {
 :is(.project-list, .timeline-section, .skill-groups)[data-lens="iot"] { --lens: var(--lens-iot); }
 :is(.project-list, .timeline-section, .skill-groups)[data-lens="web"] { --lens: var(--lens-web); }
 :is(.project-list, .timeline-section, .skill-groups)[data-lens="joker"] { --lens: var(--gold); }
+
+/* Small heading above a list. */
+.list-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
 
 /* Name of the active lens next to the "In your hand" heading. */
 .lens-chip {
@@ -809,12 +957,56 @@ body {
 }
 .project-summary { max-width: 68ch; }
 
-.project-card[data-dimmed] {
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
+/* Featured projects: the first one takes the full width, the others share a row. */
+.featured-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
 }
-.project-card[data-dimmed]::before { background: var(--line); }
+@media (min-width: 48rem) {
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured-grid > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .project-card { padding: 2.25rem 2rem 2rem; }
+}
+/* The band wears the lens color only on a project of the active card. */
+.project-card:not([data-match])::before { background: var(--line); }
+
+/* Every other project: a short row. */
+.project-rows {
+  margin-top: 1rem;
+  border-block: 1px solid var(--line);
+}
+.project-rows > li + li { border-top: 1px solid var(--line); }
+.project-row {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.125rem 0.5rem;
+  transition: background-color 200ms ease;
+}
+.project-row-line {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-block: 0.25rem 0.625rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.project-row .details-button { justify-self: start; margin-top: 0; }
+.project-row[data-dimmed] { color: var(--muted); }
+@media (min-width: 48rem) {
+  .project-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    padding-inline: 1rem;
+  }
+  .project-row .details-button { align-self: center; }
+  .project-row-line { -webkit-line-clamp: 1; line-clamp: 1; }
+}
+@media (hover: hover) {
+  .project-row:has(.project-open:hover) { background: var(--surface); }
+}
 
 .stack-tag {
   display: inline-flex;
@@ -825,10 +1017,10 @@ body {
   border-radius: 0.375rem;
   background: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5rem;
 }
-.project-card[data-dimmed] .stack-tag { background: transparent; }
+.project-row[data-dimmed] .stack-tag { background: transparent; }
 /* Icon in the active lens color (lighter on the dark table); muted when dimmed. */
 .stack-tag-icon {
   flex: none;
@@ -837,7 +1029,7 @@ body {
   color: light-dark(var(--lens), color-mix(in oklab, var(--lens) 60%, white));
   fill: currentColor;
 }
-.project-card[data-dimmed] .stack-tag-icon { color: var(--muted); }
+.project-row[data-dimmed] .stack-tag-icon { color: var(--muted); }
 
 .details-button {
   display: inline-flex;
@@ -892,7 +1084,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5rem;
 }
 .card-tag::before {
@@ -909,13 +1101,10 @@ body {
 .card-tag[data-card="joker"] { --tag: var(--gold); }
 
 /* ---------- Experience ----------
-   Summary line (whole career), then a timeline: a gold center line with the
-   jobs on both sides, newest first. Phones: one column, line on the left.
-   Each job is a small printed card. Tech jobs: band, node and suit in the
-   color of their first card (--job). Hands-on jobs (Joker only): gold, a
-   star and a warm face. The start year sits on the line when it changes.
-   Jobs that do not match the lens: dimmed with the muted token (not
-   opacity), so text keeps AA. */
+   Summary line (whole career), then short entries on a gold line, newest
+   first. Tech jobs: node and suit in the color of their first card (--job).
+   Hands-on jobs (Joker only): gold and a star. Jobs that do not match the
+   lens: dimmed with the muted token (not opacity), so text keeps AA. */
 
 .stat-line {
   display: flex;
@@ -926,7 +1115,7 @@ body {
   margin-top: 1.5rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -962,19 +1151,17 @@ body {
 }
 
 .timeline {
-  --gap: 4.5rem;
-  --node: 1.875rem;
-  --node-top: 1.25rem;
-  --line-x: 0.9375rem;
+  --node: 2rem;
   position: relative;
-  padding-left: 2.75rem;
+  margin-top: 1.25rem;
+  padding-left: 3.25rem;
 }
 .timeline::before {
   content: "";
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
-  left: calc(var(--line-x) - 0.75px);
+  left: calc(var(--node) / 2 - 0.75px);
   width: 1.5px;
   background: linear-gradient(
     180deg,
@@ -987,15 +1174,15 @@ body {
 .timeline-item {
   --job: var(--gold);
   position: relative;
+  padding-block: 1.25rem;
 }
-.timeline-item + .timeline-item { margin-top: 1.25rem; }
+.timeline-item + .timeline-item { border-top: 1px solid var(--line); }
 
 /* Node on the line: the job's suit (tech) or a star (hands-on). */
 .timeline-node {
   position: absolute;
-  z-index: 1;
-  top: var(--node-top);
-  left: calc(var(--line-x) - 2.75rem - var(--node) / 2);
+  top: 1.125rem;
+  left: -3.25rem;
   display: grid;
   place-items: center;
   width: var(--node);
@@ -1004,211 +1191,78 @@ body {
   border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 0 0 4px var(--bg);
-  color: var(--job);
-  transition: box-shadow 220ms ease;
+  color: light-dark(var(--job), color-mix(in oklab, var(--job) 60%, white));
 }
 .timeline-node svg {
   width: 0.875rem;
   height: 0.875rem;
 }
 
-/* Start year, on the line just above the node. */
-.timeline-year {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--node-top) - 1.75rem);
-  left: calc(var(--line-x) - 2.75rem);
-  translate: -50% 0;
-  padding: 0 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  line-height: 1.25rem;
-}
-.timeline-item:has(.timeline-year) { padding-top: 1.25rem; }
-.timeline-item:has(.timeline-year) .timeline-node { top: calc(var(--node-top) + 1.25rem); }
-.timeline-item:has(.timeline-year) .timeline-year { top: 0; }
-
-.timeline-entry {
-  position: relative;
-  overflow: hidden;
-  padding: 1.375rem 1.25rem 1.125rem;
-  border: 1px solid var(--line);
-  border-radius: 0.875rem;
-  background:
-    radial-gradient(120% 60% at 100% 0%, color-mix(in oklab, var(--job) 7%, transparent), transparent 65%),
-    var(--surface);
-  /* Thin inner border, like a printed card. */
-  box-shadow:
-    inset 0 0 0 4px var(--surface),
-    inset 0 0 0 5px color-mix(in oklab, var(--job) 16%, transparent),
-    0 1px 2px rgb(0 0 0 / 0.05),
-    0 12px 24px -16px rgb(0 0 0 / 0.3);
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease;
-}
-/* Band on top, fading out like ink on the card edge. */
-.timeline-entry::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 0.25rem;
-  background: linear-gradient(90deg, var(--job), color-mix(in oklab, var(--job) 20%, transparent));
-}
-/* Hands-on jobs: a warm, gold-tinted face. */
-.timeline-item[data-kind="hands-on"] .timeline-entry {
-  background:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--gold) 13%, transparent), transparent 70%),
-    var(--surface);
-}
-
-.timeline-dates {
+.timeline-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem 0.625rem;
+  align-items: flex-start;
+  gap: 0.25rem 1rem;
+}
+.timeline-head > .flex-1 { flex-basis: 16rem; }
+.timeline-dates {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.timeline-length {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink);
-  letter-spacing: 0.04em;
-  line-height: 1.375rem;
-  text-transform: none;
-}
-.timeline-length::before {
-  content: "";
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--job);
+  font-size: 0.9375rem;
+  line-height: 1.75rem;
 }
 
-@media (hover: hover) {
-  .timeline-item:not([data-dimmed]):hover .timeline-entry {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 0 0 4px var(--surface),
-      inset 0 0 0 5px color-mix(in oklab, var(--job) 28%, transparent),
-      0 1px 2px rgb(0 0 0 / 0.05),
-      0 18px 32px -18px rgb(0 0 0 / 0.35),
-      0 0 0 1px color-mix(in oklab, var(--job) 25%, transparent);
-  }
-  .timeline-item:not([data-dimmed]):hover .timeline-node {
-    box-shadow:
-      0 0 0 4px var(--bg),
-      0 0 14px 1px color-mix(in oklab, var(--job) 45%, transparent);
-  }
+/* Two lines at most until "Show more" is pressed. */
+.timeline-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 68ch;
+  margin-top: 0.5rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
+.timeline-summary[data-open] { display: block; }
+
+.more-button {
+  min-height: 2.25rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.more-button:hover { text-decoration-thickness: 2px; }
 
 /* Dimmed jobs (other cards). */
+.timeline-item[data-dimmed] { color: var(--muted); }
 .timeline-item[data-dimmed] .timeline-node {
   border-color: var(--line);
   color: var(--muted);
 }
-.timeline-item[data-dimmed] .timeline-entry {
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-}
-.timeline-item[data-dimmed] .timeline-entry::before { background: var(--line); }
-.timeline-item[data-dimmed] .timeline-length { color: var(--muted); }
-.timeline-item[data-dimmed] .timeline-length::before { background: var(--line); }
 
-/* Company logo: a small cream tile, like a card corner. Until the real logo
-   exists, a dashed tile with the company initials. */
+/* Company logo: a small cream tile, shown once the file is uploaded. */
 .company-logo {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   overflow: hidden;
   padding: 0.25rem;
   border: 1px solid var(--line);
   border-radius: 0.625rem;
   background: var(--card-face);
 }
-.company-logo-empty {
-  border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
-  background: var(--bg);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.timeline-item[data-dimmed] .company-logo-empty { background: transparent; }
 
 .timeline-link {
-  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 .timeline-link:hover { text-decoration-thickness: 2px; }
-
-/* From md: the center line. Each job spans two grid rows and starts one row
-   below the one before (gridRow, set by Timeline), so the left and right
-   columns interleave and the list is about half as tall. */
-@media (min-width: 48rem) {
-  .timeline {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--gap);
-    padding-left: 0;
-  }
-  .timeline::before { left: calc(50% - 0.75px); }
-
-  .timeline-item + .timeline-item { margin-top: 0; }
-  .timeline-item { padding-bottom: 1.5rem; }
-  .timeline-item[data-side="left"] { grid-column: 1; }
-  .timeline-item[data-side="right"] { grid-column: 2; }
-
-  .timeline-item[data-side="left"] .timeline-node { left: auto; right: calc(var(--gap) / -2 - var(--node) / 2); }
-  .timeline-item[data-side="right"] .timeline-node { left: calc(var(--gap) / -2 - var(--node) / 2); }
-  .timeline-item[data-side="left"] .timeline-year { left: calc(100% + var(--gap) / 2); }
-  .timeline-item[data-side="right"] .timeline-year { left: calc(var(--gap) / -2); }
-
-  /* A short line from the card to its node. */
-  .timeline-item::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--node-top) + var(--node) / 2);
-    width: calc(var(--gap) / 2 - var(--node) / 2);
-    height: 1.5px;
-    background: color-mix(in oklab, var(--job) 55%, transparent);
-  }
-  .timeline-item:has(.timeline-year)::after { top: calc(var(--node-top) + 1.25rem + var(--node) / 2); }
-  .timeline-item[data-side="left"]::after { left: 100%; }
-  .timeline-item[data-side="right"]::after { right: 100%; }
-  .timeline-item[data-dimmed]::after { background: var(--line); }
-
-  .timeline-entry { padding: 1.5rem 1.5rem 1.25rem; }
-  .company-logo { width: 3rem; height: 3rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline-entry,
-  .timeline-node {
-    transition: none;
-  }
-}
 
 /* ---------- Skills ----------
    Groups in JSON order, printed like hero cards: a band on top in the color
@@ -1223,6 +1277,37 @@ body {
   /* Lens color, lightened on the dark table so icons stay visible. */
   --lens-ink: light-dark(var(--lens), color-mix(in oklab, var(--lens) 60%, white));
 }
+
+.main-skills { margin-top: 2rem; }
+.main-skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
+}
+.main-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: inset 0 3px 0 -1px var(--lens);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.main-skill-logo {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--lens-ink);
+  fill: currentColor;
+}
+@media (min-width: 40rem) { .main-skill-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .main-skill-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .skill-group {
   --group: var(--gold);
@@ -1278,7 +1363,7 @@ body {
   align-self: flex-start;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1;
 }
 .skill-group-index svg { color: var(--group-ink); }
@@ -1301,7 +1386,7 @@ body {
   border-radius: 0.5rem;
   background: color-mix(in oklab, var(--bg) 55%, transparent);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5rem;
 }
 .skill-logo {
@@ -1362,7 +1447,7 @@ body {
   gap: 0.75rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1433,7 +1518,7 @@ body {
 
 .soft-name {
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
   text-wrap: balance;
@@ -1645,7 +1730,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 .holo-label {
   color: var(--holo-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1735,7 +1820,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   gap: 0.5rem;
   color: var(--holo-cyan);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1771,7 +1856,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border-style: dashed;
   color: var(--holo-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
@@ -1816,7 +1901,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   padding-top: 0.75rem;
   border-top: 1px dashed color-mix(in srgb, var(--holo-glow) 40%, transparent);
   color: var(--holo-muted);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 .holo-date {
   color: var(--holo-bright);
@@ -1834,7 +1919,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   background: color-mix(in srgb, var(--holo-glow) 8%, transparent);
   color: var(--holo-ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5rem;
 }
 .holo-tag-icon {
@@ -1852,7 +1937,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border: 1px solid color-mix(in srgb, var(--holo-glow) 60%, transparent);
   border-radius: 999px;
   color: var(--holo-bright);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   transition: background-color 200ms ease;
 }
@@ -2043,7 +2128,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   display: grid;
   place-content: center;
   justify-self: end;
-  width: 7.25rem;
+  width: 8.25rem;
   aspect-ratio: 1;
   margin-top: 1.25rem;
   padding: 0.5rem;
@@ -2059,7 +2144,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 .diploma-seal-label {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -2073,7 +2158,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 }
 .diploma-seal-mention {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-style: italic;
   line-height: 1.2;
 }
@@ -2122,7 +2207,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   background: var(--bg);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.06em;
   line-height: 1.375rem;
 }
@@ -2161,7 +2246,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   gap: 0.375rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2232,7 +2317,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   margin-top: 1.25rem;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   text-align: center;
 }
@@ -2429,7 +2514,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border-radius: 999px;
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.04em;
 }

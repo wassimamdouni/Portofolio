@@ -195,7 +195,7 @@ function Input({
     case "boolean":
       return (
         <label className="admin-check w-fit">
-          <input type="checkbox" name={name} defaultChecked={value !== false} />
+          <input type="checkbox" name={name} defaultChecked={field.startsOff ? value === true : value !== false} />
           Yes
         </label>
       );

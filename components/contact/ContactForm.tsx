@@ -81,7 +81,7 @@ export function ContactForm({ copy, locale }: { copy: ContactSection; locale: Lo
 function Field({ label, invalid, children }: { label: string; invalid: boolean; children: React.ReactNode }) {
   return (
     <label className="contact-field" data-invalid={invalid || undefined}>
-      <span className="font-mono text-xs tracking-wider text-muted uppercase">{label}</span>
+      <span className="font-mono text-sm tracking-wider text-muted uppercase">{label}</span>
       {children}
     </label>
   );

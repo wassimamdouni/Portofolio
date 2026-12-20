@@ -34,7 +34,12 @@
     "language_names": {
       "en": "English",
       "fr": "Français"
-    }
+    },
+    "skip_link": "Skip to content",
+    "nav_label": "Main menu",
+    "nav_work": "Projects",
+    "menu_button": "Menu",
+    "cv_button": "Download CV"
   },
   "hero": {
     "intro": "I work where software, AI and data meet, turning technical ideas into apps, models and devices that really work.",
@@ -47,7 +52,8 @@
     "back_projects": "projects",
     "back_job": "job",
     "back_jobs": "jobs",
-    "back_skills": "skills"
+    "back_skills": "skills",
+    "headline": "Data & AI, Mobile, IoT and Web Developer"
   },
   "work": {
     "title": "Selected work",
@@ -66,7 +72,8 @@
     "timeline_heading": "Timeline",
     "links_heading": "Links",
     "github_link": "Code on GitHub",
-    "live_link": "Live demo"
+    "live_link": "Live demo",
+    "featured_heading": "Featured projects"
   },
   "how_i_work": {
     "title": "How I work",
@@ -86,7 +93,9 @@
     "stat_tech": "in tech",
     "stat_hands_on": "hands-on",
     "month": "month",
-    "months": "months"
+    "months": "months",
+    "show_more": "Show more",
+    "show_less": "Show less"
   },
   "skills_section": {
     "title": "Skills",
@@ -94,7 +103,10 @@
     "match_label": "matches your card",
     "soft_heading": "Soft skills",
     "soft_title": "The Human Side of My Work",
-    "soft_intro": "The qualities that shape how I think, collaborate, and create."
+    "soft_intro": "The qualities that shape how I think, collaborate, and create.",
+    "main_intro": "The main skills for the card you picked.",
+    "show_all": "Show all skills",
+    "show_main": "Show main skills only"
   },
   "education_section": {
     "title": "Education & certifications",
@@ -342,6 +354,7 @@
     {
       "id": "chest-xray",
       "title": "Chest X-Ray Classification & Lung Segmentation",
+      "featured": true,
       "cards": [
         "data-ai",
         "mobile",
@@ -421,6 +434,7 @@
     {
       "id": "neapolis-car",
       "title": "Neapolis Car - Reservation Apps",
+      "featured": true,
       "cards": [
         "mobile",
         "web"
@@ -474,6 +488,7 @@
     {
       "id": "smart-room",
       "title": "Smart Room",
+      "featured": true,
       "cards": [
         "iot",
         "mobile",
@@ -812,7 +827,12 @@
     },
     "ui": {
       "theme_toggle": "Mode sombre",
-      "language_switch": "Langue"
+      "language_switch": "Langue",
+      "skip_link": "Aller au contenu",
+      "nav_label": "Menu principal",
+      "nav_work": "Projets",
+      "menu_button": "Menu",
+      "cv_button": "Télécharger le CV"
     },
     "hero": {
       "intro": "Je travaille là où le logiciel, l’IA et les données se rencontrent. Je transforme des idées techniques en applications, modèles et objets qui fonctionnent vraiment.",
@@ -825,7 +845,8 @@
       "back_projects": "projets",
       "back_job": "poste",
       "back_jobs": "postes",
-      "back_skills": "compétences"
+      "back_skills": "compétences",
+      "headline": "Développeur Data & IA, mobile, IoT et web"
     },
     "work": {
       "title": "Projets choisis",
@@ -844,7 +865,8 @@
       "timeline_heading": "Calendrier",
       "links_heading": "Liens",
       "github_link": "Code sur GitHub",
-      "live_link": "Démo en ligne"
+      "live_link": "Démo en ligne",
+      "featured_heading": "Projets phares"
     },
     "how_i_work": {
       "title": "Ma façon de travailler",
@@ -864,7 +886,9 @@
       "stat_tech": "dans la tech",
       "stat_hands_on": "sur le terrain",
       "month": "mois",
-      "months": "mois"
+      "months": "mois",
+      "show_more": "Voir plus",
+      "show_less": "Voir moins"
     },
     "skills_section": {
       "title": "Compétences",
@@ -872,7 +896,10 @@
       "match_label": "correspond à votre carte",
       "soft_heading": "Savoir-être",
       "soft_title": "Le côté humain de mon travail",
-      "soft_intro": "Les qualités qui guident ma façon de penser, de collaborer et de créer."
+      "soft_intro": "Les qualités qui guident ma façon de penser, de collaborer et de créer.",
+      "main_intro": "Les principales compétences de la carte choisie.",
+      "show_all": "Voir toutes les compétences",
+      "show_main": "Voir seulement les principales"
     },
     "education_section": {
       "title": "Formation et certifications",

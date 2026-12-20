@@ -11,7 +11,7 @@ export async function Work({ locale }: { locale: Locale }) {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-16 md:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-10 md:py-14"
     >
       <div className="eyebrow">
         <h2 id="work-title" className="eyebrow-pill">

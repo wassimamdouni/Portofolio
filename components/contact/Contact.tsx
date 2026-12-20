@@ -11,7 +11,7 @@ export async function Contact({ locale }: { locale: Locale }) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-16 md:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-10 md:py-14"
     >
       <div className="eyebrow">
         <h2 id="contact-title" className="eyebrow-pill">
@@ -28,7 +28,7 @@ export async function Contact({ locale }: { locale: Locale }) {
             <a href={`mailto:${person.email}`} className="contact-link">
               <MailIcon />
               <span className="min-w-0">
-                <span className="block font-mono text-xs tracking-wider text-muted uppercase">
+                <span className="block font-mono text-sm tracking-wider text-muted uppercase">
                   {copy.email_label}
                 </span>
                 {/* Break before the @ on narrow phones, not in the middle of a word. */}
@@ -43,7 +43,7 @@ export async function Contact({ locale }: { locale: Locale }) {
             <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
               <ChatIcon />
               <span className="min-w-0">
-                <span className="block font-mono text-xs tracking-wider text-muted uppercase">
+                <span className="block font-mono text-sm tracking-wider text-muted uppercase">
                   {copy.linkedin_label}
                 </span>
                 <span className="mt-0.5 block font-medium">

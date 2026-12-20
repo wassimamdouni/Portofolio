@@ -1,7 +1,8 @@
+import { skillMatchesLens, splitByLens } from "@/lib/lens-match";
 import { getProfile } from "@/lib/profile";
 import { groupIcon, softIcon, techIcon, type GroupIcon, type SoftIcon } from "@/lib/skill-icons";
-import type { Locale, Profile } from "@/lib/types";
-import { LensSkillGroups } from "./LensSkillGroups";
+import type { CardId, Locale, Profile } from "@/lib/types";
+import { LensSkillGroups, type MainSkill } from "./LensSkillGroups";
 import type { GroupMeta } from "./SkillGroups";
 import { SoftSkills } from "./SoftSkills";
 
@@ -18,31 +19,61 @@ function groupMeta(en: Profile): GroupMeta[] {
   }));
 }
 
+/** Most skills in the short list of a card. */
+const MAIN_SKILLS = 12;
+
+/**
+ * The short list of each card: its skills used in the most projects of that
+ * card first (counted from the project stacks), then in content order.
+ * English names match the stacks; the names shown are in the page language.
+ */
+function mainSkills(en: Profile, profile: Profile, meta: GroupMeta[]): Record<CardId, MainSkill[]> {
+  const names = Object.values(profile.skills);
+  const skills = Object.entries(en.skills).flatMap(([group, items], g) =>
+    items.map((skill, s) => ({ group, skill, name: names[g][s], logo: meta[g].logos[s] })),
+  );
+  const pick = (id: CardId): MainSkill[] => {
+    const projects = splitByLens(en.projects, id).matching;
+    const uses = (skill: string) => projects.filter((project) => project.stack.includes(skill)).length;
+    return skills
+      .filter(({ group, skill }) => skillMatchesLens(group, skill, id, en.skill_lenses))
+      .sort((a, b) => uses(b.skill) - uses(a.skill))
+      .slice(0, MAIN_SKILLS)
+      .map(({ name, logo }) => ({ name, logo }));
+  };
+  return Object.fromEntries(en.cards.map(({ id }) => [id, pick(id)])) as Record<CardId, MainSkill[]>;
+}
+
 /** Icon of each soft skill, by position (English names, like groupMeta). */
 function softIcons(en: Profile): SoftIcon[] {
   return en.soft_skills.map((s) => softIcon(en.icons.soft[s], s));
 }
 
-/** "Skills": grouped by area; skills that match the active lens are marked. */
+/** "Skills": the main ones of the active card, the full list on demand, then the soft skills. */
 export async function Skills({ locale }: { locale: Locale }) {
   const [profile, en] = await Promise.all([getProfile(locale), getProfile("en")]);
   const { skills_section, cards, skills, skill_lenses, soft_skills } = profile;
-  const groupProps = { copy: skills_section, cards, skills, skillLenses: skill_lenses, meta: groupMeta(en) };
+  const meta = groupMeta(en);
+  const groupProps = {
+    main: mainSkills(en, profile, meta),
+    copy: skills_section,
+    cards,
+    skills,
+    skillLenses: skill_lenses,
+    meta,
+  };
 
   return (
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-16 md:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-10 md:py-14"
     >
       <div className="eyebrow">
         <h2 id="skills-title" className="eyebrow-pill">
           {skills_section.title}
         </h2>
       </div>
-      <p className="mx-auto mt-3 max-w-[68ch] text-center text-base text-muted md:text-lg">
-        {skills_section.intro}
-      </p>
 
       <LensSkillGroups {...groupProps} />
 

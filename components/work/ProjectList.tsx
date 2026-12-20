@@ -1,8 +1,9 @@
 "use client";
 
-import { splitByLens } from "@/lib/lens";
+import { splitByLens } from "@/lib/lens-match";
 import type { Card, CardId, Project, Work } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
+import { ProjectRow } from "./ProjectRow";
 
 interface ProjectListProps {
   work: Work;
@@ -12,37 +13,52 @@ interface ProjectListProps {
 }
 
 /**
- * Projects that match the active lens come first. The others follow,
- * dimmed but never hidden. The Joker lens shows everything as a match.
+ * The featured projects (`featured` in the content) as large cards, always in
+ * the content order; the ones that match the active lens are marked. Then
+ * every other project as a short list: matching ones first, the rest dimmed
+ * but never hidden. The Joker lens shows everything as a match.
  */
 export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
-  const { matching, others } = splitByLens(projects, lens);
+  const featured = projects.filter((project) => project.featured);
+  const inHand = new Set(splitByLens(featured, lens).matching);
+  const { matching, others } = splitByLens(projects.filter((project) => !project.featured), lens);
   const activeCard = cards.find((card) => card.id === lens);
 
   return (
-    <div className="project-list mt-12 md:mt-16" data-lens={lens}>
-      <h3 className="flex items-center gap-3 font-mono text-sm tracking-wider text-muted uppercase">
-        {work.match_heading}
-        {activeCard && <span className="lens-chip">{activeCard.short}</span>}
-      </h3>
-      <ul role="list" className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {matching.map((project) => (
-          <li key={project.id} className="flex">
-            <ProjectCard project={project} work={work} />
-          </li>
-        ))}
-      </ul>
+    <div className="project-list mt-10 md:mt-12" data-lens={lens}>
+      {featured.length > 0 && (
+        <>
+          <h3 className="list-heading">{work.featured_heading}</h3>
+          <ul role="list" className="featured-grid">
+            {featured.map((project) => (
+              <li key={project.id} className="flex">
+                <ProjectCard project={project} work={work} matchLabel={inHand.has(project) ? work.match_heading : undefined} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {matching.length > 0 && (
+        <>
+          <h3 className="list-heading mt-12">
+            {work.match_heading}
+            {activeCard && <span className="lens-chip">{activeCard.short}</span>}
+          </h3>
+          <ul role="list" className="project-rows">
+            {matching.map((project) => (
+              <ProjectRow key={project.id} project={project} work={work} />
+            ))}
+          </ul>
+        </>
+      )}
 
       {others.length > 0 && (
         <>
-          <h3 className="mt-14 font-mono text-sm tracking-wider text-muted uppercase md:mt-16">
-            {work.other_heading}
-          </h3>
-          <ul role="list" className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <h3 className="list-heading mt-12">{work.other_heading}</h3>
+          <ul role="list" className="project-rows">
             {others.map((project) => (
-              <li key={project.id} className="flex">
-                <ProjectCard project={project} work={work} dimmed />
-              </li>
+              <ProjectRow key={project.id} project={project} work={work} dimmed />
             ))}
           </ul>
         </>

@@ -1,15 +1,16 @@
 import type { Project, Work } from "@/lib/types";
-import { TechIcon } from "../TechIcon";
 import { ProjectDetail } from "./ProjectDetail";
+import { StackTags } from "./StackTags";
 
 interface ProjectCardProps {
   project: Project;
   work: Work;
-  /** Outside the active lens: shown quieter, but still readable (AA contrast). */
-  dimmed?: boolean;
+  /** Set when the project matches the active lens: printed on the card. */
+  matchLabel?: string;
 }
 
-export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps) {
+/** A featured project: large card. The whole card opens the project scroll. */
+export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
   const titleId = `project-${project.id}-title`;
 
   return (
@@ -17,21 +18,24 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
       id={`project-${project.id}`}
       aria-labelledby={titleId}
       className="project-card scroll-mt-8"
-      data-dimmed={dimmed || undefined}
+      data-match={matchLabel ? true : undefined}
     >
-      {project.date && (
-        <p className="font-mono text-xs tracking-wider text-muted uppercase">{project.date}</p>
+      {(project.date || matchLabel) && (
+        <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-sm tracking-wider text-muted">
+          {project.date && <span className="uppercase">{project.date}</span>}
+          {matchLabel && <span className="lens-chip">{matchLabel}</span>}
+        </p>
       )}
-      <h4 id={titleId} className="mt-2 font-display first:mt-0 text-xl leading-snug font-bold text-balance">
+      <h4 id={titleId} className="font-display text-2xl leading-snug font-bold text-balance">
         {project.title}
       </h4>
-      {project.context && <p className="mt-1 text-sm text-muted">{project.context}</p>}
+      {project.context && <p className="mt-2 text-base text-muted">{project.context}</p>}
 
-      <p className="project-summary mt-4">{project.summary}</p>
+      <p className="project-summary mt-4 text-lg">{project.summary}</p>
 
       {project.status && (
-        <p className="mt-4 text-sm">
-          <span className="font-mono text-xs tracking-wider text-muted uppercase">
+        <p className="mt-4 text-base">
+          <span className="font-mono text-sm tracking-wider text-muted uppercase">
             {work.status_label}:
           </span>{" "}
           {project.status}
@@ -40,15 +44,7 @@ export function ProjectCard({ project, work, dimmed = false }: ProjectCardProps)
 
       {/* mt-auto keeps the stack tags at the bottom of cards in the same row. */}
       <div className="mt-auto pt-5">
-        <p className="sr-only">{work.stack_label}</p>
-        <ul role="list" className="flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li key={tech} className="stack-tag">
-              <TechIcon name={tech} className="stack-tag-icon" />
-              {tech}
-            </li>
-          ))}
-        </ul>
+        <StackTags stack={project.stack} label={work.stack_label} />
         <ProjectDetail project={project} work={work} />
       </div>
     </article>

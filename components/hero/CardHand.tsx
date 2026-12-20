@@ -24,9 +24,6 @@ interface CardHandProps {
   labelledBy: string;
 }
 
-/** Skills printed on a lens card's back (big cards only); the rest is "+N". */
-const BACK_SKILLS = 4;
-
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 /** Most the card tilts toward the mouse, in degrees. */
@@ -110,8 +107,6 @@ export function CardHand({ cards, backs, copy, active, onSelect, labelledBy }: C
           const isJoker = card.id === "joker";
           const isTurned = turned === card.id && card.id === active;
           const cardStats = stats(back, isJoker);
-          const shownSkills = back.skills.slice(0, BACK_SKILLS);
-          const moreSkills = back.skills.length - shownSkills.length;
           return (
             <button
               key={card.id}
@@ -138,7 +133,7 @@ export function CardHand({ cards, backs, copy, active, onSelect, labelledBy }: C
               </span>
               <span id={`card-${card.id}-facts`} hidden>
                 {cardStats.map((s) => `${s.n} ${s.label}`).join(", ")}
-                {!isJoker && shownSkills.length > 0 && `: ${back.skills.join(", ")}`}
+                {!isJoker && back.skills.length > 0 && `: ${back.skills.join(", ")}`}
               </span>
 
               <span className="card-tilt">
@@ -199,19 +194,7 @@ export function CardHand({ cards, backs, copy, active, onSelect, labelledBy }: C
                           ))}
                         </span>
                       ) : (
-                        <>
-                          {shownSkills.length > 0 && (
-                            <span className="back-skills">
-                              {shownSkills.map((s) => (
-                                <span key={s} className="back-chip">
-                                  {s}
-                                </span>
-                              ))}
-                              {moreSkills > 0 && <span className="back-chip back-more">+{moreSkills}</span>}
-                            </span>
-                          )}
-                          <SuitIcon index={rankOf(card.id)} className="back-big-suit" />
-                        </>
+                        <SuitIcon index={rankOf(card.id)} className="back-big-suit" />
                       )}
                     </span>
                     <span className="card-glare" />

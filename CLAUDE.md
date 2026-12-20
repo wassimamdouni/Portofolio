@@ -6,9 +6,20 @@ Personal portfolio for Wassim Amdouni (Tunis). Replaces https://wassim-amdouni-p
 Wassim moves between careers (data/AI, mobile, IoT, web, plus hands-on jobs outside tech). The site turns that into its strength:
 - The hero shows a hand of **cards**: Data & AI, Mobile, **The Joker**, IoT, Web. The Joker (the wild card: adaptable, hands-on) is always the **center** card; the loader fails the build otherwise. The `joker` tag also marks the hands-on jobs outside tech.
 - Light/dark switch in the header; follows the system until the visitor picks one.
-- Clicking a card re-sorts the whole page (projects, experience, skills) around that lens. Default lens: **The Joker** (selected when the site opens).
+- Clicking a card re-sorts the whole page (projects, experience, skills) around that lens. Default lens: **Data & AI** (asked by Wassim 2026-12-20; it was the Joker before).
 - **Joker lens = show everything:** all projects and all jobs (the hands-on jobs tagged `joker` included). Other lenses filter by their tag.
 - Tone: confident, warm, a little playful. Never gimmicky enough to hide the work.
+
+## Layout redesign (branch `new-designe`, asked by Wassim 2026-12-20)
+Where this section and an older note below disagree, this section wins. Colors, fonts and the cards idea did not change.
+- **Header** (`components/SiteHeader.tsx`, `SiteNav.tsx`): stays at the top; Projects, Experience, Skills, Contact, Download CV, EN/FR, theme. Under 64rem a menu button opens the links. No element has the id `top` (a sticky one would stop "Back to top").
+- **CV:** put the PDF at `public/wassim-amdouni-cv.pdf`. The buttons appear at the next build (`next.config.ts` checks the file, `lib/cv.ts`); until then the hero's second button is "View work". **Open TODO:** Wassim has not given the file yet.
+- **Hero:** two columns from 64rem: name, `hero.headline`, intro, buttons / a smaller hand. The card backs no longer list skills (the cards are too small).
+- **Projects:** `featured` (at most 3, checked) = large cards, always in content order, marked "In your hand" when they match the lens. Claude picked Chest X-ray, Neapolis Car and Smart Room (every lens has at least one); Wassim may change them. The others are short rows (`ProjectRow`), matching first, the rest dimmed.
+- **Experience:** one column of short entries (summary cut to 2 lines, "Show more"). No alternating timeline, year pills or initials tiles; a logo shows once it is set.
+- **Skills:** up to 12 main skills per card, the ones used in the most projects of that card first (`mainSkills` in `Skills.tsx`); "Show all skills" opens the old groups.
+- **Small text:** 14px or more, except the words printed on the hero cards and the diploma seal.
+- **Migration 0005** (`featured` column and the new labels) must run before this branch is merged: `node scripts/db.mjs migrate`. Until it runs the site takes those values from the seed file, but saving a project in this branch's admin fails.
 
 ## Design direction: "The Joker's Table"
 Reference image: `docs/design/joker-table-reference.png` (approved by Wassim 2026-12-15). Follow its **style**, not its content: its headline and subtitle are placeholder marketing copy and do not go on the site. Card order differs too: on the site the Joker is in the center.

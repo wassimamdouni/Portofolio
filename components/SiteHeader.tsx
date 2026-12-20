@@ -1,0 +1,39 @@
+import { StarIcon } from "@/components/hero/CardIcon";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SiteNav } from "@/components/SiteNav";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { CV_URL } from "@/lib/cv";
+import { getProfile } from "@/lib/profile";
+import type { Locale } from "@/lib/types";
+
+/** Bar that stays at the top: name, section links, CV, language and theme. */
+export async function SiteHeader({ locale }: { locale: Locale }) {
+  const { ui, person, visibility: show, experience_section, skills_section, contact_section } = await getProfile(locale);
+  // A section hidden in the admin (Settings) takes its link with it.
+  const links = [
+    { href: "#work", label: ui.nav_work, show: show.work },
+    { href: "#experience", label: experience_section.title, show: show.experience },
+    { href: "#skills", label: skills_section.title, show: show.skills },
+    { href: "#contact", label: contact_section.title, show: show.contact },
+  ].filter((link) => link.show);
+
+  return (
+    <header className="site-header">
+      <a href="#content" className="skip-link">
+        {ui.skip_link}
+      </a>
+      <div className="site-header-row">
+        {/* No element has the id "top": the browser then scrolls to the very top. */}
+        <a href="#top" className="site-brand">
+          <StarIcon className="site-brand-star" />
+          <span>{person.name}</span>
+        </a>
+        <SiteNav links={links} label={ui.nav_label} menuLabel={ui.menu_button} cv={CV_URL ? { href: CV_URL, label: ui.cv_button } : null} />
+        <div className="site-header-tools">
+          <LanguageSwitch locale={locale} label={ui.language_switch} names={ui.language_names} />
+          <ThemeToggle label={ui.theme_toggle} />
+        </div>
+      </div>
+    </header>
+  );
+}

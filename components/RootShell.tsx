@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { ThemeToggle, THEME_SCRIPT } from "@/components/ThemeToggle";
+import { SiteHeader } from "@/components/SiteHeader";
+import { THEME_SCRIPT } from "@/components/ThemeToggle";
 import { Tracker } from "@/components/Tracker";
 import { fontVariables } from "@/lib/fonts";
 import { getProfile, siteUrl } from "@/lib/profile";
@@ -51,9 +51,7 @@ export const rootViewport: Viewport = {
   ],
 };
 
-export async function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const { ui } = await getProfile(locale);
-
+export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
     // suppressHydrationWarning: THEME_SCRIPT may set data-theme before React loads.
     <html
@@ -67,10 +65,7 @@ export async function RootShell({ locale, children }: { locale: Locale; children
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-bg font-sans text-ink">
-        <header id="top" className="mx-auto flex w-full max-w-6xl items-center justify-end gap-3 px-6 pt-6">
-          <LanguageSwitch locale={locale} label={ui.language_switch} names={ui.language_names} />
-          <ThemeToggle label={ui.theme_toggle} />
-        </header>
+        <SiteHeader locale={locale} />
         {children}
         <Footer locale={locale} />
         <Tracker />

@@ -1,9 +1,13 @@
+import { CV_URL } from "@/lib/cv";
+import { splitByLens } from "@/lib/lens-match";
 import { getProfile } from "@/lib/profile";
 import type { CardBack, CardId, Locale, Profile } from "@/lib/types";
 import { LensCardHand } from "./LensCardHand";
 
 const buttonBase =
   "inline-flex h-12 items-center justify-center rounded-full px-6 font-medium transition-colors motion-reduce:transition-none";
+
+const outlineButton = `${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-bg`;
 
 /**
  * Facts for the back of each card, all counted from the JSON. Same rule as
@@ -12,9 +16,7 @@ const buttonBase =
  */
 function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profile) {
   const groups = Object.entries(skills);
-  // Same as splitByLens in lib/lens.ts (a client module, so not imported here).
-  const count = (items: { cards: CardId[] }[], id: CardId) =>
-    id === "joker" ? items.length : items.filter((item) => item.cards.includes(id)).length;
+  const count = (items: { cards: CardId[] }[], id: CardId) => splitByLens(items, id).matching.length;
   return Object.fromEntries(
     cards.map(({ id }) => {
       const owned = groups.filter(([g]) => skill_lenses.groups[g]?.includes(id)).flatMap(([, list]) => list);
@@ -33,7 +35,7 @@ function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profil
 
 export async function Hero({ locale }: { locale: Locale }) {
   const profile = await getProfile(locale);
-  const { person, hero, cards, visibility: show } = profile;
+  const { person, hero, ui, cards, visibility: show } = profile;
   const handProps = {
     cards,
     backs: cardBacks(profile),
@@ -42,16 +44,17 @@ export async function Hero({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section aria-labelledby="hero-title" className="mx-auto w-full max-w-6xl px-6 pt-10 pb-20 md:pt-16">
+    <section aria-labelledby="hero-title" className="hero">
       <div className="max-w-2xl">
-        <p className="font-mono text-xs tracking-widest text-muted uppercase">{person.location}</p>
+        <p className="font-mono text-sm tracking-widest text-muted uppercase">{person.location}</p>
         <h1
           id="hero-title"
-          className="mt-3 font-display text-5xl font-bold tracking-tight text-balance md:text-7xl"
+          className="mt-3 font-display text-5xl font-bold tracking-tight text-balance md:text-6xl xl:text-7xl"
         >
           {person.name}
         </h1>
-        <p className="mt-5 text-lg text-muted md:text-xl">{hero.intro}</p>
+        <p className="mt-4 font-display text-xl font-semibold text-balance md:text-2xl">{hero.headline}</p>
+        <p className="mt-4 text-lg text-muted">{hero.intro}</p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           {/* A hidden section (admin Settings) takes its button with it. */}
@@ -63,18 +66,22 @@ export async function Hero({ locale }: { locale: Locale }) {
               {hero.cta_contact}
             </a>
           )}
-          {show.work && (
-            <a
-              href="#work"
-              className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-bg`}
-            >
-              {hero.cta_work}
+          {/* The CV once its file exists; the projects until then. */}
+          {CV_URL ? (
+            <a href={CV_URL} download className={outlineButton}>
+              {ui.cv_button}
             </a>
+          ) : (
+            show.work && (
+              <a href="#work" className={outlineButton}>
+                {hero.cta_work}
+              </a>
+            )
           )}
         </div>
       </div>
 
-      <div className="mt-14 md:mt-20">
+      <div className="min-w-0">
         <div className="eyebrow">
           <h2 id="card-hand-label" className="eyebrow-pill">
             {hero.cards_label}

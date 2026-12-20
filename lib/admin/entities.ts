@@ -35,6 +35,8 @@ export interface Field {
   options?: readonly string[];
   rows?: number;
   max?: number;
+  /** Booleans: unchecked on a new item (the others start checked). */
+  startsOff?: boolean;
 }
 
 export interface EntitySpec {
@@ -81,6 +83,7 @@ export const ENTITIES: Record<string, EntitySpec> = {
       { name: "title", label: "Title", type: "text", required: true, translate: true, max: 160 },
       { name: "id", label: "Link id", type: "slug", required: true, help: "Lowercase letters, numbers and dashes, e.g. smart-room. Jobs link to the project with it." },
       { name: "published", label: "Published (visible on the site)", type: "boolean" },
+      { name: "featured", label: "Featured (large card, at most 3)", type: "boolean", startsOff: true, help: "The other projects go in the short list below the large cards." },
       cards,
       { name: "date", label: "Dates", type: "text", translate: true, help: "e.g. “Feb - Jun 2024”. Leave empty while the dates are not confirmed: the site then shows none." },
       { name: "context", label: "Context", type: "textarea", translate: true, rows: 2 },

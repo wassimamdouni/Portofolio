@@ -72,7 +72,7 @@ export async function Education({ locale }: { locale: Locale }) {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-16 md:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-10 md:py-14"
     >
       <div className="eyebrow">
         <h2 id="education-title" className="eyebrow-pill">
@@ -90,7 +90,7 @@ export async function Education({ locale }: { locale: Locale }) {
         ))}
       </ul>
 
-      <h3 className="mt-12 font-mono text-sm tracking-wider text-muted uppercase md:mt-16">
+      <h3 className="mt-12 font-mono text-base tracking-wider text-muted uppercase md:mt-16">
         {copy.education_heading}
       </h3>
       <ul role="list" className="mt-6 grid gap-6 md:grid-cols-2">
@@ -106,7 +106,7 @@ export async function Education({ locale }: { locale: Locale }) {
                   <span className="diploma-icon" aria-hidden="true">
                     <GraduationCap size={20} strokeWidth={1.75} />
                   </span>
-                  <p className="font-mono text-xs tracking-wider text-muted uppercase">{item.dates}</p>
+                  <p className="font-mono text-sm tracking-wider text-muted uppercase">{item.dates}</p>
                 </div>
                 <p className="mt-4 font-display text-lg leading-snug font-bold text-balance md:text-xl">
                   {item.degree}
@@ -127,7 +127,7 @@ export async function Education({ locale }: { locale: Locale }) {
 
       <div className="mt-14 grid gap-6 md:mt-16 lg:grid-cols-[2fr_1fr]">
         <div>
-          <h3 className="font-mono text-sm tracking-wider text-muted uppercase">{copy.path_heading}</h3>
+          <h3 className="font-mono text-base tracking-wider text-muted uppercase">{copy.path_heading}</h3>
           <ol role="list" className="learning-path mt-6" style={{ "--years": path.length } as CSSProperties}>
             {path.map(([year, items]) => (
               <li key={year} className="path-year">
@@ -142,7 +142,7 @@ export async function Education({ locale }: { locale: Locale }) {
                           {label}
                         </p>
                         <p className="mt-1.5 font-display leading-snug font-bold">{item.name}</p>
-                        <p className="mt-0.5 text-sm text-muted">
+                        <p className="mt-0.5 text-base text-muted">
                           {item.org} · <span className="whitespace-nowrap">{item.dates}</span>
                         </p>
                       </li>
@@ -155,7 +155,7 @@ export async function Education({ locale }: { locale: Locale }) {
         </div>
 
         <div className="lang-card">
-          <h3 className="flex items-center gap-3 font-mono text-sm tracking-wider text-muted uppercase">
+          <h3 className="flex items-center gap-3 font-mono text-base tracking-wider text-muted uppercase">
             <span className="diploma-icon" aria-hidden="true">
               <Languages size={18} strokeWidth={1.75} />
             </span>
@@ -174,7 +174,7 @@ export async function Education({ locale }: { locale: Locale }) {
                 <li key={lang.name}>
                   <p className="flex items-baseline justify-between gap-4">
                     <span className="font-display font-bold">{lang.name}</span>
-                    <span className="font-mono text-sm">
+                    <span className="font-mono text-base">
                       <span className="sr-only">{copy.level_label} </span>
                       {lang.level}
                     </span>

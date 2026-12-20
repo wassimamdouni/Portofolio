@@ -7,7 +7,7 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="site-footer">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-8 text-sm text-muted">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-8 text-base text-muted">
         <p>
           © {person.name} · {person.location}
         </p>

@@ -16,7 +16,7 @@ import type { Locale } from "@/lib/types";
 export async function HomePage({ locale }: { locale: Locale }) {
   const { visibility: show } = await getProfile(locale);
   return (
-    <main className="flex-1">
+    <main id="content" tabIndex={-1} className="flex-1 outline-none">
       <Hero locale={locale} />
       {show.work && <Work locale={locale} />}
       {show.how_i_work && <HowIWork locale={locale} />}

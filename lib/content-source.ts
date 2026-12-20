@@ -8,6 +8,7 @@
 // admin's checks see the same content as a visitor.
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import seed from "@/supabase/seed/profile.json";
 import type { Card, CardId, ProfileFile, Translation } from "./types";
 
 export type Fr = Record<string, unknown>;
@@ -47,6 +48,23 @@ export async function fetchProfileFile(db: SupabaseClient): Promise<ProfileFile>
   return buildFile(await fetchRows(db));
 }
 
+/**
+ * Text added to the code after the database was filled (a new label) comes
+ * from the seed until its migration runs, in both languages. Only keys the
+ * row does not have: text edited in the admin always wins.
+ */
+function withNewKeys(key: string, row: { en: Fr; fr: Fr }): { en: Fr; fr: Fr } {
+  const en = (seed as Record<string, unknown>)[key] as Fr;
+  const fr = ((seed.fr as Record<string, unknown>)[key] ?? {}) as Fr;
+  const missing = Object.keys(en).filter((k) => !(k in row.en) && !k.startsWith("_"));
+  const pick = (from: Fr) => Object.fromEntries(missing.filter((k) => k in from).map((k) => [k, from[k]]));
+  return { en: { ...row.en, ...pick(en) }, fr: { ...row.fr, ...pick(fr) } };
+}
+
+/** Same for the "featured" column (migration 0005). */
+const SEED_FEATURED = new Set(seed.projects.filter((p) => "featured" in p).map((p) => p.id));
+const isFeatured = (row: Row) => (row.featured as boolean | undefined) ?? SEED_FEATURED.has(row.id as string);
+
 /** Drops null and undefined values, so optional fields stay absent. */
 function compact<T extends Record<string, unknown>>(obj: T): T {
   return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined)) as T;
@@ -64,14 +82,17 @@ export function buildFile(rows: Rows): ProfileFile {
   const projects = byPosition(rows.projects).filter((p) => p.published);
   const experience = byPosition(rows.experience).filter((e) => e.published);
 
+  const sectionKeys = ["site", "ui", "hero", "work", "how_i_work", "experience_section", "skills_section",
+    "education_section", "contact_section", "footer", "not_found"] as const;
   const sections = new Map(rows.sections.map((r) => [r.key, { en: r.en, fr: r.fr ?? {} }]));
   const section = (key: string) => {
     const s = sections.get(key);
     if (!s) throw new Error(`sections: the "${key}" row is missing`);
     return s;
   };
-  const en = (key: string) => section(key).en;
-  const fr = (key: string) => section(key).fr;
+  const siteText = new Map(sectionKeys.map((k) => [k as string, withNewKeys(k, section(k))]));
+  const en = (key: string) => (siteText.get(key) ?? section(key)).en;
+  const fr = (key: string) => (siteText.get(key) ?? section(key)).fr;
 
   const projectIds = new Set(projects.map((p) => p.id as string));
   const skillsOf = (groupId: unknown) => skills.filter((s) => s.group_id === groupId);
@@ -81,9 +102,6 @@ export function buildFile(rows: Rows): ProfileFile {
     Object.fromEntries(rows.filter((r) => r.icon).map((r) => [r.name as string, r.icon as string]));
   const nameMap = (rows: Row[]) =>
     Object.fromEntries(rows.filter((r) => r.fr.name).map((r) => [r.name as string, r.fr.name as string]));
-  const sectionKeys = ["site", "ui", "hero", "work", "how_i_work", "experience_section", "skills_section",
-    "education_section", "contact_section", "footer", "not_found"] as const;
-
   const translation = {
     ...Object.fromEntries(sectionKeys.map((k) => [k, fr(k)])),
     person: { ...fr("person"), languages: languages.map((l) => l.fr) },
@@ -118,6 +136,7 @@ export function buildFile(rows: Rows): ProfileFile {
       compact({
         id: p.id as string,
         title: p.title as string,
+        featured: isFeatured(p) || undefined,
         cards: p.cards as CardId[],
         date: p.date as string | undefined,
         context: p.context as string | undefined,

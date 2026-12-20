@@ -8,38 +8,13 @@
 // in a shared link is applied right after.
 
 import { useCallback, useSyncExternalStore } from "react";
-import { DEFAULT_CARD, type CardId, type SkillLenses } from "./types";
+import { DEFAULT_CARD, type CardId } from "./types";
 
 export const LENS_PARAM = "lens";
 
 /** A lens is valid only if it has a card in the hero. */
 export function parseLens(value: string | null, lensIds: readonly CardId[]): CardId {
   return lensIds.find((id) => id === value) ?? DEFAULT_CARD;
-}
-
-/**
- * Splits items into those that match the lens and the rest, keeping JSON order.
- * The Joker lens shows the full picture: everything matches.
- */
-export function splitByLens<T extends { cards: CardId[] }>(items: T[], lens: CardId) {
-  if (lens === "joker") return { matching: items, others: [] as T[] };
-  return {
-    matching: items.filter((item) => item.cards.includes(lens)),
-    others: items.filter((item) => !item.cards.includes(lens)),
-  };
-}
-
-/** True if a skill belongs to the lens. The Joker lens matches every skill. */
-export function skillMatchesLens(
-  group: string,
-  skill: string,
-  lens: CardId,
-  skillLenses: SkillLenses,
-): boolean {
-  if (lens === "joker") return true;
-  return Boolean(
-    skillLenses.groups[group]?.includes(lens) || skillLenses.skills[skill]?.includes(lens),
-  );
 }
 
 const listeners = new Set<() => void>();

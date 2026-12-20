@@ -14,8 +14,11 @@ export function isCardId(value: unknown): value is CardId {
   return typeof value === "string" && (CARD_IDS as readonly string[]).includes(value);
 }
 
-/** Lens selected when the site opens: the Joker, the full picture. */
-export const DEFAULT_CARD: CardId = "joker";
+/** Lens selected when the site opens. */
+export const DEFAULT_CARD: CardId = "data-ai";
+
+/** Large cards in "Selected work". */
+export const MAX_FEATURED = 3;
 
 /** Site languages. English is the base content; French comes from the `fr` key. */
 export const LOCALES = ["en", "fr"] as const;
@@ -57,6 +60,15 @@ export interface Site {
 
 /** Site-wide UI copy. */
 export interface Ui {
+  /** First link of the page, for keyboard users. */
+  skip_link: string;
+  /** Accessible name of the section menu. */
+  nav_label: string;
+  /** Menu name of the projects section (the others use their section title). */
+  nav_work: string;
+  /** Button that opens the menu on small screens. */
+  menu_button: string;
+  cv_button: string;
   /** Label of the light/dark switch. */
   theme_toggle: string;
   /** Label of the EN / FR switch. */
@@ -67,6 +79,8 @@ export interface Ui {
 
 /** UI copy for the hero section. */
 export interface Hero {
+  /** One line under the name. */
+  headline: string;
   intro: string;
   cta_contact: string;
   cta_work: string;
@@ -87,6 +101,8 @@ export interface Hero {
 export interface Work {
   title: string;
   intro: string;
+  /** Heading above the large cards. */
+  featured_heading: string;
   /** Heading above the projects that match the active lens. */
   match_heading: string;
   /** Heading above the other projects (shown dimmed). */
@@ -122,6 +138,9 @@ export interface ExperienceSection {
   other_heading: string;
   /** Link from a job to its project card. */
   project_link: string;
+  /** Opens / closes the details of a job. */
+  show_more: string;
+  show_less: string;
   /** Words after the numbers in the summary line: "8 roles · 5 in tech · 3 hands-on". */
   stat_roles: string;
   stat_tech: string;
@@ -135,6 +154,10 @@ export interface ExperienceSection {
 export interface SkillsSection {
   title: string;
   intro: string;
+  /** Shown instead of `intro` while only the main skills are listed. */
+  main_intro: string;
+  show_all: string;
+  show_main: string;
   /** Screen-reader text after a skill that matches the active lens. */
   match_label: string;
   /** Small label above the soft skills, e.g. "Soft skills". */
@@ -272,6 +295,8 @@ export interface Screenshot {
 export interface Project {
   id: string;
   title: string;
+  /** Shown as a large card (at most MAX_FEATURED projects). */
+  featured?: boolean;
   /** Lenses this project belongs to. */
   cards: CardId[];
   /** Leave out when the dates are not confirmed: the site then shows none. */
