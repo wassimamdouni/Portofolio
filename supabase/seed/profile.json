@@ -97,7 +97,8 @@
     "month": "month",
     "months": "months",
     "show_more": "Show more",
-    "show_less": "Show less"
+    "show_less": "Show less",
+    "earlier_heading": "Earlier experience"
   },
   "skills_section": {
     "title": "Skills",
@@ -898,7 +899,8 @@
       "month": "mois",
       "months": "mois",
       "show_more": "Voir plus",
-      "show_less": "Voir moins"
+      "show_less": "Voir moins",
+      "earlier_heading": "Expériences précédentes"
     },
     "skills_section": {
       "title": "Compétences",

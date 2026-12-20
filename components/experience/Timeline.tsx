@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useId, useState, type CSSProperties } from "react";
 import { StarIcon, SuitIcon } from "@/components/hero/CardIcon";
-import { splitByLens } from "@/lib/lens-match";
+import { MoreSection } from "@/components/MoreSection";
+import { isHandsOn, splitByLens } from "@/lib/lens-match";
 import type { Card, CardId, Experience, ExperienceSection } from "@/lib/types";
 
 interface TimelineProps {
@@ -16,12 +17,14 @@ interface TimelineProps {
 }
 
 /**
- * Jobs that match the active lens come first, newest first (content order).
- * The others follow, dimmed but never hidden. The Joker lens shows every job,
- * the hands-on jobs outside tech included.
+ * The tech jobs: those that match the active lens first, newest first
+ * (content order), then the others, dimmed. The hands-on jobs outside tech
+ * are grouped after them, behind a button. The Joker lens shows every job, so
+ * it opens that group.
  */
 export function Timeline({ copy, cards, experience, months, lens }: TimelineProps) {
-  const { matching, others } = splitByLens(experience, lens);
+  const handsOn = experience.filter(isHandsOn);
+  const { matching, others } = splitByLens(experience.filter((job) => !isHandsOn(job)), lens);
   const activeCard = cards.find((card) => card.id === lens);
   const list = (jobs: Experience[], dimmed = false) => (
     <ol role="list" className="timeline">
@@ -47,6 +50,11 @@ export function Timeline({ copy, cards, experience, months, lens }: TimelineProp
           <h3 className="list-heading mt-10 first:mt-0">{copy.other_heading}</h3>
           {list(others, true)}
         </>
+      )}
+      {handsOn.length > 0 && (
+        <MoreSection label={copy.earlier_heading} count={handsOn.length} open={lens === "joker"}>
+          {list(handsOn, lens !== "joker")}
+        </MoreSection>
       )}
     </div>
   );

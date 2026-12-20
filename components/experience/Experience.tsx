@@ -1,4 +1,5 @@
 import { parseJobDates } from "@/lib/dates";
+import { isHandsOn } from "@/lib/lens-match";
 import { getProfile } from "@/lib/profile";
 import type { Experience as Job, Locale } from "@/lib/types";
 import { LensTimeline } from "./LensTimeline";
@@ -23,7 +24,7 @@ export async function Experience({ locale }: { locale: Locale }) {
   const timelineProps = { copy, cards, experience, months: jobMonths(en.experience) };
 
   // The whole career, whatever the lens: hands-on jobs carry only the Joker tag.
-  const handsOn = experience.filter((job) => job.cards.every((id) => id === "joker")).length;
+  const handsOn = experience.filter(isHandsOn).length;
   const stats = [
     { n: experience.length, label: copy.stat_roles, kind: "all" },
     { n: experience.length - handsOn, label: copy.stat_tech, kind: "tech" },

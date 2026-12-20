@@ -15,6 +15,9 @@ export function splitByLens<T extends { cards: CardId[] }>(items: T[], lens: Car
   };
 }
 
+/** A hands-on job outside tech: it carries only the Joker tag. */
+export const isHandsOn = (job: { cards: CardId[] }) => job.cards.every((id) => id === "joker");
+
 /** True if a skill belongs to the lens. The Joker lens matches every skill. */
 export function skillMatchesLens(
   group: string,

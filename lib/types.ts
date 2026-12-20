@@ -140,6 +140,8 @@ export interface ExperienceSection {
   intro: string;
   match_heading: string;
   other_heading: string;
+  /** Button that opens the hands-on jobs outside tech. */
+  earlier_heading: string;
   /** Link from a job to its project card. */
   project_link: string;
   /** Opens / closes the details of a job. */
