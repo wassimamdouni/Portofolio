@@ -17,7 +17,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
 - **Hero:** two columns from 64rem: name, `hero.headline`, intro, buttons / a smaller hand. The card backs no longer list skills (the cards are too small).
 - **Projects:** `featured` (at most 3, checked) = large cards, always in content order, marked "In your hand" when they match the lens. Claude picked Chest X-ray, Neapolis Car and Smart Room (every lens has at least one); Wassim may change them. The others are short rows (`ProjectRow`), matching first, the rest dimmed.
 - **Experience:** one column of short entries (summary cut to 2 lines, "Show more"). No alternating timeline, year pills or initials tiles; a logo shows once it is set.
-- **Skills:** up to 12 main skills per card, the ones used in the most projects of that card first (`mainSkills` in `Skills.tsx`); Data & AI opens with Machine Learning, Deep Learning and NLP (`LEAD_SKILLS`, asked by Wassim 2026-12-20); "Show all skills" opens the old groups.
+- **Skills:** up to 12 main skills per card, the ones used in the most projects of that card first (`mainSkills` in `Skills.tsx`); Wassim picked the 12 of Data & AI himself (`LEAD_SKILLS`, 2026-12-20: Machine Learning, Deep Learning and NLP first; SQL and Power BI instead of Matplotlib and OpenCV); "Show all skills" opens the old groups.
 - **Small text:** 14px or more, except the words printed on the hero cards and the diploma seal.
 - **Migration 0005** (`featured` column and the new labels) was applied to the production database on 2026-12-20. `content-source.ts` still falls back to the seed file for a label the database does not have yet.
 

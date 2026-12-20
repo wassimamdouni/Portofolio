@@ -23,12 +23,15 @@ function groupMeta(en: Profile): GroupMeta[] {
 const MAIN_SKILLS = 12;
 
 /**
- * Skills that open a card's short list whatever the count says (chosen by
- * Wassim): fields like these never appear in a project stack. English names;
- * one that is no longer in the content is simply skipped.
+ * Skills that open a card's short list whatever the count says, in this order
+ * (chosen by Wassim; for Data & AI, the whole list). English names; one that
+ * is no longer in the content is skipped and the count fills its place.
  */
 const LEAD_SKILLS: Partial<Record<CardId, string[]>> = {
-  "data-ai": ["Machine Learning", "Deep Learning", "NLP"],
+  "data-ai": [
+    "Machine Learning", "Deep Learning", "NLP", "Python", "TensorFlow", "Scikit-learn",
+    "Keras", "Pandas", "NumPy", "PyTorch", "SQL", "Power BI",
+  ],
 };
 
 /**
