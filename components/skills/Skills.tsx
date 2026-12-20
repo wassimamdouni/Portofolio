@@ -23,7 +23,16 @@ function groupMeta(en: Profile): GroupMeta[] {
 const MAIN_SKILLS = 12;
 
 /**
- * The short list of each card: its skills used in the most projects of that
+ * Skills that open a card's short list whatever the count says (chosen by
+ * Wassim): fields like these never appear in a project stack. English names;
+ * one that is no longer in the content is simply skipped.
+ */
+const LEAD_SKILLS: Partial<Record<CardId, string[]>> = {
+  "data-ai": ["Machine Learning", "Deep Learning", "NLP"],
+};
+
+/**
+ * The short list of each card: its lead skills, then the ones used in the most projects of that
  * card first (counted from the project stacks), then in content order.
  * English names match the stacks; the names shown are in the page language.
  */
@@ -35,9 +44,14 @@ function mainSkills(en: Profile, profile: Profile, meta: GroupMeta[]): Record<Ca
   const pick = (id: CardId): MainSkill[] => {
     const projects = splitByLens(en.projects, id).matching;
     const uses = (skill: string) => projects.filter((project) => project.stack.includes(skill)).length;
+    const lead = LEAD_SKILLS[id] ?? [];
+    // Lead skills rank above any count, in the order they are listed.
+    const rank = (skill: string) => (lead.includes(skill) ? Infinity : uses(skill));
+    const byRank = (a: string, b: string) =>
+      lead.includes(a) && lead.includes(b) ? lead.indexOf(a) - lead.indexOf(b) : rank(b) - rank(a);
     return skills
       .filter(({ group, skill }) => skillMatchesLens(group, skill, id, en.skill_lenses))
-      .sort((a, b) => uses(b.skill) - uses(a.skill))
+      .sort((a, b) => byRank(a.skill, b.skill))
       .slice(0, MAIN_SKILLS)
       .map(({ name, logo }) => ({ name, logo }));
   };
