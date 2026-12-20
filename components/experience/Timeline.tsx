@@ -52,7 +52,7 @@ export function Timeline({ copy, cards, experience, months, lens }: TimelineProp
         </>
       )}
       {handsOn.length > 0 && (
-        <MoreSection label={copy.earlier_heading} count={handsOn.length} open={lens === "joker"}>
+        <MoreSection label={copy.hands_on_heading} count={handsOn.length} open={lens === "joker"}>
           {list(handsOn, lens !== "joker")}
         </MoreSection>
       )}

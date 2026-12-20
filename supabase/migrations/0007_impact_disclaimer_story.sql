@@ -25,8 +25,8 @@ update public.sections set
 where key = 'work';
 
 update public.sections set
-  en = '{"earlier_heading":"Earlier experience"}'::jsonb || en,
-  fr = '{"earlier_heading":"Expériences précédentes"}'::jsonb || fr
+  en = '{"hands_on_heading":"Other experience"}'::jsonb || en,
+  fr = '{"hands_on_heading":"Autres expériences"}'::jsonb || fr
 where key = 'experience_section';
 
 update public.sections set
