@@ -80,6 +80,9 @@ export function AnalyticsPanels({ data, projectTitles, only }: { data: Analytics
       <Panel title="Languages">
         <BarList items={rows(data.locales, (l) => (l === "fr" ? "French page" : "English page"))} empty="No visits yet." />
       </Panel>
+      <Panel title="Cards picked" note="Hero cards visitors clicked">
+        <BarList items={rows(data.picks, (l) => CARD_NAMES[l] ?? l)} empty="No card picked yet." />
+      </Panel>
       <Panel title="Cards in shared links" note="Visits that arrived with a ?lens= link">
         <BarList items={rows(data.lenses, (l) => CARD_NAMES[l] ?? l)} empty="No visits with a card in the link." />
       </Panel>

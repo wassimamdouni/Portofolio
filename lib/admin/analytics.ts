@@ -25,6 +25,8 @@ export interface Analytics {
   locales: Count[];
   lenses: Count[];
   projects: Count[];
+  /** Hero cards clicked by visitors. */
+  picks: Count[];
 }
 
 const DAY = 86_400_000;
@@ -53,11 +55,13 @@ export async function getAnalytics(db: SupabaseClient, range: RangeKey) {
     // Whole days in Tunis time, today included.
     from = Math.floor((now + TUNIS_OFFSET) / DAY) * DAY - TUNIS_OFFSET - (days - 1) * DAY;
   }
-  const { data, error } = await db.rpc("analytics", {
-    p_from: new Date(from).toISOString(),
-    p_to: new Date(now + 1000).toISOString(),
-    p_bucket: bucket,
-  });
+  const period = { p_from: new Date(from).toISOString(), p_to: new Date(now + 1000).toISOString() };
+  const [{ data, error }, picks] = await Promise.all([
+    db.rpc("analytics", { ...period, p_bucket: bucket }),
+    db.rpc("card_picks", period),
+  ]);
   if (error) throw new Error(`Could not load analytics: ${error.message}`);
-  return { data: data as Analytics, bucket, comparable: range !== "all" };
+  // A problem here (migration 0008 not applied yet) must not hide the rest.
+  if (picks.error) console.error("card_picks:", picks.error.message);
+  return { data: { ...data, picks: picks.data ?? [] } as Analytics, bucket, comparable: range !== "all" };
 }

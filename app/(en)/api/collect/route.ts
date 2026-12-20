@@ -1,5 +1,6 @@
 import { clientIp, dailyHash } from "@/lib/privacy";
 import { serviceClient } from "@/lib/supabase/service";
+import { isCardId } from "@/lib/types";
 
 // Analytics events from lib/track.ts. Stores the page, lens, project, the
 // referrer's host, device type, browser and OS family, and the country
@@ -8,6 +9,7 @@ import { serviceClient } from "@/lib/supabase/service";
 // Lives in the (en) group: outside a route group it answers 404.
 
 const BOTS = /bot|crawl|spider|slurp|preview|lighthouse|headless|pagespeed|facebookexternalhit|embedly|monitor/i;
+const TYPES = ["pageview", "project_open", "card_pick"] as const;
 const PATH = /^\/[a-z0-9/_-]{0,100}$/i;
 const ID = /^[a-z0-9-]{1,60}$/;
 
@@ -45,12 +47,13 @@ export async function POST(request: Request) {
   } catch {
     return new Response(null, { status: 400 });
   }
-  const type = body.type === "project_open" ? "project_open" : body.type === "pageview" ? "pageview" : null;
+  const type = TYPES.find((t) => t === body.type);
   const path = typeof body.path === "string" && PATH.test(body.path) ? body.path : null;
   if (!type || !path) return new Response(null, { status: 400 });
   const project = typeof body.project === "string" && ID.test(body.project) ? body.project : null;
   if (type === "project_open" && !project) return new Response(null, { status: 400 });
   const lens = typeof body.lens === "string" && ID.test(body.lens) ? body.lens : null;
+  if (type === "card_pick" && !isCardId(lens)) return new Response(null, { status: 400 });
   const referrer =
     typeof body.referrer === "string" && /^[a-z0-9.-]{1,200}$/i.test(body.referrer) ? body.referrer.toLowerCase() : null;
   const country = request.headers.get("x-vercel-ip-country");
