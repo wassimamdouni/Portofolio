@@ -112,6 +112,9 @@ Hero (card hand) - Selected work - How I work - Experience - Skills - Education 
 - **Live:** https://wassim-amdouni-portofolio.vercel.app (Vercel project `wassim-amdouni-portofolio`, Hobby). Git remote `origin` = github.com/wassimamdouni/Portofolio; every push to `main` deploys to production, other branches make previews. The old v0 site is kept in that repo's history (merged 2026-12-16); its Vercel project `v0-wassim-resume` was deleted on 2026-12-16, so a push builds only the portfolio. `site.url` can stay empty: Vercel provides the production URL.
 - **No custom domain.** `wassimamdouni.com` is not registered by anyone (about $11.90/yr). Wassim chose not to buy it and it was removed from the Vercel account (2026-12-16). Do not suggest buying it unless Wassim asks.
 
+## Code graph setup (per computer)
+The section below applies only where code-review-graph is installed. Its server config (`.mcp.json`), Claude Code hooks (`.claude/settings.json`), git hooks and graph data are not in git. If the graph tools are missing, use normal search and file reads. To set it up (Python 3.11+): install the `code-review-graph` package, then run `code-review-graph install --platform claude-code` and `code-review-graph build` in this repo, and restart Claude Code.
+
 <!-- code-review-graph MCP tools -->
 ## MCP Tools: code-review-graph
 
