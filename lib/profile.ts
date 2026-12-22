@@ -9,13 +9,13 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { fetchProfileFile } from "./content-source";
+import { FEATURED_BY_LENS } from "./featured";
 import { parseCertDates, parseClubDates, parseJobDates } from "./dates";
 import { publicClient } from "./supabase/public";
 import {
   CEFR_LEVELS,
   DEFAULT_CARD,
   isCardId,
-  MAX_FEATURED,
   type Locale,
   type Profile,
   type ProfileFile,
@@ -62,10 +62,11 @@ function check(data: ProfileFile): string[] {
     });
   });
 
-  const featured = data.projects.filter((p) => p.featured).length;
-  if (featured > MAX_FEATURED) {
-    errors.push(`projects: at most ${MAX_FEATURED} can be featured, got ${featured}. Turn one off first.`);
-  }
+  // The featured lists are code (lib/featured.ts). A project that is not
+  // published is skipped there, so unpublishing one stays possible.
+  Object.entries(FEATURED_BY_LENS).forEach(([lens, ids]) => {
+    if (new Set(ids).size !== ids.length) errors.push(`featured.${lens}: a project is listed twice`);
+  });
 
   data.experience.forEach((e) => {
     checkCards(`experience.${e.org}`, e.cards);

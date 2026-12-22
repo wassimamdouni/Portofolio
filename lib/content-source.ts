@@ -62,10 +62,6 @@ function withNewKeys(key: string, row: { en: Fr; fr: Fr }): { en: Fr; fr: Fr } {
   return { en: { ...row.en, ...pick(en) }, fr: { ...row.fr, ...pick(fr) } };
 }
 
-/** Same for the "featured" column (migration 0005). */
-const SEED_FEATURED = new Set(seed.projects.filter((p) => "featured" in p).map((p) => p.id));
-const isFeatured = (row: Row) => (row.featured as boolean | undefined) ?? SEED_FEATURED.has(row.id as string);
-
 /**
  * Same for the text columns of migration 0007: until it runs, the rows have
  * no such column and the seed file fills in, in both languages.
@@ -153,7 +149,6 @@ export function buildFile(rows: Rows): ProfileFile {
       compact({
         id: p.id as string,
         title: p.title as string,
-        featured: isFeatured(p) || undefined,
         cards: p.cards as CardId[],
         date: p.date as string | undefined,
         context: p.context as string | undefined,

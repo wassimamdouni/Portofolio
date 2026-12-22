@@ -17,9 +17,6 @@ export function isCardId(value: unknown): value is CardId {
 /** Lens selected when the site opens. */
 export const DEFAULT_CARD: CardId = "data-ai";
 
-/** Large cards in "Selected work". */
-export const MAX_FEATURED = 3;
-
 /** Site languages. English is the base content; French comes from the `fr` key. */
 export const LOCALES = ["en", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -308,8 +305,6 @@ export interface Screenshot {
 export interface Project {
   id: string;
   title: string;
-  /** Shown as a large card (at most MAX_FEATURED projects). */
-  featured?: boolean;
   /** Lenses this project belongs to. */
   cards: CardId[];
   /** Leave out when the dates are not confirmed: the site then shows none. */
