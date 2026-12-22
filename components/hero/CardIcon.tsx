@@ -112,6 +112,28 @@ export function SuitIcon({ index, className, size, style }: IconProps & { index:
   );
 }
 
+// Crown: the Joker's symbol on the project popup (filled, like the suits).
+const CROWN = (
+  <g>
+    <path d="M3 7.5 7.5 11.5 12 4l4.5 7.5L21 7.5 19.2 17H4.8z" />
+    <rect x="4.8" y="18.3" width="14.4" height="2.4" rx="0.6" />
+  </g>
+);
+
+/** The symbol of a lens: its suit (index among the lens cards), or the crown
+ *  when there is none (the Joker). Bare SVG shapes, for use inside an <svg>. */
+export function LensSymbolShape({ suit }: { suit?: number }) {
+  return suit === undefined ? CROWN : SUITS[suit % SUITS.length];
+}
+
+export function LensSymbol({ suit, className }: { suit?: number; className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <LensSymbolShape suit={suit} />
+    </svg>
+  );
+}
+
 /** Five-point star, printed above the Joker's name. */
 export function StarIcon({ className, size, style }: IconProps) {
   return (

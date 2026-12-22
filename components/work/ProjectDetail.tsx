@@ -4,11 +4,18 @@ import { Code, ExternalLink, ScrollText } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { track } from "@/lib/track";
-import type { Project, Work } from "@/lib/types";
-import { StarIcon } from "../hero/CardIcon";
+import type { CardId, Project, Work } from "@/lib/types";
+import { LensSymbol } from "../hero/CardIcon";
 import { TechIcon } from "../TechIcon";
 import { ScrollHandle } from "./ScrollHandle";
 import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
+
+/** The active lens: sets the popup's color (CSS variables, data-lens) and symbol. */
+export interface ScrollLens {
+  id: CardId;
+  /** Suit index among the lens cards, as on the hero card; none for the Joker (crown). */
+  suit?: number;
+}
 
 /**
  * Opens the project as a holographic papyrus scroll: a glowing glass screen
@@ -19,7 +26,7 @@ import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
  * The scroll content is built only while open: 11 closed scrolls held most of
  * the page DOM and slowed the first load on phones.
  */
-export function ProjectDetail({ project, work }: { project: Project; work: Work }) {
+export function ProjectDetail({ project, work, lens }: { project: Project; work: Work; lens: ScrollLens }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const id = `scroll-${project.id}`;
@@ -59,10 +66,11 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
         ref={dialog}
         aria-labelledby={`${id}-title`}
         className="holo-scroll"
+        data-lens={lens.id}
         onClick={onDialogClick}
         onClose={() => setOpen(false)}
       >
-        {open && <ScrollContent project={project} work={work} id={id} closeButton={closeButton} onClose={() => dialog.current?.close()} />}
+        {open && <ScrollContent project={project} work={work} suit={lens.suit} id={id} closeButton={closeButton} onClose={() => dialog.current?.close()} />}
       </dialog>
     </>
   );
@@ -71,13 +79,14 @@ export function ProjectDetail({ project, work }: { project: Project; work: Work 
 interface ScrollContentProps {
   project: Project;
   work: Work;
+  suit?: number;
   id: string;
   closeButton: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
 }
 
 /** The inside of the scroll: two handles around the glass screen. */
-function ScrollContent({ project, work, id, closeButton, onClose }: ScrollContentProps) {
+function ScrollContent({ project, work, suit, id, closeButton, onClose }: ScrollContentProps) {
   const hasMetrics = Boolean(project.metrics?.length);
   const links = [
     { href: project.github_url, label: work.github_link, Icon: Code },
@@ -86,7 +95,7 @@ function ScrollContent({ project, work, id, closeButton, onClose }: ScrollConten
 
   return (
     <>
-      <ScrollHandle />
+      <ScrollHandle suit={suit} />
 
       <div className="holo-screen">
         {/* Stays in the corner while the content scrolls under it. */}
@@ -115,7 +124,7 @@ function ScrollContent({ project, work, id, closeButton, onClose }: ScrollConten
         )}
 
         <div className="holo-rule" aria-hidden="true">
-          <StarIcon className="holo-rule-star" />
+          <LensSymbol suit={suit} className="holo-rule-star" />
         </div>
 
         <div className="holo-grid">
@@ -204,7 +213,7 @@ function ScrollContent({ project, work, id, closeButton, onClose }: ScrollConten
         </div>
       </div>
 
-      <ScrollHandle />
+      <ScrollHandle suit={suit} />
     </>
   );
 }

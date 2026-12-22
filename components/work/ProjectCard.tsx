@@ -1,10 +1,12 @@
 import type { Project, Work } from "@/lib/types";
-import { ProjectDetail } from "./ProjectDetail";
+import { ProjectDetail, type ScrollLens } from "./ProjectDetail";
 import { StackTags } from "./StackTags";
 
 interface ProjectCardProps {
   project: Project;
   work: Work;
+  /** The active lens: colors the project popup. */
+  lens: ScrollLens;
   /** Set when the project matches the active lens: printed on the card. */
   matchLabel?: string;
 }
@@ -14,7 +16,7 @@ interface ProjectCardProps {
  * Each part has its own class: cards side by side share their rows (subgrid,
  * see .featured-grid), so titles, texts, tags and buttons line up.
  */
-export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
+export function ProjectCard({ project, work, lens, matchLabel }: ProjectCardProps) {
   const titleId = `project-${project.id}-title`;
 
   return (
@@ -48,7 +50,7 @@ export function ProjectCard({ project, work, matchLabel }: ProjectCardProps) {
 
       <div className="project-card-foot pt-5">
         <StackTags stack={project.stack} label={work.stack_label} />
-        <ProjectDetail project={project} work={work} />
+        <ProjectDetail project={project} work={work} lens={lens} />
       </div>
     </article>
   );

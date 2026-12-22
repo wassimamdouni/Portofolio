@@ -1,10 +1,12 @@
 import type { Project, Work } from "@/lib/types";
-import { ProjectDetail } from "./ProjectDetail";
+import { ProjectDetail, type ScrollLens } from "./ProjectDetail";
 import { StackTags } from "./StackTags";
 
 interface ProjectRowProps {
   project: Project;
   work: Work;
+  /** The active lens: colors the project popup. */
+  lens: ScrollLens;
   /** Outside the active lens: shown quieter, but still readable (AA contrast). */
   dimmed?: boolean;
 }
@@ -14,7 +16,7 @@ interface ProjectRowProps {
  * phones) and stack. The whole row opens the project scroll, which has the
  * full text.
  */
-export function ProjectRow({ project, work, dimmed }: ProjectRowProps) {
+export function ProjectRow({ project, work, lens, dimmed }: ProjectRowProps) {
   const titleId = `project-${project.id}-title`;
   return (
     <li>
@@ -26,7 +28,7 @@ export function ProjectRow({ project, work, dimmed }: ProjectRowProps) {
           <p className="project-row-line">{project.summary}</p>
           <StackTags stack={project.stack} label={work.stack_label} />
         </div>
-        <ProjectDetail project={project} work={work} />
+        <ProjectDetail project={project} work={work} lens={lens} />
       </article>
     </li>
   );

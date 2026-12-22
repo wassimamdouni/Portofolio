@@ -1,10 +1,13 @@
 import { useId } from "react";
+import { LensSymbolShape } from "../hero/CardIcon";
 
 // A futuristic scroll handle, drawn in SVG (style of the reference image):
 // domed gold top with stacked rings, dark glass body wrapped by gold spiral
-// bands and cyan light strips, a shield emblem with the glowing Joker jester cap, and a
+// bands and light strips, a shield emblem with the active lens symbol, and a
 // pointed gold tip. Top, emblem and tip keep their shape; the two body
 // glass segments at the ends stretch to fill the scroll height (preserveAspectRatio="none").
+// The lights, glass and emblem follow the active lens through CSS variables
+// set on .holo-scroll (--holo-light, --holo-light-soft, --holo-glass-*).
 // Decorative only. Each handle gets its own gradient ids (useId): SVG
 // gradients inside a closed (display: none) dialog cannot be shared.
 
@@ -17,12 +20,14 @@ const GOLD_STOPS: [string, string][] = [
   ["1", "#4a300a"],
 ];
 const GLASS_STOPS: [string, string][] = [
-  ["0", "#03070f"],
-  ["0.3", "#112544"],
-  ["0.46", "#3b6ea6"],
-  ["0.56", "#173257"],
-  ["1", "#03070f"],
+  ["0", "var(--holo-glass-dark)"],
+  ["0.3", "var(--holo-glass-mid)"],
+  ["0.46", "var(--holo-glass-shine)"],
+  ["0.56", "var(--holo-glass-mid)"],
+  ["1", "var(--holo-glass-dark)"],
 ];
+const LIGHT = { fill: "var(--holo-light)" };
+const DEEP = { fill: "var(--holo-glass-deep)" };
 
 function Defs({ id }: { id: string }) {
   return (
@@ -34,7 +39,7 @@ function Defs({ id }: { id: string }) {
       </linearGradient>
       <linearGradient id={`${id}-glass`} x1="0" x2="1" y1="0" y2="0">
         {GLASS_STOPS.map(([o, c]) => (
-          <stop key={o} offset={o} stopColor={c} />
+          <stop key={o} offset={o} style={{ stopColor: c }} />
         ))}
       </linearGradient>
       <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
@@ -49,12 +54,12 @@ function Defs({ id }: { id: string }) {
   );
 }
 
-/** A glowing cyan ring band across the handle. */
+/** A glowing ring band across the handle, in the lens light. */
 function CyanRing({ id, x, y, w, h }: { id: string; x: number; y: number; w: number; h: number }) {
   return (
     <g filter={`url(#${id}-glow)`}>
-      <rect x={x} y={y} width={w} height={h} rx={h / 2} fill="#4fe3ff" />
-      <rect x={x + 3} y={y + h * 0.3} width={w - 6} height={h * 0.25} rx={1} fill="#e6fcff" />
+      <rect x={x} y={y} width={w} height={h} rx={h / 2} style={LIGHT} />
+      <rect x={x + 3} y={y + h * 0.3} width={w - 6} height={h * 0.25} rx={1} style={{ fill: "var(--holo-light-soft)" }} />
     </g>
   );
 }
@@ -85,11 +90,11 @@ function Top({ id }: { id: string }) {
       <GoldRing id={id} x={6} y={21} w={52} h={7} />
       <CyanRing id={id} x={9} y={29} w={46} h={5} />
       <Glass id={id} x={11} y={35} w={42} h={14} />
-      <rect x="31" y="37" width="2" height="10" fill="#4fe3ff" filter={`url(#${id}-glow)`} />
+      <rect x="31" y="37" width="2" height="10" style={LIGHT} filter={`url(#${id}-glow)`} />
       <GoldRing id={id} x={3} y={49} w={58} h={9} />
       <Glass id={id} x={8} y={58} w={48} h={16} />
       {[16, 26, 38, 48].map((x) => (
-        <rect key={x} x={x} y="63" width="2" height="6" rx="1" fill="#4fe3ff" opacity="0.85" />
+        <rect key={x} x={x} y="63" width="2" height="6" rx="1" style={LIGHT} opacity="0.85" />
       ))}
       <GoldRing id={id} x={5} y={74} w={54} h={7} />
       <CyanRing id={id} x={8} y={82} w={48} h={5} />
@@ -98,7 +103,7 @@ function Top({ id }: { id: string }) {
   );
 }
 
-/** Stretching body segment: dark glass with two cyan light strips and gold edges. */
+/** Stretching body segment: dark glass with two light strips and gold edges. */
 function Body({ id }: { id: string }) {
   return (
     <svg viewBox="0 0 64 100" preserveAspectRatio="none" className="holo-handle-body">
@@ -115,8 +120,8 @@ function BodyGlass({ id, h }: { id: string; h: number }) {
       <rect x="10" y="0" width="1.2" height={h} fill="#e0b04a" opacity="0.8" />
       <rect x="52.8" y="0" width="1.2" height={h} fill="#e0b04a" opacity="0.8" />
       <g filter={`url(#${id}-glow)`}>
-        <line x1="19" x2="19" y1="0" y2={h} stroke="#4fe3ff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <line x1="45" x2="45" y1="0" y2={h} stroke="#4fe3ff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <line x1="19" x2="19" y1="0" y2={h} style={{ stroke: "var(--holo-light)" }} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <line x1="45" x2="45" y1="0" y2={h} style={{ stroke: "var(--holo-light)" }} strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </g>
     </>
   );
@@ -136,37 +141,31 @@ function Wrap({ id, flip = false }: { id: string; flip?: boolean }) {
         <path d={edge} stroke="#fff6d8" strokeWidth="1.4" fill="none" opacity="0.8" />
         {/* Small circuit dots on the band */}
         {[[22, 22], [32, 50], [42, 76]].map(([x, y]) => (
-          <circle key={x} cx={x} cy={y + 10} r="1.6" fill="#4fe3ff" filter={`url(#${id}-glow)`} />
+          <circle key={x} cx={x} cy={y + 10} r="1.6" style={LIGHT} filter={`url(#${id}-glow)`} />
         ))}
       </g>
     </svg>
   );
 }
 
-/** Shield emblem with the glowing gold jester cap (the Joker), and two side clamps. */
-function Emblem({ id }: { id: string }) {
+/** Shield emblem with the glowing lens symbol (suit, or the Joker crown), and two side clamps. */
+function Emblem({ id, suit }: { id: string; suit?: number }) {
   return (
     <svg viewBox="0 0 64 104" className="holo-handle-emblem">
       <Defs id={id} />
       <Glass id={id} x={10} y={0} w={44} h={104} />
       {/* Side clamps */}
-      <rect x="1" y="30" width="10" height="44" rx="2" fill="#0b1830" stroke={`url(#${id}-gold)`} strokeWidth="2" />
-      <rect x="53" y="30" width="10" height="44" rx="2" fill="#0b1830" stroke={`url(#${id}-gold)`} strokeWidth="2" />
-      <rect x="5" y="40" width="2" height="24" rx="1" fill="#4fe3ff" filter={`url(#${id}-glow)`} />
-      <rect x="57" y="40" width="2" height="24" rx="1" fill="#4fe3ff" filter={`url(#${id}-glow)`} />
+      <rect x="1" y="30" width="10" height="44" rx="2" style={DEEP} stroke={`url(#${id}-gold)`} strokeWidth="2" />
+      <rect x="53" y="30" width="10" height="44" rx="2" style={DEEP} stroke={`url(#${id}-gold)`} strokeWidth="2" />
+      <rect x="5" y="40" width="2" height="24" rx="1" style={LIGHT} filter={`url(#${id}-glow)`} />
+      <rect x="57" y="40" width="2" height="24" rx="1" style={LIGHT} filter={`url(#${id}-glow)`} />
       {/* Shield */}
-      <path d="M32 4 L53 16 V88 L32 100 L11 88 V16 Z" fill="#081224" stroke={`url(#${id}-gold)`} strokeWidth="3.5" />
-      <path d="M32 10 L48 19.5 V84.5 L32 94 L16 84.5 V19.5 Z" fill="none" stroke="#4fe3ff" strokeWidth="0.8" opacity="0.6" />
-      {/* The Joker's mark, as on the Joker card: star, jester cap with three bells, gold rule. */}
-      <g filter={`url(#${id}-glow)`} fill="#f2c45a" stroke="#f2c45a" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M32 20 l1.8 3.7 4 .5-2.9 2.8.7 4L32 29.1 28.4 31l.7-4-2.9-2.8 4-.5z" stroke="none" />
-        {/* Same paths as the Joker card icon (CardIcon), scaled to fit the shield. */}
-        <g transform="translate(18 38) scale(1.1667)" strokeWidth="1.7">
-          <path d="M5 17 3.5 8.5 8.5 12 12 5l3.5 7 5-3.5L19 17z" fillOpacity={0.9} />
-          <rect x="4.5" y="17" width="15" height="3" rx="1" stroke="none" />
-          <circle cx="3.5" cy="7.5" r="1.6" />
-          <circle cx="12" cy="3.8" r="1.6" />
-          <circle cx="20.5" cy="7.5" r="1.6" />
+      <path d="M32 4 L53 16 V88 L32 100 L11 88 V16 Z" style={DEEP} stroke={`url(#${id}-gold)`} strokeWidth="3.5" />
+      <path d="M32 10 L48 19.5 V84.5 L32 94 L16 84.5 V19.5 Z" fill="none" style={{ stroke: "var(--holo-light)" }} strokeWidth="0.8" opacity="0.6" />
+      {/* The active lens symbol, glowing in the lens light, over a thin rule. */}
+      <g filter={`url(#${id}-glow)`} style={{ fill: "var(--holo-light)", stroke: "var(--holo-light)" }} strokeLinecap="round">
+        <g transform="translate(16 32) scale(1.3333)" stroke="none">
+          <LensSymbolShape suit={suit} />
         </g>
         <path d="M22 76 H42" fill="none" strokeWidth="1.5" />
       </g>
@@ -195,14 +194,14 @@ function Tip({ id }: { id: string }) {
   );
 }
 
-export function ScrollHandle() {
+export function ScrollHandle({ suit }: { suit?: number }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <div className="holo-handle" aria-hidden="true">
       <Top id={`${id}t`} />
       <Body id={`${id}a`} />
       <Wrap id={`${id}w`} />
-      <Emblem id={`${id}e`} />
+      <Emblem id={`${id}e`} suit={suit} />
       <Wrap id={`${id}x`} flip />
       <Body id={`${id}b`} />
       <Tip id={`${id}p`} />

@@ -4,6 +4,7 @@ import { MoreSection } from "@/components/MoreSection";
 import { splitByLens } from "@/lib/lens-match";
 import type { Card, CardId, Project, Work } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
+import type { ScrollLens } from "./ProjectDetail";
 import { ProjectRow } from "./ProjectRow";
 
 interface ProjectListProps {
@@ -24,6 +25,9 @@ export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
   const inHand = new Set(splitByLens(featured, lens).matching);
   const { matching, others } = splitByLens(projects.filter((project) => !project.featured), lens);
   const activeCard = cards.find((card) => card.id === lens);
+  // The popup wears the active card's suit, as on the hero (the Joker: a crown).
+  const suit = cards.filter((card) => card.id !== "joker").findIndex((card) => card.id === lens);
+  const scrollLens: ScrollLens = { id: lens, suit: suit < 0 ? undefined : suit };
 
   return (
     <div className="project-list mt-10 md:mt-12" data-lens={lens}>
@@ -33,7 +37,7 @@ export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
           <ul role="list" className="featured-grid">
             {featured.map((project) => (
               <li key={project.id} className="flex">
-                <ProjectCard project={project} work={work} matchLabel={inHand.has(project) ? work.match_heading : undefined} />
+                <ProjectCard project={project} work={work} lens={scrollLens} matchLabel={inHand.has(project) ? work.match_heading : undefined} />
               </li>
             ))}
           </ul>
@@ -48,7 +52,7 @@ export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
           </h3>
           <ul role="list" className="project-rows">
             {matching.map((project) => (
-              <ProjectRow key={project.id} project={project} work={work} />
+              <ProjectRow key={project.id} project={project} work={work} lens={scrollLens} />
             ))}
           </ul>
         </>
@@ -58,7 +62,7 @@ export function ProjectList({ work, cards, projects, lens }: ProjectListProps) {
         <MoreSection label={work.more_heading} count={others.length}>
           <ul role="list" className="project-rows">
             {others.map((project) => (
-              <ProjectRow key={project.id} project={project} work={work} dimmed />
+              <ProjectRow key={project.id} project={project} work={work} lens={scrollLens} dimmed />
             ))}
           </ul>
         </MoreSection>
