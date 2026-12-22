@@ -39,6 +39,14 @@ export function ProjectCard({ project, work, lens, matchLabel }: ProjectCardProp
 
       <p className="project-summary mt-4 text-lg">{project.summary}</p>
 
+      {/* One result from the project's results; its caveat always goes with it. */}
+      {project.card_result && (
+        <p className="project-card-result">
+          <span className="project-card-result-value">{project.card_result}</span>
+          <span className="project-card-result-caveat">{project.metrics_caveat}</span>
+        </p>
+      )}
+
       {project.status && (
         <p className="project-card-status mt-4 text-base">
           <span className="font-mono text-sm tracking-wider text-muted uppercase">
