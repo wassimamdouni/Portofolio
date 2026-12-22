@@ -1,7 +1,7 @@
-import { cvLink } from "@/lib/cv";
 import { splitByLens } from "@/lib/lens-match";
 import { getProfile } from "@/lib/profile";
 import type { CardBack, CardId, Locale, Profile } from "@/lib/types";
+import { HeroIntro } from "./HeroIntro";
 import { LensCardHand } from "./LensCardHand";
 
 const buttonBase =
@@ -35,8 +35,8 @@ function cardBacks({ cards, projects, experience, skills, skill_lenses }: Profil
 
 export async function Hero({ locale }: { locale: Locale }) {
   const profile = await getProfile(locale);
-  const { person, hero, ui, cards, visibility: show } = profile;
-  const cv = cvLink(profile.cv, locale, person.name);
+  const { person, hero, cards, visibility: show } = profile;
+  const intros = Object.fromEntries(cards.flatMap((card) => (card.intro ? [[card.id, card.intro]] : [])));
   const handProps = {
     cards,
     backs: cardBacks(profile),
@@ -55,7 +55,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           {person.name}
         </h1>
         <p className="mt-4 font-display text-xl font-semibold text-balance md:text-2xl">{hero.headline}</p>
-        <p className="mt-4 text-lg text-muted">{hero.intro}</p>
+        <HeroIntro lensIds={cards.map((card) => card.id)} intros={intros} fallback={hero.intro} />
 
         <div className="mt-8 flex flex-wrap gap-3">
           {/* A hidden section (admin Settings) takes its button with it. */}
@@ -67,17 +67,11 @@ export async function Hero({ locale }: { locale: Locale }) {
               {hero.cta_contact}
             </a>
           )}
-          {/* The CV once its file exists; the projects until then. */}
-          {cv ? (
-            <a href={cv.href} hrefLang={cv.lang} download className={outlineButton}>
-              {ui.cv_button}
+          {/* The projects; the CV is in the header (asked by Wassim 2026-12-22). */}
+          {show.work && (
+            <a href="#work" className={outlineButton}>
+              {hero.cta_work}
             </a>
-          ) : (
-            show.work && (
-              <a href="#work" className={outlineButton}>
-                {hero.cta_work}
-              </a>
-            )
           )}
         </div>
       </div>
