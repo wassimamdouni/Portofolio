@@ -1742,8 +1742,8 @@ html { scroll-padding-top: 4rem; }
   background: transparent;
   color: var(--holo-ink);
   /* Handle width, also used by the opening sequence (right handle travel).
-     Small screens: no handles, the page gets the whole width. */
-  --holo-handle-w: 0rem;
+     Phones: thin handles, so the page keeps most of the width. */
+  --holo-handle-w: 1.25rem;
   container-type: inline-size;
 }
 .holo-scroll[data-lens="mobile"] { --holo-lens: var(--lens-mobile); }
@@ -1770,7 +1770,7 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
 .holo-handle {
   position: relative;
   z-index: 1;
-  display: none;
+  display: flex;
   flex: none;
   flex-direction: column;
   width: var(--holo-handle-w);
@@ -2045,10 +2045,15 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   .holo-panel { padding: 1.125rem 1.25rem 1.25rem; }
 }
 
-/* Handles from 64rem: slim on laptops, a little wider on large screens. */
+/* The page sits between the handles, a little shorter than them. */
+.holo-screen {
+  margin-block: 0.75rem;
+  margin-inline: -0.125rem;
+}
+/* Handles: thin on phones and tablets, slim on laptops, a little wider on
+   large screens. */
 @media (min-width: 64rem) {
   .holo-scroll { --holo-handle-w: 2.5rem; }
-  .holo-handle { display: flex; }
   .holo-screen {
     margin-block: 1.25rem;
     margin-inline: -0.25rem;
@@ -2066,15 +2071,12 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
    hologram open. A cyan light trail with a few sparks follows the handle;
    the page glow settles with one soft pulse. Content never scales or
    distorts. With prefers-reduced-motion the scroll just appears, open.
-   Under 64rem there is no handle to follow: the page opens faster. */
+   Same on phones, with the thin handles. */
 @media (prefers-reduced-motion: no-preference) {
   .holo-scroll[open] {
-    --holo-open: 450ms;
+    --holo-open: 1000ms;
     --holo-ease: cubic-bezier(0.65, 0, 0.25, 1);
     perspective: 1200px;
-  }
-  @media (min-width: 64rem) {
-    .holo-scroll[open] { --holo-open: 1000ms; }
   }
   .holo-scroll[open] .holo-screen {
     /* backwards, not both: once open, the clip goes away so the full glow shows. */
