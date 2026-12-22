@@ -159,6 +159,25 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
             </p>
           )}
 
+          {/* Results first, full width, above "What I did" (asked by Wassim 2026-12-22). */}
+          {hasMetrics && (
+            <Panel id={`${id}-results`} icon="results" title={work.metrics_heading} wide>
+              <dl aria-describedby={`${id}-caveat`} className="holo-metrics">
+                {project.metrics!.map((metric) => (
+                  <div key={metric.label} className="flex flex-col-reverse">
+                    <dt className="holo-muted mt-1 text-sm">{metric.label}</dt>
+                    <dd className="holo-metric">{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {/* The caveat sits right under the numbers, inside the same panel. */}
+              <p id={`${id}-caveat`} className="holo-caveat">
+                {project.metrics_caveat}
+              </p>
+              {project.disclaimer && <p className="mt-2 text-[0.9375rem] font-medium">{project.disclaimer}</p>}
+            </Panel>
+          )}
+
           {project.highlights && project.highlights.length > 0 && (
             <Panel id={`${id}-highlights`} icon="highlights" title={work.highlights_heading}>
               <ul className="holo-list">
@@ -170,24 +189,6 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
           )}
 
           <div className="holo-column">
-            {hasMetrics && (
-              <Panel id={`${id}-results`} icon="results" title={work.metrics_heading}>
-                <dl aria-describedby={`${id}-caveat`} className="holo-metrics">
-                  {project.metrics!.map((metric) => (
-                    <div key={metric.label} className="flex flex-col-reverse">
-                      <dt className="holo-muted mt-1 text-sm">{metric.label}</dt>
-                      <dd className="holo-metric">{metric.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {/* The caveat sits right under the numbers, inside the same panel. */}
-                <p id={`${id}-caveat`} className="holo-caveat">
-                  {project.metrics_caveat}
-                </p>
-                {project.disclaimer && <p className="mt-2 text-[0.9375rem] font-medium">{project.disclaimer}</p>}
-              </Panel>
-            )}
-
             {(project.date || project.status) && (
               <Panel id={`${id}-timeline`} icon="timeline" title={work.timeline_heading}>
                 {project.date && <p className="holo-date">{project.date}</p>}
