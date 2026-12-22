@@ -268,6 +268,8 @@ export interface Card {
   tagline: string;
   /** Optional short text shown instead of the tagline, e.g. the Joker's personal story. */
   story?: string;
+  /** Optional hero paragraph while this card is picked. Missing: the hero's own intro. */
+  intro?: string;
 }
 
 /** Facts printed on the back of a hero card, counted from the JSON. */
@@ -319,6 +321,8 @@ export interface Project {
   disclaimer?: string;
   /** One real outcome for the people who used it. Left out until Wassim writes it. */
   impact?: string;
+  /** Optional result printed on the project card, taken from `metrics`; the caveat shows with it. */
+  card_result?: string;
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];

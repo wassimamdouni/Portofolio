@@ -46,7 +46,7 @@
   "hero": {
     "intro": "I put machine learning models to work in real mobile apps, like my chest X-ray project: deep learning served through a Django API and used in a Flutter app.",
     "cta_contact": "Contact",
-    "cta_work": "View work",
+    "cta_work": "View projects",
     "cards_label": "Pick a card",
     "cards_hint": "Each card reveals a different dimension of my journey.",
     "active_label": "Now showing",
@@ -175,13 +175,15 @@
       "id": "data-ai",
       "short": "Data & AI",
       "label": "Data & AI Engineer",
-      "tagline": "Deep learning, computer vision, NLP, and models that ship inside real apps."
+      "tagline": "Deep learning, computer vision, NLP, and models that ship inside real apps.",
+      "intro": "I build deep learning, computer vision and NLP models. My master's project classifies chest X-rays and segments the lungs; the models run behind a Django API, inside a Flutter app."
     },
     {
       "id": "mobile",
       "short": "Mobile",
       "label": "Mobile Developer",
-      "tagline": "Flutter and Android apps with Firebase or Django backends, delivered to real clients."
+      "tagline": "Flutter and Android apps with Firebase or Django backends, delivered to real clients.",
+      "intro": "I build Flutter and Android apps for real clients, with Firebase or Django backends. For Neapolis Car, I built the admin app on my own; the customer app is on Google Play."
     },
     {
       "id": "joker",
@@ -190,6 +192,7 @@
       "note": "Wild card. Hands-on.",
       "motto": "Versatility is my strongest card.",
       "tagline": "Data, AI, Mobile, IoT, Web, and real-world experience. Different disciplines, one adaptable mindset.",
+      "intro": "I work across data, mobile, IoT and web, and I build things end to end. Hands-on jobs in printing, calibration and telecom taught me to check quality and learn new tools fast.",
       "_story_todo": "TODO (Wassim): draft written by Claude on 2026-12-20 from facts on the site. Wassim chose the first sentence on 2026-12-20; the rest may still be reworded, English and French.",
       "story": "I studied embedded and mobile systems first, then data science, because I like to learn how every part works. My Smart Room needs an app, an API and an ESP32 board; my chest X-ray models run behind a Django API, inside a Flutter app. Hands-on jobs in printing, calibration and telecom taught me to check quality and learn new tools fast. So I work across data, mobile, IoT and web for one reason: I build things end to end."
     },
@@ -197,13 +200,15 @@
       "id": "iot",
       "short": "IoT",
       "label": "IoT & Embedded Developer",
-      "tagline": "ESP32, sensors and RFID wired to mobile apps and REST APIs."
+      "tagline": "ESP32, sensors and RFID wired to mobile apps and REST APIs.",
+      "intro": "I connect ESP32 boards, sensors and RFID readers to mobile apps and REST APIs. In my Smart Room, a Flutter app sends commands through a Django API to an ESP32 that controls the lights and appliances."
     },
     {
       "id": "web",
       "short": "Web",
       "label": "Web & Backend Developer",
-      "tagline": "Django and REST APIs, deployed on Heroku and Railway."
+      "tagline": "Django and REST APIs, deployed on Heroku and Railway.",
+      "intro": "I build Django sites and REST APIs, deployed on Heroku and Railway. My APIs serve Flutter apps for conference management and my chest X-ray models."
     }
   ],
   "skills": {
@@ -404,6 +409,7 @@
         }
       ],
       "metrics_caveat": "Results as reported in the thesis.",
+      "card_result": "92.57% classification accuracy",
       "disclaimer": "Academic research prototype, not a certified medical device.",
       "_metrics_todo": "TODO (internal, never shown): Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
       "stack": [
@@ -981,12 +987,14 @@
         "id": "data-ai",
         "short": "Data & IA",
         "label": "Ingénieur Data & IA",
-        "tagline": "Deep learning, vision par ordinateur, NLP, et des modèles intégrés dans de vraies applications."
+        "tagline": "Deep learning, vision par ordinateur, NLP, et des modèles intégrés dans de vraies applications.",
+        "intro": "Je construis des modèles de deep learning, de vision par ordinateur et de NLP. Mon projet de master classe des radiographies thoraciques et segmente les poumons ; les modèles tournent derrière une API Django, dans une application Flutter."
       },
       {
         "id": "mobile",
         "label": "Développeur mobile",
-        "tagline": "Applications Flutter et Android avec Firebase ou Django, livrées à de vrais clients."
+        "tagline": "Applications Flutter et Android avec Firebase ou Django, livrées à de vrais clients.",
+        "intro": "Je développe des applications Flutter et Android pour de vrais clients, avec Firebase ou Django. Pour Neapolis Car, j’ai construit seul l’application administrateur ; l’application client est sur Google Play."
       },
       {
         "id": "joker",
@@ -994,17 +1002,20 @@
         "note": "Polyvalent. Pratique.",
         "motto": "La polyvalence est ma meilleure carte.",
         "tagline": "Data, IA, mobile, IoT, web et expérience de terrain. Des disciplines différentes, un même esprit d’adaptation.",
-        "story": "J’ai d’abord étudié les systèmes embarqués et mobiles, puis la data science, car j’aime comprendre comment chaque partie fonctionne. Ma Smart Room a besoin d’une application, d’une API et d’une carte ESP32 ; mes modèles de radiographie thoracique tournent derrière une API Django, dans une application Flutter. Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité et à apprendre vite de nouveaux outils. Si je travaille à la fois sur la data, le mobile, l’IoT et le web, c’est pour une raison : je construis de bout en bout."
+        "story": "J’ai d’abord étudié les systèmes embarqués et mobiles, puis la data science, car j’aime comprendre comment chaque partie fonctionne. Ma Smart Room a besoin d’une application, d’une API et d’une carte ESP32 ; mes modèles de radiographie thoracique tournent derrière une API Django, dans une application Flutter. Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité et à apprendre vite de nouveaux outils. Si je travaille à la fois sur la data, le mobile, l’IoT et le web, c’est pour une raison : je construis de bout en bout.",
+        "intro": "Je travaille sur la data, le mobile, l’IoT et le web, et je construis de bout en bout. Mes emplois de terrain dans l’impression, l’étalonnage et les télécoms m’ont appris à contrôler la qualité et à apprendre vite de nouveaux outils."
       },
       {
         "id": "iot",
         "label": "Développeur IoT et embarqué",
-        "tagline": "ESP32, capteurs et RFID reliés à des applications mobiles et à des API REST."
+        "tagline": "ESP32, capteurs et RFID reliés à des applications mobiles et à des API REST.",
+        "intro": "Je relie des cartes ESP32, des capteurs et des lecteurs RFID à des applications mobiles et à des API REST. Dans ma Smart Room, une application Flutter envoie des commandes par une API Django à un ESP32 qui contrôle les lumières et les appareils."
       },
       {
         "id": "web",
         "label": "Développeur web et backend",
-        "tagline": "Django et API REST, déployés sur Heroku et Railway."
+        "tagline": "Django et API REST, déployés sur Heroku et Railway.",
+        "intro": "Je construis des sites Django et des API REST, déployés sur Heroku et Railway. Mes API servent des applications Flutter de gestion de conférences et mes modèles de radiographie thoracique."
       }
     ],
     "skill_group_names": {
@@ -1071,6 +1082,7 @@
           }
         ],
         "metrics_caveat": "Résultats tels que présentés dans le mémoire.",
+        "card_result": "92,57 % d’accuracy en classification",
         "disclaimer": "Prototype de recherche universitaire, pas un dispositif médical certifié."
       },
       {

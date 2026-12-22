@@ -87,10 +87,10 @@ export function buildFile(rows: Rows): ProfileFile {
   const byPosition = (list: Row[]) => [...list].sort((a, b) => (a.position as number) - (b.position as number));
   const [cards, groups, skills, soft, education, certifications, clubs, languages] = (
     ["cards", "skill_groups", "skills", "soft_skills", "education", "certifications", "clubs", "languages"] as const
-  ).map((t) => (t === "cards" ? byPosition(rows[t]).map((c) => withNewColumns(c, "cards", ["story"])) : byPosition(rows[t])));
+  ).map((t) => (t === "cards" ? byPosition(rows[t]).map((c) => withNewColumns(c, "cards", ["story", "intro"])) : byPosition(rows[t])));
   const projects = byPosition(rows.projects)
     .filter((p) => p.published)
-    .map((p) => withNewColumns(p, "projects", ["disclaimer", "impact"]));
+    .map((p) => withNewColumns(p, "projects", ["disclaimer", "impact", "card_result"]));
   const experience = byPosition(rows.experience).filter((e) => e.published);
 
   const sectionKeys = ["site", "ui", "hero", "work", "how_i_work", "experience_section", "skills_section",
@@ -139,7 +139,7 @@ export function buildFile(rows: Rows): ProfileFile {
     // No row until the first CV is saved in the admin.
     cv: { ...BUNDLED_CV, ...(sections.get("cv")?.en as Partial<CvFiles> | undefined) },
     cards: cards.map((c) =>
-      compact({ id: c.id, short: c.short, label: c.label, note: c.note, motto: c.motto, tagline: c.tagline, story: c.story }) as unknown as Card,
+      compact({ id: c.id, short: c.short, label: c.label, note: c.note, motto: c.motto, tagline: c.tagline, story: c.story, intro: c.intro }) as unknown as Card,
     ),
     skills: Object.fromEntries(groups.map((g) => [g.name as string, skillsOf(g.id).map((s) => s.name as string)])),
     soft_skills: soft.map((s) => s.name as string),
@@ -158,6 +158,7 @@ export function buildFile(rows: Rows): ProfileFile {
         metrics_caveat: p.metrics_caveat as string | undefined,
         disclaimer: p.disclaimer as string | undefined,
         impact: p.impact as string | undefined,
+        card_result: p.card_result as string | undefined,
         status: p.status as string | undefined,
         stack: p.stack as string[],
         screenshots: (p.screenshots ?? []) as { src: string; alt: string }[],

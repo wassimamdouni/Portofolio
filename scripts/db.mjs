@@ -93,8 +93,8 @@ async function seed(db, force) {
       const t = { ...fr.cards?.[i] };
       delete t.id;
       await db.query(
-        "insert into public.cards (id, position, short, label, note, motto, tagline, fr, story) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
-        [c.id, i, c.short, c.label, c.note ?? null, c.motto ?? null, c.tagline, clean(t), c.story ?? null],
+        "insert into public.cards (id, position, short, label, note, motto, tagline, fr, story, intro) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
+        [c.id, i, c.short, c.label, c.note ?? null, c.motto ?? null, c.tagline, clean(t), c.story ?? null, c.intro ?? null],
       );
     }
 
@@ -103,12 +103,12 @@ async function seed(db, force) {
       delete t.id;
       await db.query(
         `insert into public.projects (id, position, title, cards, date, context, summary, highlights, metrics,
-           metrics_caveat, status, stack, screenshots, github_url, live_url, fr, featured, disclaimer, impact)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)`,
+           metrics_caveat, status, stack, screenshots, github_url, live_url, fr, featured, disclaimer, impact, card_result)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`,
         [p.id, i, p.title, p.cards, p.date ?? null, p.context ?? null, p.summary, p.highlights ?? [],
           JSON.stringify(p.metrics ?? []), p.metrics_caveat ?? null, p.status ?? null, p.stack,
           JSON.stringify(p.screenshots ?? []), p.github_url ?? null, p.live_url ?? null, clean(t), p.featured ?? false,
-          p.disclaimer ?? null, p.impact ?? null],
+          p.disclaimer ?? null, p.impact ?? null, p.card_result ?? null],
       );
     }
 

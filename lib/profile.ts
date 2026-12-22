@@ -56,6 +56,10 @@ function check(data: ProfileFile): string[] {
     if (p.metrics?.length && !p.metrics_caveat) {
       errors.push(`projects.${p.id}: metrics need a caveat (keep it next to the numbers)`);
     }
+    // The card prints the caveat with its result, so the result must come from the results.
+    if (p.card_result && !(p.metrics?.length && p.metrics_caveat)) {
+      errors.push(`projects.${p.id}: a result on the card needs results and their caveat`);
+    }
     p.screenshots.forEach((shot, i) => {
       if (!isMedia(shot.src)) errors.push(`projects.${p.id}: screenshot ${i + 1} needs a file from the media library`);
       if (!shot.alt.trim()) errors.push(`projects.${p.id}: screenshot ${i + 1} needs alt text`);
