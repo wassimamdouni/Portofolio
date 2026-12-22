@@ -15,7 +15,7 @@ export function isCardId(value: unknown): value is CardId {
 }
 
 /** Lens selected when the site opens. */
-export const DEFAULT_CARD: CardId = "data-ai";
+export const DEFAULT_CARD: CardId = "joker";
 
 /** Site languages. English is the base content; French comes from the `fr` key. */
 export const LOCALES = ["en", "fr"] as const;
