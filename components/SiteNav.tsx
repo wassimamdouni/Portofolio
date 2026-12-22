@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface SiteNavProps {
   links: { href: string; label: string }[];
@@ -9,6 +9,8 @@ interface SiteNavProps {
   menuLabel: string;
   /** Missing while there is no CV file. `lang`: the language of the file. */
   cv: { href: string; lang: string; label: string } | null;
+  /** The language switch, shown in the panel only on narrow phones (no room in the bar). */
+  languages?: ReactNode;
 }
 
 /**
@@ -16,7 +18,7 @@ interface SiteNavProps {
  * under the bar on small ones, opened by the menu button. Picking a link,
  * Escape, a click outside or tabbing out closes the panel.
  */
-export function SiteNav({ links, label, menuLabel, cv }: SiteNavProps) {
+export function SiteNav({ links, label, menuLabel, cv, languages }: SiteNavProps) {
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -77,6 +79,7 @@ export function SiteNav({ links, label, menuLabel, cv }: SiteNavProps) {
             </a>
           </li>
         )}
+        {languages && <li className="site-menu-lang">{languages}</li>}
       </ul>
     </nav>
   );

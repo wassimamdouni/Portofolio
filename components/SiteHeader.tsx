@@ -6,6 +6,12 @@ import { cvLink } from "@/lib/cv";
 import { getProfile } from "@/lib/profile";
 import type { Locale } from "@/lib/types";
 
+/** "Wassim Amdouni" -> "W. Amdouni": the name on narrow phones. */
+function shortName(name: string) {
+  const [first, ...rest] = name.trim().split(/\s+/);
+  return rest.length ? `${first[0]}. ${rest.join(" ")}` : name;
+}
+
 /** Bar that stays at the top: name, section links, CV, language and theme. */
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const { ui, person, cv: cvFiles, visibility: show, experience_section, skills_section, contact_section } = await getProfile(locale);
@@ -28,11 +34,24 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         {/* No element has the id "top": the browser then scrolls to the very top. */}
         <a href="#top" className="site-brand">
           <StarIcon className="site-brand-star" />
-          <span>{person.name}</span>
+          {/* Narrow phones show the short name; screen readers always get the full one. */}
+          <span className="site-brand-name">{person.name}</span>
+          <span className="site-brand-short" aria-hidden="true">
+            {shortName(person.name)}
+          </span>
         </a>
-        <SiteNav links={links} label={ui.nav_label} menuLabel={ui.menu_button} cv={cv && { ...cv, label: ui.cv_button }} />
+        <SiteNav
+          links={links}
+          label={ui.nav_label}
+          menuLabel={ui.menu_button}
+          cv={cv && { ...cv, label: ui.cv_button }}
+          languages={<LanguageSwitch locale={locale} label={ui.language_switch} names={ui.language_names} />}
+        />
         <div className="site-header-tools">
-          <LanguageSwitch locale={locale} label={ui.language_switch} names={ui.language_names} />
+          {/* On narrow phones this one hides: the same switch is in the menu. */}
+          <div className="site-header-lang">
+            <LanguageSwitch locale={locale} label={ui.language_switch} names={ui.language_names} />
+          </div>
           <ThemeToggle label={ui.theme_toggle} />
         </div>
       </div>

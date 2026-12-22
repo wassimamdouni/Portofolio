@@ -264,15 +264,26 @@ html { scroll-padding-top: 4rem; }
   background: var(--ink);
   color: var(--bg);
 }
-/* Narrow phones: the star alone; the name is right below in the hero. */
+/* Narrow phones: "W. Amdouni" next to the star (asked by Wassim 2026-12-22).
+   To make room, EN / FR moves from the bar into the menu panel. */
+.site-brand-short,
+.site-menu-lang { display: none; }
 @media (max-width: 29.99rem) {
-  .site-brand > span {
+  .site-header-row { padding-inline: 1rem; }
+  .site-header-lang { display: none; }
+  .site-menu-lang {
+    display: flex;
+    margin-top: 1rem;
+  }
+  .site-menu-lang .lang-switch { height: 2.75rem; }
+  .site-brand-name {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
+  .site-brand-short { display: inline; }
 }
 @media (min-width: 64rem) {
   .site-header-tools { margin-left: 0.75rem; }
