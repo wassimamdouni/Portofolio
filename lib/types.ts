@@ -117,6 +117,7 @@ export interface Work {
   impact_heading: string;
   overview_heading: string;
   timeline_heading: string;
+  video_heading: string;
   screenshots_heading: string;
   /** The line shown while a project has no screenshots. */
   screenshot_placeholder: string;
@@ -299,6 +300,12 @@ export interface Metric {
 }
 
 /** A project screenshot: a file in public/ ("/projects/...") or in the media bucket (https://...). */
+/** A video of a project, in the language of the page (lib/videos.ts). */
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+}
+
 export interface Screenshot {
   src: string;
   alt: string;
@@ -326,6 +333,8 @@ export interface Project {
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];
+  /** Set in code, not in the content: see lib/videos.ts. */
+  video?: ProjectVideo;
   /** Empty until real screenshots exist; the scroll then shows one placeholder line. */
   screenshots: Screenshot[];
   github_url?: string;

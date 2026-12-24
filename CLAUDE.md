@@ -30,6 +30,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
   - No English CV: Wassim chose to skip it (2026-12-20), the English page offers the French file. Do not ask for it again; if he makes one, he uploads it in the admin.
 - **Migration 0011** (card `intro`, project `card_result`, "View projects") was applied to the production database on 2026-12-22.
 - **Tamrino (2026-12-24, migration 0013, applied to production):** replaces the BODY GYM BOUMHEL project card (hidden, not deleted), texts approved by Wassim. The gym stays in Experience, linked to Tamrino. First on the Mobile and Web cards. Its six pictures are files of the site (`public/projects/tamrino`), the same in both languages. Saving the project in the admin drops the French alt texts: the form has one language for them.
+- **Project video (2026-12-24, migration 0014, applied to production):** `lib/videos.ts` gives a project one video per language, shown above the screenshots (`preload="none"`: only the poster loads). Files are in `public/projects/<id>`, standard MP4 with the index first. Only Tamrino has one.
 - **Migration 0006** (the copy of that polish) was applied to the production database on 2026-12-20.
 - **Migration 0005** (`featured` column and the new labels) was applied to the production database on 2026-12-20. `content-source.ts` still falls back to the seed file for a label the database does not have yet.
 

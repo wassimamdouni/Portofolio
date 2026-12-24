@@ -1975,6 +1975,14 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border-radius: 0.375rem;
   background: var(--holo-shot);
 }
+.holo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--holo-glow) 45%, transparent);
+  border-radius: 0.375rem;
+  background: var(--holo-shot);
+}
 /* No screenshots yet: one slim line instead of the gallery. */
 .holo-shots-empty {
   display: flex;

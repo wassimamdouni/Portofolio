@@ -145,6 +145,23 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
               </Panel>
             )}
 
+            {/* Only the poster loads with the page; closing the scroll stops the video. */}
+            {project.video && (
+              <Panel id={`${id}-video`} icon="video" title={work.video_heading} wide>
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  src={project.video.src}
+                  poster={project.video.poster}
+                  width={1920}
+                  height={1080}
+                  aria-label={`${work.video_heading}: ${project.title}`}
+                  className="holo-video"
+                />
+              </Panel>
+            )}
+
             {/* The gallery once the content has screenshots; one slim line until then. */}
             {project.screenshots.length > 0 ? (
               <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>

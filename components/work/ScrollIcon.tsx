@@ -7,6 +7,7 @@ const PATHS = {
   results: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   impact: "M5 21V4h13l-3 4.5 3 4.5H5",
   stack: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
+  video: "M3 5h18v14H3zM10 9l5 3-5 3z",
   screenshots: "M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6M15.5 8.5h.01",
 } as const;
 
