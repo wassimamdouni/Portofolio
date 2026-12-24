@@ -16,6 +16,7 @@ import {
   CEFR_LEVELS,
   DEFAULT_CARD,
   isCardId,
+  LOCALES,
   type Locale,
   type Profile,
   type ProfileFile,
@@ -63,6 +64,13 @@ function check(data: ProfileFile): string[] {
     p.screenshots.forEach((shot, i) => {
       if (!isMedia(shot.src)) errors.push(`projects.${p.id}: screenshot ${i + 1} needs a file from the media library`);
       if (!shot.alt.trim()) errors.push(`projects.${p.id}: screenshot ${i + 1} needs alt text`);
+    });
+    Object.entries(p.videos ?? {}).forEach(([lang, video]) => {
+      const where = `projects.${p.id}: the video (${lang})`;
+      if (!(LOCALES as readonly string[]).includes(lang)) errors.push(`${where} has an unknown language`);
+      if (!isMedia(video.src) || !video.src.endsWith(".mp4")) errors.push(`${where} needs an MP4 file`);
+      if (!isMedia(video.poster)) errors.push(`${where} needs a preview picture`);
+      if (!(video.width > 0 && video.height > 0)) errors.push(`${where} needs its width and height`);
     });
   });
 
@@ -125,7 +133,7 @@ function check(data: ProfileFile): string[] {
  * not set them. (Top-level "cards" is the hand itself and is translated.)
  */
 const NOT_TRANSLATED = new Set([
-  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon", "featured",
+  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon", "featured", "videos",
 ]);
 
 /**

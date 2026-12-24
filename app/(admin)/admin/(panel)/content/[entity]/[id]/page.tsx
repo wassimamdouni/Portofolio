@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EntityForm } from "@/components/admin/EntityForm";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { VideoManager } from "@/components/admin/VideoManager";
 import { requireAdmin } from "@/lib/admin/auth";
 import { entitySpec } from "@/lib/admin/entities";
 import { SYMBOL_IDS } from "@/lib/skill-icon-symbols";
@@ -67,6 +68,23 @@ export default async function EditPage({ params }: Props) {
           />
         </div>
       </div>
+      {entity === "projects" && (
+        <section className="admin-panel mt-4">
+          <div className="admin-panel-head">
+            <div>
+              <h2>Video</h2>
+              <p>Shown above the screenshots. A page without its own video shows the other language. Changes here are saved at once.</p>
+            </div>
+          </div>
+          <div className="admin-panel-body">
+            {id ? (
+              <VideoManager projectId={id} videos={row.data?.videos ?? {}} />
+            ) : (
+              <p className="admin-help">Add the project first, then upload its video here.</p>
+            )}
+          </div>
+        </section>
+      )}
     </>
   );
 }

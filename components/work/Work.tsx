@@ -6,7 +6,7 @@ import { LensProjectList } from "./LensProjectList";
 /** "Selected work": every project, re-sorted around the active lens. */
 export async function Work({ locale }: { locale: Locale }) {
   const { work, cards, projects } = await getProfile(locale);
-  const listProps = { work, cards, projects: projects.map((p) => ({ ...p, video: projectVideo(p.id, locale) })) };
+  const listProps = { work, cards, projects: projects.map(({ videos, ...p }) => ({ ...p, video: projectVideo(videos, locale) })) };
 
   return (
     <section

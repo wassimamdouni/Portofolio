@@ -299,13 +299,18 @@ export interface Metric {
   value: string;
 }
 
-/** A project screenshot: a file in public/ ("/projects/...") or in the media bucket (https://...). */
-/** A video of a project, in the language of the page (lib/videos.ts). */
+/** A video of a project: files in public/ ("/projects/...") or in the videos bucket (https://...). */
 export interface ProjectVideo {
   src: string;
   poster: string;
+  width: number;
+  height: number;
 }
 
+/** One video per language; a language without one is left out (lib/videos.ts). */
+export type ProjectVideos = Partial<Record<Locale, ProjectVideo>>;
+
+/** A project screenshot: a file in public/ ("/projects/...") or in the media bucket (https://...). */
 export interface Screenshot {
   src: string;
   alt: string;
@@ -333,7 +338,8 @@ export interface Project {
   /** Honest release status, e.g. "Prototype. Not published...". */
   status?: string;
   stack: string[];
-  /** Set in code, not in the content: see lib/videos.ts. */
+  videos?: ProjectVideos;
+  /** The one of `videos` for the page's language, picked in Work.tsx; not in the content. */
   video?: ProjectVideo;
   /** Empty until real screenshots exist; the scroll then shows one placeholder line. */
   screenshots: Screenshot[];

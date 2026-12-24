@@ -456,6 +456,20 @@
         "PostgreSQL",
         "Playwright"
       ],
+      "videos": {
+        "en": {
+          "src": "/projects/tamrino/video-en.mp4",
+          "poster": "/projects/tamrino/video-en.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "fr": {
+          "src": "/projects/tamrino/video-fr.mp4",
+          "poster": "/projects/tamrino/video-fr.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      },
       "screenshots": [
         {
           "src": "/projects/tamrino/overview.webp",

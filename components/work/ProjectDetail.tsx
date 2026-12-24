@@ -154,8 +154,8 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
                   preload="none"
                   src={project.video.src}
                   poster={project.video.poster}
-                  width={1920}
-                  height={1080}
+                  width={project.video.width}
+                  height={project.video.height}
                   aria-label={`${work.video_heading}: ${project.title}`}
                   className="holo-video"
                 />

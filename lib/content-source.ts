@@ -10,7 +10,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import seed from "@/supabase/seed/profile.json";
 import { BUNDLED_CV, type CvFiles } from "./cv";
-import type { Card, CardId, ProfileFile, Translation } from "./types";
+import type { Card, CardId, ProfileFile, ProjectVideos, Translation } from "./types";
 
 export type Fr = Record<string, unknown>;
 export type Row = Record<string, unknown> & { fr: Fr };
@@ -63,7 +63,7 @@ function withNewKeys(key: string, row: { en: Fr; fr: Fr }): { en: Fr; fr: Fr } {
 }
 
 /**
- * Same for the text columns of migration 0007: until it runs, the rows have
+ * Same for columns added later (migrations 0007, 0011, 0015): until they run, the rows have
  * no such column and the seed file fills in, in both languages.
  */
 function withNewColumns(row: Row, table: "projects" | "cards", columns: string[]): Row {
@@ -90,7 +90,7 @@ export function buildFile(rows: Rows): ProfileFile {
   ).map((t) => (t === "cards" ? byPosition(rows[t]).map((c) => withNewColumns(c, "cards", ["story", "intro"])) : byPosition(rows[t])));
   const projects = byPosition(rows.projects)
     .filter((p) => p.published)
-    .map((p) => withNewColumns(p, "projects", ["disclaimer", "impact", "card_result"]));
+    .map((p) => withNewColumns(p, "projects", ["disclaimer", "impact", "card_result", "videos"]));
   const experience = byPosition(rows.experience).filter((e) => e.published);
 
   const sectionKeys = ["site", "ui", "hero", "work", "how_i_work", "experience_section", "skills_section",
@@ -162,6 +162,7 @@ export function buildFile(rows: Rows): ProfileFile {
         status: p.status as string | undefined,
         stack: p.stack as string[],
         screenshots: (p.screenshots ?? []) as { src: string; alt: string }[],
+        videos: Object.keys(p.videos ?? {}).length ? (p.videos as ProjectVideos) : undefined,
         github_url: p.github_url as string | undefined,
         live_url: p.live_url as string | undefined,
       }),

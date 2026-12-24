@@ -9,7 +9,8 @@
 
 import { updateTag } from "next/cache";
 import { BUNDLED_CV, isCvPath, mediaPath, type CvFiles } from "@/lib/cv";
-import { LOCALES, type Locale } from "@/lib/types";
+import { LOCALES, type Locale, type ProjectVideo, type ProjectVideos } from "@/lib/types";
+import { isVideoPath, VIDEO_BUCKET, videoPath } from "@/lib/videos";
 import { buildFile, type Row, type Rows, type RowTable, type SectionRow } from "@/lib/content-source";
 import { fetchRows } from "@/lib/content-source";
 import { buildProfiles, CONTENT_TAG } from "@/lib/profile";
@@ -135,10 +136,18 @@ export async function deleteEntity(entity: string, id: string): Promise<SaveStat
   const { db } = await requireAdmin();
   const spec = getSpec(entity);
   if (!spec.canDelete) return { message: `${spec.title} cannot be deleted.` };
-  const problems = await refuse(db, { kind: "delete", table: spec.table, id });
-  if (problems) return { message: "Not deleted: the site would break.", problems };
+  const rows = await fetchRows(db);
+  const problems = buildProfiles(buildFile(simulate(rows, { kind: "delete", table: spec.table, id })));
+  if ("errors" in problems) return { message: "Not deleted: the site would break.", problems: problems.errors };
   const { error } = await db.from(spec.table).delete().eq("id", id);
   if (error) return dbError(error);
+  if (spec.table === "projects") {
+    const videos = (rows.projects.find((r) => r.id === id)?.videos ?? {}) as ProjectVideos;
+    const files = Object.values(videos).flatMap((v) => [videoPath(v.src), videoPath(v.poster)]).filter((f) => f !== null);
+    if (files.length && (await db.storage.from(VIDEO_BUCKET).remove(files)).error) {
+      return done("The project is deleted, but its video files are still in Supabase Storage (bucket “videos”).");
+    }
+  }
   return done(`The ${spec.singular} is deleted.`);
 }
 
@@ -266,4 +275,53 @@ export async function saveCv(lang: Locale, path: string | null): Promise<SaveSta
   const kept = old && old !== path && isCvPath(old, lang) ? (await bucket.remove([old])).error : null;
   const saved = path ? "CV saved. The site is updated." : "CV removed from the site.";
   return done(kept ? `${saved} The old file could not be deleted: delete it in Media, folder "documents".` : saved);
+}
+
+/** Files the browser just uploaded to the videos bucket: a whole video, or only a new preview. */
+export type VideoChange = ProjectVideo | { poster: string };
+
+/**
+ * The video of a project in one language (paths in the videos bucket), or
+ * null to remove it. Files it replaces are deleted; files of the site
+ * (public/projects) are only unlinked.
+ */
+export async function saveProjectVideo(id: string, lang: Locale, change: VideoChange | null): Promise<SaveState> {
+  const { db } = await requireAdmin();
+  const sent = change ? ("src" in change ? [change.src, change.poster] : [change.poster]) : [];
+  if (!LOCALES.includes(lang) || !sent.every((p) => isVideoPath(p, lang, p === change?.poster ? "jpg" : "mp4"))) {
+    return { message: "Unknown file." };
+  }
+  const bucket = db.storage.from(VIDEO_BUCKET);
+  // Files of a refused change must not stay online.
+  const refused = async (state: SaveState) => {
+    if (sent.length) await bucket.remove(sent);
+    return state;
+  };
+
+  for (const path of sent) {
+    const { data, error } = await bucket.info(path);
+    if (error || !data) return refused({ message: "The file did not arrive. Please try again." });
+  }
+
+  const project = (await fetchRows(db)).projects.find((r) => r.id === id);
+  if (!project) return refused({ message: "This project no longer exists. Reload the list." });
+  const videos: ProjectVideos = { ...(project.videos as ProjectVideos | undefined) };
+  const old = videos[lang];
+  const url = (path: string) => bucket.getPublicUrl(path).data.publicUrl;
+  if (!change) delete videos[lang];
+  else if ("src" in change) {
+    videos[lang] = { src: url(change.src), poster: url(change.poster), width: Number(change.width), height: Number(change.height) };
+  } else if (old) videos[lang] = { ...old, poster: url(change.poster) };
+  else return refused({ message: "Upload the video first." });
+
+  const problems = await refuse(db, { kind: "upsert", table: "projects", id, isNew: false, values: { videos } });
+  if (problems) return refused({ message: "Not saved: the site would break with this change.", problems });
+  const { error } = await db.from("projects").update({ videos }).eq("id", id);
+  if (error) return refused(dbError(error));
+
+  const kept = new Set(Object.values(videos).flatMap((v) => [v.src, v.poster]));
+  const unused = old ? [old.src, old.poster].filter((u) => !kept.has(u)).map(videoPath).filter((p) => p !== null) : [];
+  const failed = unused.length ? (await bucket.remove(unused)).error : null;
+  const saved = !change ? "Video removed from the site." : "src" in change ? "Video saved. The site is updated." : "Preview saved. The site is updated.";
+  return done(failed ? `${saved} The old file could not be deleted: it is still in Supabase Storage (bucket “videos”).` : saved);
 }
