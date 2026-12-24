@@ -8,8 +8,8 @@ import type { CardId } from "./types";
 
 export const FEATURED_BY_LENS: Record<CardId, readonly string[]> = {
   "data-ai": ["chest-xray", "crop-classification", "arabic-hate-speech"],
-  mobile: ["body-gym", "neapolis-car", "sbc-conferences"],
+  mobile: ["tamrino", "neapolis-car", "sbc-conferences"],
   iot: ["smart-room", "flow-controller", "control-the-class"],
-  web: ["resto-reservation", "sbc-conferences", "neapolis-car"],
+  web: ["tamrino", "resto-reservation", "sbc-conferences"],
   joker: ["chest-xray", "neapolis-car", "smart-room"],
 };

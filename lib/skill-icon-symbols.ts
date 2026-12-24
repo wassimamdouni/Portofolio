@@ -4,8 +4,8 @@ import {
   siDjango, siDocker, siEspressif, siFigma, siFirebase, siFlutter, siGit,
   siGithub, siJupyter, siKeras, siKotlin, siKubernetes, siLinux, siMysql,
   siNumpy, siOpencv, siPandas, siPostgresql, siPostman, siPython, siPytorch,
-  siR, siRailway, siRaspberrypi, siScikitlearn, siSqlite, siSupabase,
-  siTensorflow,
+  siR, siRailway, siRaspberrypi, siReact, siScikitlearn, siSqlite, siSupabase,
+  siTailwindcss, siTensorflow, siTypescript,
 } from "simple-icons";
 import { VENDOR_SYMBOLS } from "./skill-icon-vendor";
 import { FALLBACK_TECH_ICON, TECH_ICONS } from "./skill-icons";
@@ -15,8 +15,8 @@ const SIMPLE_ICONS = [
   siDjango, siDocker, siEspressif, siFigma, siFirebase, siFlutter, siGit,
   siGithub, siJupyter, siKeras, siKotlin, siKubernetes, siLinux, siMysql,
   siNumpy, siOpencv, siPandas, siPostgresql, siPostman, siPython, siPytorch,
-  siR, siRailway, siRaspberrypi, siScikitlearn, siSqlite, siSupabase,
-  siTensorflow,
+  siR, siRailway, siRaspberrypi, siReact, siScikitlearn, siSqlite, siSupabase,
+  siTailwindcss, siTensorflow, siTypescript,
 ];
 
 const SYMBOLS: Record<string, { viewBox: string; body: string }> = {

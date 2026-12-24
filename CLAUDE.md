@@ -29,6 +29,7 @@ Where this section and an older note below disagree, this section wins. Colors, 
   - Link preview image: name + `hero.headline`.
   - No English CV: Wassim chose to skip it (2026-12-20), the English page offers the French file. Do not ask for it again; if he makes one, he uploads it in the admin.
 - **Migration 0011** (card `intro`, project `card_result`, "View projects") was applied to the production database on 2026-12-22.
+- **Tamrino (2026-12-24, migration 0013, applied to production):** replaces the BODY GYM BOUMHEL project card (hidden, not deleted), texts approved by Wassim. The gym stays in Experience, linked to Tamrino. First on the Mobile and Web cards. Its six pictures are files of the site (`public/projects/tamrino`), the same in both languages. Saving the project in the admin drops the French alt texts: the form has one language for them.
 - **Migration 0006** (the copy of that polish) was applied to the production database on 2026-12-20.
 - **Migration 0005** (`featured` column and the new labels) was applied to the production database on 2026-12-20. `content-source.ts` still falls back to the seed file for a label the database does not have yet.
 
@@ -85,7 +86,7 @@ Tokens live in `app/globals.css`; use them, do not add one-off colors.
 ## Rules
 1. **Accuracy first.** Use only facts in the content (Supabase, seeded from the old JSON). Anything under `unconfirmed` must not appear on the site. Do not invent metrics, users, links or dates. If something is missing, leave a visible `TODO:` in the JSON and ask.
 2. Keep the model metrics caveat next to the X-ray numbers.
-3. Be honest about status: Body Gym is a prototype, not published. Neapolis admin app is private; only the customer app is on Google Play.
+3. Be honest about status: Tamrino is a working demo with invented data, not published; its code is private, so never link to it. Neapolis admin app is private; only the customer app is on Google Play.
 4. Accessible: semantic HTML, keyboard-navigable cards, `prefers-reduced-motion` respected, contrast AA, visible focus.
 5. Fast: no heavy libraries for simple effects. Images through `next/image`. Lighthouse 90+.
 6. English copy (B1-friendly: short sentences, plain words). French lives under `fr` in the JSON (same keys and order; left-out fields stay English); any new string needs both. Keep strings in the JSON.

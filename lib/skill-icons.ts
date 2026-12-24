@@ -118,6 +118,11 @@ export const TECH_ICONS: Record<string, string> = {
   // Project stacks only
   Android: "android",
   Cubit: "lu-boxes",
+  Bloc: "lu-boxes",
+  React: "react",
+  TypeScript: "typescript",
+  "Tailwind CSS": "tailwindcss",
+  Playwright: "lu-scan-eye",
   "HTTP API": "lu-webhook",
   "OCR API": "lu-scan-text",
   "HC-SR04": "lu-radar",
