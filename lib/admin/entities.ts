@@ -97,6 +97,7 @@ export const ENTITIES: Record<string, EntitySpec> = {
       { name: "stack", label: "Stack", type: "list", help: "One per line. Tech names stay the same in French." },
       { name: "screenshots", label: "Screenshots", type: "screenshots", help: "Pick images from the media library. Each needs alt text." },
       { name: "github_url", label: "GitHub link", type: "url", help: "Optional. Shown in the scroll only when set." },
+      { name: "kaggle_url", label: "Kaggle link", type: "url", help: "Optional. Shown in the scroll only when set." },
       { name: "live_url", label: "Live demo link", type: "url", help: "Optional. Shown in the scroll only when set." },
     ],
   },

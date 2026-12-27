@@ -164,6 +164,7 @@ export function buildFile(rows: Rows): ProfileFile {
         screenshots: (p.screenshots ?? []) as { src: string; alt: string }[],
         videos: Object.keys(p.videos ?? {}).length ? (p.videos as ProjectVideos) : undefined,
         github_url: p.github_url as string | undefined,
+        kaggle_url: p.kaggle_url as string | undefined,
         live_url: p.live_url as string | undefined,
       }),
     ),

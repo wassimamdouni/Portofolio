@@ -133,7 +133,7 @@ function check(data: ProfileFile): string[] {
  * not set them. (Top-level "cards" is the hand itself and is translated.)
  */
 const NOT_TRANSLATED = new Set([
-  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "live_url", "icon", "featured", "videos",
+  "cards", "project", "logo", "src", "url", "email", "phone", "linkedin", "level", "github_url", "kaggle_url", "live_url", "icon", "featured", "videos",
 ]);
 
 /**

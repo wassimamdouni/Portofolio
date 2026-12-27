@@ -1,6 +1,6 @@
 "use client";
 
-import { Code, ExternalLink, ScrollText } from "lucide-react";
+import { Code, ExternalLink, NotebookText, ScrollText } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { track } from "@/lib/track";
@@ -90,6 +90,7 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
   const hasMetrics = Boolean(project.metrics?.length);
   const links = [
     { href: project.github_url, label: work.github_link, Icon: Code },
+    { href: project.kaggle_url, label: work.kaggle_link, Icon: NotebookText },
     { href: project.live_url, label: work.live_link, Icon: ExternalLink },
   ].filter((link) => link.href);
 

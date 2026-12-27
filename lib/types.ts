@@ -121,9 +121,10 @@ export interface Work {
   screenshots_heading: string;
   /** The line shown while a project has no screenshots. */
   screenshot_placeholder: string;
-  /** Name (read aloud) and labels of a project's GitHub / live demo buttons, shown only when set. */
+  /** Name (read aloud) and labels of a project's GitHub / Kaggle / live demo buttons, shown only when set. */
   links_heading: string;
   github_link: string;
+  kaggle_link: string;
   live_link: string;
 }
 
@@ -344,6 +345,7 @@ export interface Project {
   /** Empty until real screenshots exist; the scroll then shows one placeholder line. */
   screenshots: Screenshot[];
   github_url?: string;
+  kaggle_url?: string;
   live_url?: string;
 }
 
