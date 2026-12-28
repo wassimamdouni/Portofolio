@@ -123,6 +123,9 @@ export interface Work {
   screenshot_placeholder: string;
   /** Read aloud before the alt text: the button that opens a screenshot in a large view. */
   screenshot_open: string;
+  /** Read aloud: the arrows of the large view. */
+  screenshot_previous: string;
+  screenshot_next: string;
   /** Name (read aloud) and labels of a project's GitHub / Kaggle / live demo buttons, shown only when set. */
   links_heading: string;
   github_link: string;

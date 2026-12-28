@@ -2024,6 +2024,32 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   width: 100%;
   min-height: 0;
 }
+/* Arrows: under the picture on phones, on its two sides on wider screens. */
+.shot-view-arrows {
+  flex: none;
+  display: flex;
+  align-self: center;
+  gap: 1.5rem;
+  cursor: default;
+}
+.shot-view-arrows .holo-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}
+@media (min-width: 40rem) {
+  .shot-view-arrows { display: contents; }
+  .shot-view-arrows .holo-close {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    translate: 0 -50%;
+  }
+  .shot-view-arrows .holo-close:last-child { right: 0.75rem; left: auto; }
+  /* Room for the arrows, so they never cover the picture. */
+  .shot-view[data-several] .shot-view-picture { width: calc(100% - 7rem); align-self: center; }
+}
 .holo-video {
   display: block;
   width: 100%;
