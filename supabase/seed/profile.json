@@ -434,7 +434,21 @@
           "alt": "The score of each class in dark mode, and a picture refused because it is not a chest X-ray"
         }
       ],
-      "status": "Working demo, tested on my phone with the server on my computer. The app is not published."
+      "status": "Working demo, tested on my phone with the server on my computer. The app is not published.",
+      "videos": {
+        "en": {
+          "src": "/projects/chest-xray/video-en.mp4",
+          "poster": "/projects/chest-xray/video-en.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "fr": {
+          "src": "/projects/chest-xray/video-fr.mp4",
+          "poster": "/projects/chest-xray/video-fr.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      }
     },
     {
       "id": "tamrino",
