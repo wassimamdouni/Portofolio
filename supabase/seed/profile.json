@@ -687,7 +687,21 @@
           "src": "/projects/ocr-identity/transfer.webp",
           "alt": "The profile with the balance and personal code, a demo transfer after checking the receiver, and the receipt"
         }
-      ]
+      ],
+      "videos": {
+        "en": {
+          "src": "/projects/ocr-identity/video-en.mp4",
+          "poster": "/projects/ocr-identity/video-en.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "fr": {
+          "src": "/projects/ocr-identity/video-fr.mp4",
+          "poster": "/projects/ocr-identity/video-fr.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      }
     },
     {
       "id": "crop-classification",
