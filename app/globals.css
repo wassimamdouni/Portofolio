@@ -1975,6 +1975,55 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   border-radius: 0.375rem;
   background: var(--holo-shot);
 }
+/* The whole screenshot is a button: it opens the picture in .shot-view. */
+.holo-shot-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: zoom-in;
+}
+.holo-shot-open:focus-visible { outline-offset: -3px; }
+.holo-shot-icon {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--holo-cyan);
+  border-radius: 999px;
+  background: var(--holo-bg);
+  color: var(--holo-bright);
+}
+/* Large view of one screenshot, above the scroll (colors come from it). */
+.shot-view {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+.shot-view[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.shot-view::backdrop { background: rgb(4 9 20); }
+.shot-view .holo-close { flex: none; }
+/* The view is dark in both themes. */
+.shot-view .holo-close:focus-visible { outline-color: white; }
+.shot-view-picture {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
 .holo-video {
   display: block;
   width: 100%;

@@ -121,6 +121,8 @@ export interface Work {
   screenshots_heading: string;
   /** The line shown while a project has no screenshots. */
   screenshot_placeholder: string;
+  /** Read aloud before the alt text: the button that opens a screenshot in a large view. */
+  screenshot_open: string;
   /** Name (read aloud) and labels of a project's GitHub / Kaggle / live demo buttons, shown only when set. */
   links_heading: string;
   github_link: string;

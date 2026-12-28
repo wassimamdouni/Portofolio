@@ -1,12 +1,12 @@
 "use client";
 
 import { Code, ExternalLink, NotebookText, ScrollText } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { track } from "@/lib/track";
 import type { CardId, Project, Work } from "@/lib/types";
 import { LensSymbol } from "../hero/CardIcon";
 import { TechIcon } from "../TechIcon";
+import { Screenshots } from "./Screenshots";
 import { ScrollHandle } from "./ScrollHandle";
 import { ScrollIcon, type ScrollIconName } from "./ScrollIcon";
 
@@ -68,7 +68,10 @@ export function ProjectDetail({ project, work, lens }: { project: Project; work:
         className="holo-scroll"
         data-lens={lens.id}
         onClick={onDialogClick}
-        onClose={() => setOpen(false)}
+        // React also sends the close of the large screenshot here: only our own counts.
+        onClose={(event) => {
+          if (event.target === event.currentTarget) setOpen(false);
+        }}
       >
         {open && <ScrollContent project={project} work={work} suit={lens.suit} id={id} closeButton={closeButton} onClose={() => dialog.current?.close()} />}
       </dialog>
@@ -166,13 +169,7 @@ function ScrollContent({ project, work, suit, id, closeButton, onClose }: Scroll
             {/* The gallery once the content has screenshots; one slim line until then. */}
             {project.screenshots.length > 0 ? (
               <Panel id={`${id}-shots`} icon="screenshots" title={work.screenshots_heading} wide>
-                <ul role="list" className="holo-shots">
-                  {project.screenshots.map((shot) => (
-                    <li key={shot.src} className="holo-shot">
-                      <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 48rem) 30rem, 90vw" className="object-cover" />
-                    </li>
-                  ))}
-                </ul>
+                <Screenshots shots={project.screenshots} work={work} />
               </Panel>
             ) : (
               <p className="holo-shots-empty">
