@@ -377,43 +377,43 @@
         "mobile",
         "web"
       ],
-      "date": "Feb - Jun 2024",
-      "context": "Master's graduation project, LIMTIC, Virtual University of Tunis. Thesis submitted and defended.",
-      "summary": "End-to-end medical computer vision: a four-class chest X-ray classifier and a U-Net lung segmenter, served by a Django REST API on Railway and used by a Flutter app.",
+      "date": "Feb - Jun 2024, updated Dec 2026",
+      "context": "Master's graduation project, LIMTIC, Virtual University of Tunis. Thesis submitted and defended. Updated on my own in 2026.",
+      "summary": "A four-class chest X-ray classifier and a U-Net that marks the lungs, served by a Django REST API and used by a Flutter app. In 2026 I retrained the models, redesigned the app and tested the classifier on X-rays from another hospital. It did much worse there, so the app now says that a doctor must read the X-ray.",
       "highlights": [
-        "Custom CNN plus six transfer-learning models compared (EfficientNetB0, VGG16, VGG19, InceptionV3, DenseNet121, ResNet-50)",
-        "Standard and advanced U-Net (EfficientNet-B4 encoder, LeakyReLU, residual blocks)",
-        "Class imbalance handled with class weights and targeted augmentation; overfitting controlled with dropout, early stopping and learning-rate reduction",
-        "Flutter app shows the predicted class, the confidence score and the lung mask",
-        "Dataset: COVID-QU-Ex, 21,165 images; classes COVID-19, Normal, Lung Opacity, Viral Pneumonia",
-        "Built and documented with the CRISP-DM method"
+        "In the thesis: a custom CNN and six transfer-learning models compared, a standard and an advanced U-Net, and the CRISP-DM method",
+        "Retrained in 2026: EfficientNetB0 reaches 92.98% on 3,175 test X-rays, ahead of the five other models I retrained",
+        "Tested on 852 X-rays from a hospital in Granada, Spain (COVIDGR): 53.8% correct, and 77% of the patients without COVID were called COVID",
+        "Likely reason: in the training data, the COVID images come from other sources than the rest, so the model partly learns the source and not the disease",
+        "The app shows the score of each class and the lungs, and refuses pictures that are not chest X-rays",
+        "Dataset: COVID-19 Radiography Database, 21,165 images; classes COVID-19, Normal, Lung Opacity, Viral Pneumonia"
       ],
       "metrics": [
         {
-          "label": "EfficientNetB0 accuracy",
+          "label": "Accuracy, own dataset",
+          "value": "92.98%"
+        },
+        {
+          "label": "Accuracy, new hospital",
+          "value": "53.8%"
+        },
+        {
+          "label": "Lung U-Net Dice",
+          "value": "0.976"
+        },
+        {
+          "label": "Lung U-Net IoU",
+          "value": "0.954"
+        },
+        {
+          "label": "Thesis accuracy",
           "value": "92.57%"
-        },
-        {
-          "label": "EfficientNetB0 F1",
-          "value": "0.9259"
-        },
-        {
-          "label": "Advanced U-Net Dice",
-          "value": "0.8827"
-        },
-        {
-          "label": "Advanced U-Net IoU",
-          "value": "0.79"
-        },
-        {
-          "label": "Advanced U-Net pixel accuracy",
-          "value": "94.37%"
         }
       ],
-      "metrics_caveat": "Results as reported in the thesis.",
-      "card_result": "92.57% classification accuracy",
+      "metrics_caveat": "92.57% is the thesis result. The others are my own 2026 tests; the lung scores are on viral pneumonia X-rays only.",
+      "card_result": "92.98% on its own dataset, 53.8% at another hospital",
       "disclaimer": "Academic research prototype, not a certified medical device.",
-      "_metrics_todo": "TODO (internal, never shown): Reported project results, not independently verified. The exact data split (reported as 70/15/15) is still to be checked against the thesis.",
+      "_metrics_todo": "Thesis result as reported. The 2026 results come from Kaggle notebooks CXR 10 and CXR 23 and from the COVIDGR test of 2026-12-28.",
       "stack": [
         "Python",
         "TensorFlow",
@@ -424,7 +424,17 @@
         "Flutter",
         "Railway"
       ],
-      "screenshots": []
+      "screenshots": [
+        {
+          "src": "/projects/chest-xray/app.webp",
+          "alt": "The app in three steps: choose a chest X-ray, read the prediction with its warning, and see the lungs marked in red"
+        },
+        {
+          "src": "/projects/chest-xray/scores.webp",
+          "alt": "The score of each class in dark mode, and a picture refused because it is not a chest X-ray"
+        }
+      ],
+      "status": "Working demo, tested on my phone with the server on my computer. The app is not published."
     },
     {
       "id": "tamrino",
@@ -1155,42 +1165,51 @@
       {
         "id": "chest-xray",
         "title": "Classification de radiographies thoraciques et segmentation des poumons",
-        "date": "févr. - juin 2024",
-        "context": "Projet de fin d’études de master, LIMTIC, Université Virtuelle de Tunis. Mémoire déposé et soutenu.",
-        "summary": "Vision par ordinateur médicale de bout en bout : un classifieur de radiographies thoraciques à quatre classes et un U-Net qui segmente les poumons, servis par une API Django REST sur Railway et utilisés par une application Flutter.",
+        "date": "févr. - juin 2024, mis à jour en déc. 2026",
+        "context": "Projet de fin d’études de master, LIMTIC, Université Virtuelle de Tunis. Mémoire déposé et soutenu. Mis à jour seul en 2026.",
+        "summary": "Un classifieur de radiographies thoraciques à quatre classes et un U-Net qui marque les poumons, servis par une API Django REST et utilisés par une application Flutter. En 2026, j’ai réentraîné les modèles, refait le design de l’application et testé le classifieur sur des radiographies d’un autre hôpital. Il y est beaucoup moins bon : l’application rappelle donc qu’un médecin doit lire la radiographie.",
         "highlights": [
-          "Un CNN personnalisé et six modèles de transfer learning comparés (EfficientNetB0, VGG16, VGG19, InceptionV3, DenseNet121, ResNet-50)",
-          "U-Net standard et U-Net avancé (encodeur EfficientNet-B4, LeakyReLU, blocs résiduels)",
-          "Déséquilibre des classes traité avec des poids de classe et une augmentation ciblée ; surapprentissage limité avec dropout, early stopping et baisse du taux d’apprentissage",
-          "L’application Flutter affiche la classe prédite, le score de confiance et le masque des poumons",
-          "Jeu de données : COVID-QU-Ex, 21 165 images ; classes COVID-19, Normal, Opacité pulmonaire, Pneumonie virale",
-          "Construit et documenté avec la méthode CRISP-DM"
+          "Dans le mémoire : un CNN personnalisé et six modèles de transfer learning comparés, un U-Net standard et un U-Net avancé, et la méthode CRISP-DM",
+          "Réentraîné en 2026 : EfficientNetB0 atteint 92,98 % sur 3 175 radiographies de test, devant les cinq autres modèles que j’ai réentraînés",
+          "Testé sur 852 radiographies d’un hôpital de Grenade, en Espagne (COVIDGR) : 53,8 % de bonnes réponses, et 77 % des patients sans COVID classés COVID",
+          "Raison probable : dans les données d’entraînement, les images COVID viennent d’autres sources que le reste, donc le modèle apprend en partie la source et non la maladie",
+          "L’application affiche le score de chaque classe et les poumons, et refuse les images qui ne sont pas des radiographies thoraciques",
+          "Jeu de données : COVID-19 Radiography Database, 21 165 images ; classes COVID-19, Normal, Opacité pulmonaire, Pneumonie virale"
         ],
         "metrics": [
           {
-            "label": "Accuracy EfficientNetB0",
-            "value": "92,57 %"
+            "label": "Accuracy, mêmes données",
+            "value": "92,98 %"
           },
           {
-            "label": "F1 EfficientNetB0",
-            "value": "0,9259"
+            "label": "Accuracy, autre hôpital",
+            "value": "53,8 %"
           },
           {
-            "label": "Dice U-Net avancé",
-            "value": "0,8827"
+            "label": "Dice U-Net poumons",
+            "value": "0,976"
           },
           {
-            "label": "IoU U-Net avancé",
-            "value": "0,79"
+            "label": "IoU U-Net poumons",
+            "value": "0,954"
           },
           {
-            "label": "Accuracy par pixel U-Net avancé",
-            "value": "94,37 %"
+            "label": "Accuracy du mémoire",
+            "value": "92,57 %"
           }
         ],
-        "metrics_caveat": "Résultats tels que présentés dans le mémoire.",
-        "card_result": "92,57 % d’accuracy en classification",
-        "disclaimer": "Prototype de recherche universitaire, pas un dispositif médical certifié."
+        "metrics_caveat": "92,57 % est le résultat du mémoire. Les autres viennent de mes propres tests de 2026 ; les scores des poumons portent seulement sur des radiographies de pneumonie virale.",
+        "card_result": "92,98 % sur son propre jeu de données, 53,8 % dans un autre hôpital",
+        "disclaimer": "Prototype de recherche universitaire, pas un dispositif médical certifié.",
+        "status": "Démo fonctionnelle, testée sur mon téléphone avec le serveur sur mon ordinateur. L’application n’est pas publiée.",
+        "screenshots": [
+          {
+            "alt": "L’application en trois étapes : choisir une radiographie, lire la prédiction avec son avertissement, et voir les poumons marqués en rouge"
+          },
+          {
+            "alt": "Le score de chaque classe en mode sombre, et une image refusée parce que ce n’est pas une radiographie thoracique"
+          }
+        ]
       },
       {
         "id": "tamrino",
