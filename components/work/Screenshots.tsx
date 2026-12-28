@@ -2,18 +2,22 @@
 
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { Screenshot, Work } from "@/lib/types";
+
+/** How far a finger must move sideways to change the picture, in px. */
+const SWIPE = 48;
 
 /**
  * The screenshots of a project. Each one opens the whole picture in a large
  * view above the scroll. That view is a second native modal <dialog>: Esc
  * closes only the picture, and focus goes back to the screenshot.
- * Arrows (buttons or keyboard) move between the pictures, round and round.
+ * Arrows (buttons or keyboard) and a finger swipe move between the pictures, round and round.
  */
 export function Screenshots({ shots, work }: { shots: Screenshot[]; work: Work }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const shot = index === null ? null : shots[index];
   const several = shots.length > 1;
 
@@ -32,6 +36,24 @@ export function Screenshots({ shots, work }: { shots: Screenshot[]; work: Work }
     else if (event.key === "ArrowRight") move(1);
     else return;
     event.preventDefault();
+  }
+
+  // Only one finger on a picture that is not zoomed in: two fingers zoom, and
+  // on a zoomed picture one finger moves around it.
+  function onTouchStart(event: TouchEvent) {
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    const { clientX: x, clientY: y } = event.touches[0];
+    swipeStart.current = several && event.touches.length === 1 && !zoomed ? { x, y } : null;
+  }
+
+  function onTouchEnd(event: TouchEvent) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    move(dx < 0 ? 1 : -1);
   }
 
   return (
@@ -58,6 +80,11 @@ export function Screenshots({ shots, work }: { shots: Screenshot[]; work: Work }
         data-several={several || undefined}
         onClick={() => dialog.current?.close()}
         onKeyDown={onKeyDown}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={() => {
+          swipeStart.current = null;
+        }}
         onClose={() => setIndex(null)}
       >
         {shot && (

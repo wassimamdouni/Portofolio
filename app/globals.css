@@ -2014,6 +2014,8 @@ html:has(.holo-scroll[open]) { overflow: hidden; }
   align-items: flex-end;
   gap: 0.75rem;
 }
+/* A sideways swipe changes the picture: it must not also go back a page. */
+html:has(.shot-view[open]) { overscroll-behavior-x: none; }
 .shot-view::backdrop { background: rgb(4 9 20); }
 .shot-view .holo-close { flex: none; }
 /* The view is dark in both themes. */
