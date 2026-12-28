@@ -540,7 +540,21 @@
           "alt": "Admin website: the dashboard with the next pick-ups and returns, and the revenue (invented data)"
         }
       ],
-      "status": "The 2026 version is a working demo with invented data, tested on emulators. It is not published, and card payment is not active yet."
+      "status": "The 2026 version is a working demo with invented data, tested on emulators. It is not published, and card payment is not active yet.",
+      "videos": {
+        "en": {
+          "src": "/projects/neapolis-car/video-en.mp4",
+          "poster": "/projects/neapolis-car/video-en.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "fr": {
+          "src": "/projects/neapolis-car/video-fr.mp4",
+          "poster": "/projects/neapolis-car/video-fr.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      }
     },
     {
       "id": "sbc-conferences",
