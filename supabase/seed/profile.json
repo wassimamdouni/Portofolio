@@ -256,7 +256,10 @@
     "Web & Backend": [
       "Django",
       "Django REST",
-      "REST APIs"
+      "REST APIs",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
     ],
     "Databases": [
       "MySQL",
